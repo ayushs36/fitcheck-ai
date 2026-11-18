@@ -19,5 +19,7 @@
   "easProjectId": "52e56b43-3cc7-4099-81d2-8635b55fcacd",
   "nativeDeviceTest": "not run: full Xcode is not installed",
   "originalSourceFullyRecovered": false,
-  "testFlightParityVerified": false
+  "testFlightParityVerified": false,
+  "savedLogs": "Terminal line endings and trailing whitespace normalized; original command logs remain in /private/tmp.",
+  "hermesEvidenceDecoder": "16170 functions decoded and matched against the recovered instruction inventory"
 }
