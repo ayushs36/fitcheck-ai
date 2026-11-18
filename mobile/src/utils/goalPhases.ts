@@ -11,6 +11,7 @@ export function phaseTargets(settings: UserSettings): PhaseTargets {
   return {
     defaultGoal: settings.defaultGoal, startingWeightLbs: settings.startingWeightLbs,
     targetWeightLbs: settings.targetWeightLbs, weeklyGoalPaceLbs: settings.weeklyGoalPaceLbs,
+    goalEndDate: settings.goalEndDate,
     calorieTarget: settings.calorieTarget, proteinTarget: settings.proteinTarget, stepTarget: settings.stepTarget,
   };
 }

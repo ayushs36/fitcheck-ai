@@ -27,7 +27,8 @@ export function getMobileCloudClient(): SupabaseClient {
   };
   client = createClient(config.url, config.key, {
     auth: { storage, storageKey: "fitcheck-coach-auth-v1", lock: processLock,
-      persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
+      // Reconstruction compatibility fix: recovered redirects exchange an auth code.
+      flowType: "pkce", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
   });
   return client;
 }

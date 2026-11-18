@@ -2,6 +2,7 @@ export type ProgressPhoto = {
   id: string;
   uri: string;
   createdAt: string;
+  remotePath?: string;
 };
 
 type PhotoStorage = {
@@ -21,7 +22,8 @@ export async function loadProgressPhotos(storage: PhotoStorage, key: string): Pr
   try {
     const photos = JSON.parse(raw);
     return Array.isArray(photos) ? photos.filter((photo): photo is ProgressPhoto => Boolean(
-      photo && typeof photo.id === "string" && typeof photo.uri === "string" && typeof photo.createdAt === "string",
+      photo && typeof photo.id === "string" && typeof photo.uri === "string" && typeof photo.createdAt === "string"
+      && (photo.remotePath === undefined || typeof photo.remotePath === "string"),
     )) : [];
   } catch {
     return [];

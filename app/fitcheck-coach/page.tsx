@@ -5,7 +5,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "FitCheck Coach | Goal-Aware Fitness Logging",
   description:
-    "FitCheck Coach is a private, goal-aware iPhone app for logging weight, nutrition, steps, workouts, and progress.",
+    "FitCheck Coach is a private, goal-aware iPhone app for logging weight, nutrition, steps, workouts, and progress, with optional FitCheck Coach Plus tools.",
 };
 
 const features = [
@@ -23,7 +23,7 @@ const features = [
   },
   {
     title: "Keep control of your data",
-    body: "Sign in with Apple to keep records private and sync them between your own devices. Export and account-deletion controls are included.",
+    body: "Sign in with Apple, Google, or email to keep records private and sync them between your own devices. Export and account-deletion controls are included.",
   },
 ];
 
@@ -49,7 +49,8 @@ export default function FitCheckCoachPage() {
               FitCheck Coach
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-[#38536f]">
-              A focused iPhone app for people who want to log nutrition and training, understand their trend, and stay aligned with a cutting, maintaining, or bulking goal.
+              A focused iPhone app for people who want to log nutrition and training, understand
+              their trend, and stay aligned with a cutting, maintaining, or bulking goal.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
               <a
@@ -96,11 +97,29 @@ export default function FitCheckCoachPage() {
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#1769a8]">Private by design</p>
             <h2 className="mt-3 text-3xl font-semibold tracking-normal text-[#102a4c]">Your logs stay yours.</h2>
             <p className="mt-4 max-w-xl leading-7 text-[#38536f]">
-              FitCheck Coach supports Apple-linked accounts for private device-to-device sync. Blank fields stay unknown, and the app never turns missing entries into zeros.
+              FitCheck Coach supports private cloud accounts and device-to-device sync. Blank
+              fields stay unknown, and the app never turns missing entries into zeros.
             </p>
           </div>
           <div className="self-center border-l-2 border-[#078a78] pl-5 text-lg leading-8 text-[#102a4c]">
             The mobile app is a logging and progress tool, not medical advice.
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-16 sm:px-8 md:py-20">
+        <div className="grid gap-8 border-y border-[#d5e1ec] py-12 md:grid-cols-[0.9fr_1.1fr] md:items-center">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#1769a8]">Optional upgrade</p>
+            <h2 className="mt-3 text-3xl font-semibold tracking-normal text-[#102a4c]">FitCheck Coach Plus</h2>
+          </div>
+          <div>
+            <p className="leading-7 text-[#38536f]">
+              Keep every core tracking feature free. Plus is a one-time purchase for people who
+              want structured programs, deeper training and goal comparisons, practical lifting
+              tools, and CSV export when it is useful.
+            </p>
+            <p className="mt-3 text-sm font-medium text-[#5f738b]">Available inside the app. No subscription required.</p>
           </div>
         </div>
       </section>
@@ -111,6 +130,7 @@ export default function FitCheckCoachPage() {
         <div className="mt-7 flex flex-wrap gap-5 text-sm font-semibold">
           <Link href="/mobile-support" className="text-[#1769a8] underline underline-offset-4">Open support</Link>
           <Link href="/mobile-privacy" className="text-[#1769a8] underline underline-offset-4">Read the privacy policy</Link>
+          <Link href="/mobile-terms" className="text-[#1769a8] underline underline-offset-4">Read the terms of use</Link>
         </div>
       </section>
     </main>

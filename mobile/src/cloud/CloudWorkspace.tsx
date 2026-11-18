@@ -12,6 +12,8 @@ import { createAccountScreenStorage } from "./screenStorage";
 import type { AccountSession } from "./session";
 import type { SyncConflict } from "./reconcile";
 import { CloudAccountScreen } from "./CloudAccountScreen";
+import { PlusProvider } from "../billing/PlusProvider";
+import { PhotoBackupProvider } from "./PhotoBackupProvider";
 
 export function CloudWorkspace({session}: {session: AccountSession}) {
   const [tab, setTab] = useState<MobileTab>("today");
@@ -110,20 +112,20 @@ export function CloudWorkspace({session}: {session: AccountSession}) {
       {activeContent}
       {trainingMounted || tab === "training" ? (
         <View style={tab === "training" ? styles.activeTabContent : styles.hiddenTabContent}>
-          <TrainingScreen />
+          <TrainingScreen active={tab === "training"} onOpenPlus={() => setTab("settings")} />
         </View>
       ) : null}
     </>;
   }
   const showSyncNotice = loaded && status !== "Up to date";
 
-  return <SafeAreaView style={styles.safe}><StorageProvider storage={storage}><View style={styles.app}>
+  return <SafeAreaView style={styles.safe}><PlusProvider session={session}><PhotoBackupProvider session={session}><StorageProvider storage={storage}><View style={styles.app}>
     {showSyncNotice && <Pressable accessibilityRole="button" accessibilityLabel={`Account sync: ${status}. Open account settings.`} style={styles.status} onPress={() => setTab("settings")}>
       <Text style={[styles.statusText, error ? {color: colors.danger} : undefined]}>{status}</Text>
     </Pressable>}
     {content}
     {loaded && hasSettings && <BottomTabs activeTab={tab} onChange={selectTab} />}
-  </View></StorageProvider></SafeAreaView>;
+  </View></StorageProvider></PhotoBackupProvider></PlusProvider></SafeAreaView>;
 }
 const styles = StyleSheet.create({
   safe: {flex: 1, backgroundColor: colors.background}, app: {flex: 1},

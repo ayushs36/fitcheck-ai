@@ -885,14 +885,15 @@ function buildGoalTimeline(
       latestWeightLbs,
       targetWeightLbs,
       poundsRemaining: round(poundsRemaining, 1),
-      summary: "Set a weekly pace to estimate the planned goal date.",
+      plannedDate: settings.goalEndDate,
+      summary: settings.goalEndDate ? `Your target date is ${settings.goalEndDate}. Set a weekly pace to see whether your trend can reach it.` : "Set a weekly pace to estimate the planned goal date.",
       nextAction: "Choose your weekly pace in the Goals tab. FitCheck will not assume one for you.",
     };
   }
 
   const plannedWeeklyPace = settings.weeklyGoalPaceLbs;
   const plannedDays = Math.ceil((poundsRemaining / plannedWeeklyPace) * 7);
-  const plannedDate = formatDateKey(addDays(new Date(), plannedDays));
+  const plannedDate = settings.goalEndDate ?? formatDateKey(addDays(new Date(), plannedDays));
   const trendMatchesGoal =
     typeof trend.weeklyChange === "number" &&
     ((goal === "cut" && trend.weeklyChange < -0.1) ||

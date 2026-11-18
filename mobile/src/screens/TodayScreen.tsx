@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, AppState, Pressable, StyleSheet, Text, View } from "react-native";
 import { Card } from "../components/Card";
+import { DailyCompletionCard } from "../components/DailyCompletionCard";
+import { dailyCompletionSummary } from "../utils/dailyCompletion";
+import { updateDailyLogWidget } from "../widgets/dailyLogWidgetNative";
+import { RemindersAndWidgetCard } from "../components/RemindersAndWidgetCard";
+import { buildWeeklyReview } from "../utils/weeklyReview";
+import { defaultReminderPreferences } from "../utils/reminders";
+import { updateReminderSchedule } from "../notifications/remindersNative";
 import { DailyCoachBriefCard } from "../components/DailyCoachBriefCard";
 import { LogEditorCard } from "../components/LogEditorCard";
 import { RecentLogsList } from "../components/RecentLogsList";
@@ -35,7 +42,7 @@ export function TodayScreen({ onStartWorkout }: { onStartWorkout?: () => void })
 
 function TodayLogScreen({todayKey, onStartWorkout}: {todayKey: string; onStartWorkout?: () => void}) {
   const { getDailyLogByDate, loadDailyLogsDescending, loadRecentWorkoutSessions,
-    loadTodayLogDraft, loadUserSettings, saveTodayLogDraft, clearTodayLogDraft, upsertDailyLog } = useMobileStorage();
+    loadTodayLogDraft, loadUserSettings, saveUserSettings, saveTodayLogDraft, clearTodayLogDraft, upsertDailyLog } = useMobileStorage();
   const [draft, setDraft] = useState<TodayLogDraft>(blankTodayDraft);
   const [baselineDraft, setBaselineDraft] = useState<TodayLogDraft>(blankTodayDraft);
   const [existingLog, setExistingLog] = useState<DailyLog | undefined>();
@@ -48,6 +55,26 @@ function TodayLogScreen({todayKey, onStartWorkout}: {todayKey: string; onStartWo
   const [saving, setSaving] = useState(false);
   const saveLock = useRef(false);
   const [loadError, setLoadError] = useState(false);
+  const completion = dailyCompletionSummary(draft);
+  const review = buildWeeklyReview(allLogs, settings, todayKey);
+  const weeklyReady = review.enough && !settings?.weeklyReviews?.some(item => item.id === review.id);
+
+  useEffect(() => {
+    if (isLoading || loadError) return;
+    const summary = dailyCompletionSummary(draft);
+    // A widget failure must never interrupt saving the daily log.
+    try { updateDailyLogWidget(summary.completed, summary.total); } catch { /* Native QA remains required. */ }
+  }, [draft, isLoading, loadError]);
+
+  useEffect(() => {
+    if (isLoading || loadError) return;
+    void updateReminderSchedule(settings?.reminders ?? defaultReminderPreferences, completion.completed < completion.total, weeklyReady).catch(() => undefined);
+  }, [isLoading, loadError, settings?.reminders, completion.completed, completion.total, weeklyReady]);
+
+  async function persistSettings(next: UserSettings) {
+    await saveUserSettings(next, settings);
+    setSettings(next);
+  }
 
   useEffect(() => {
     let isMounted = true;
@@ -145,6 +172,7 @@ function TodayLogScreen({todayKey, onStartWorkout}: {todayKey: string; onStartWo
     startingWeightLbs: settings?.startingWeightLbs,
     targetWeightLbs: settings?.targetWeightLbs,
     weeklyGoalPaceLbs: settings?.weeklyGoalPaceLbs,
+    goalEndDate: settings?.goalEndDate,
     calorieTarget: settings?.calorieTarget,
     proteinTarget: settings?.proteinTarget,
     stepTarget: settings?.stepTarget,
@@ -197,7 +225,10 @@ function TodayLogScreen({todayKey, onStartWorkout}: {todayKey: string; onStartWo
       />
       </View>
 
+      <DailyCompletionCard draft={draft} />
       <DailyCoachBriefCard insights={coachInsights} unitSystem={unitSystem} />
+      {!isLoading && !loadError && settings && <RemindersAndWidgetCard settings={settings}
+        dailyIncomplete={completion.completed < completion.total} weeklyReady={weeklyReady} onSave={persistSettings} />}
 
       <Card>
         <View style={styles.cardHeader}>

@@ -12,6 +12,7 @@ import { parseOptionalNumber } from "../utils/logDraft";
 import { getProteinTarget } from "../utils/proteinTargets";
 import { savePhaseSettings } from "../utils/goalPhases";
 import { getTodayKey } from "../utils/date";
+import { isUserSettings } from "../storage/validateRecords";
 import {
   convertWeightFromLbs,
   formatWeightFromLbs,
@@ -26,6 +27,7 @@ type GoalDraft = {
   startingWeight: string;
   targetWeight: string;
   weeklyGoalPaceLbs: string;
+  goalEndDate: string;
   calorieTarget: string;
   proteinTarget: string;
   stepTarget: string;
@@ -48,6 +50,7 @@ const defaultDraft: GoalDraft = {
   startingWeight: "",
   targetWeight: "",
   weeklyGoalPaceLbs: "",
+  goalEndDate: "",
   calorieTarget: "",
   proteinTarget: "",
   stepTarget: "",
@@ -68,6 +71,7 @@ function settingsToDraft(settings: UserSettings | null): GoalDraft {
     startingWeight: formatWeightFromLbs(settings.startingWeightLbs, settings.unitSystem),
     targetWeight: formatWeightFromLbs(settings.targetWeightLbs, settings.unitSystem),
     weeklyGoalPaceLbs: formatWeightFromLbs(settings.weeklyGoalPaceLbs, settings.unitSystem),
+    goalEndDate: settings.goalEndDate ?? "",
     calorieTarget: formatOptionalValue(settings.calorieTarget),
     proteinTarget: formatOptionalValue(settings.proteinTarget),
     stepTarget: formatOptionalValue(settings.stepTarget),
@@ -231,6 +235,7 @@ export function GoalsScreen() {
       startingWeightLbs: parseWeightToLbs(draft.startingWeight, draft.unitSystem),
       targetWeightLbs: parseWeightToLbs(draft.targetWeight, draft.unitSystem),
       weeklyGoalPaceLbs: parseWeightToLbs(draft.weeklyGoalPaceLbs, draft.unitSystem),
+      goalEndDate: draft.goalEndDate.trim() || undefined,
       calorieTarget: parseOptionalNumber(draft.calorieTarget),
       proteinTarget: parseOptionalNumber(draft.proteinTarget),
       stepTarget: parseOptionalNumber(draft.stepTarget),
@@ -238,6 +243,10 @@ export function GoalsScreen() {
       updatedAt: new Date().toISOString(),
     };
 
+    if (!isUserSettings(nextValues)) {
+      Alert.alert("Check your goal", "Use valid goal values and an optional target date in YYYY-MM-DD format.");
+      return;
+    }
     setSaving(true);
     let settings: UserSettings;
     try {
@@ -345,6 +354,8 @@ export function GoalsScreen() {
             placeholder={draft.defaultGoal === "maintain" ? "0" : `${weightUnit}/week`}
             value={draft.weeklyGoalPaceLbs}
           />
+          <TextField label="Target date (optional)" placeholder="YYYY-MM-DD" value={draft.goalEndDate}
+            autoCapitalize="none" onChangeText={value => updateDraft("goalEndDate", value)} />
         </View>
 
         <Pressable

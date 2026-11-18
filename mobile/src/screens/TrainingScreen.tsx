@@ -4,6 +4,7 @@ import {
   AppState,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   Text,
   View,
@@ -13,6 +14,14 @@ import { Screen } from "../components/Screen";
 import { TextField } from "../components/TextField";
 import { TrainingAnalyticsCard } from "../components/TrainingAnalyticsCard";
 import { ExerciseProgression } from "../components/ExerciseProgression";
+import { TrainingProgramsCard } from "../components/TrainingProgramsCard";
+import { TrainingProgressCard } from "../components/TrainingProgressCard";
+import { PlusLiftingToolsCard } from "../components/PlusLiftingToolsCard";
+import { ExerciseCueEditor } from "../components/ExerciseCueEditor";
+import { usePlus } from "../billing/PlusProvider";
+import { workoutDraftFromProgramDay } from "../utils/trainingPrograms";
+import { exerciseAlternatives } from "../utils/exerciseAlternatives";
+import { trainingCsv } from "../utils/trainingExport";
 import { useMobileStorage } from "../storage/StorageProvider";
 import { SelectMenu } from "../components/SelectMenu";
 import { Disclosure } from "../components/Disclosure";
@@ -24,6 +33,8 @@ import {
   WorkoutDraft,
   WorkoutSession,
   WorkoutType,
+  UserSettings,
+  TrainingProgramDay,
 } from "../types/fitness";
 import { formatReadableDate, getTodayKey } from "../utils/date";
 import {
@@ -137,12 +148,14 @@ function getComparableSetReference(
   return priorSets.filter(sameKind)[ordinal];
 }
 
-export function TrainingScreen() {
+export function TrainingScreen({ active = true, onOpenPlus }: { active?: boolean; onOpenPlus?: () => void } = {}) {
+  const plus = usePlus();
   const {
     addWorkoutSession,
     deleteWorkoutSessionById,
     loadWorkoutSessions,
     loadUserSettings,
+    saveUserSettings,
     upsertWorkoutSession,
     clearTrainingWorkoutDraft,
     loadTrainingWorkoutDraft,
@@ -154,6 +167,7 @@ export function TrainingScreen() {
   );
   const [recentSessions, setRecentSessions] = useState<WorkoutSession[]>([]);
   const [unitSystem, setUnitSystem] = useState<UnitSystem>("imperial");
+  const [settings, setSettings] = useState<UserSettings | null>(null);
   const [editingSession, setEditingSession] = useState<WorkoutSession | null>(
     null,
   );
@@ -248,16 +262,44 @@ export function TrainingScreen() {
       sessions.slice().sort((a, b) => b.date.localeCompare(a.date)),
     );
     setUnitSystem(settings?.unitSystem ?? "imperial");
+    setSettings(settings);
+  }
+
+  async function persistSettings(next: UserSettings) {
+    await saveUserSettings(next, settings);
+    setSettings(next);
+  }
+
+  function startProgramWorkout(day: TrainingProgramDay) {
+    if (saving || !trainingDraftLoaded.current) return;
+    const start = () => {
+      const next = workoutDraftFromProgramDay(day);
+      if (unitSystem === "metric") {
+        next.exercises.forEach(exercise => exercise.sets.forEach(set => {
+          if (set.weightLbs) set.weightLbs = formatWeightFromLbs(Number(set.weightLbs), unitSystem);
+        }));
+      }
+      endRestTimer(); workoutStartedAtRef.current = null;
+      setEditingSession(null); setDraft(next); setSavedExerciseIds(new Set());
+      setActiveExerciseId(next.exercises[0]?.id ?? null); setIsComposerOpen(true); setLastSavedAt(null);
+      returnToTrainingStart();
+    };
+    const hasDraft = Boolean(draft.type.trim() || draft.notes.trim() || draft.exercises.some(ex => ex.name.trim() || hasLoggedSet(ex)));
+    if (hasDraft || editingSession) Alert.alert("Replace the current draft?", "Your saved workout history stays available. Unsaved changes in this draft will be replaced by the planned workout.", [
+      { text: "Cancel", style: "cancel" }, { text: "Start planned workout", onPress: start },
+    ]);
+    else start();
   }
 
   useEffect(() => {
+    if (!active) return;
     void refreshSessions().catch(() =>
       Alert.alert(
         "Workouts unavailable",
         "Reopen Training to load your saved workouts.",
       ),
     );
-  }, []);
+  }, [active]);
 
   useEffect(() => {
     let active = true;
@@ -721,6 +763,12 @@ export function TrainingScreen() {
 
   return (
     <Screen title="Training" scrollRef={scrollRef}>
+      {plus.hasPlus && settings ? <TrainingProgramsCard settings={settings} sessions={recentSessions} todayKey={todayKey}
+        onSave={persistSettings} onStart={startProgramWorkout} /> : <Card>
+        <Text style={styles.title}>Training with Plus</Text>
+        <Text style={styles.body}>Structured programs, lifting tools, and CSV export are available with FitCheck Coach Plus. Your workout logging and history stay free.</Text>
+        {onOpenPlus && <Pressable accessibilityRole="button" style={styles.secondaryButton} onPress={onOpenPlus}><Text style={styles.secondaryButtonText}>Open Plus in Account</Text></Pressable>}
+      </Card>}
       <View
         pointerEvents={saving ? "none" : "auto"}
         onLayout={(event) => {
@@ -957,6 +1005,15 @@ export function TrainingScreen() {
                           />
                         </Disclosure>
 
+                        {exercise.name.trim() && settings && <ExerciseCueEditor name={exercise.name} settings={settings} onSave={persistSettings} />}
+                        {exerciseAlternatives(exercise.name, exercise.muscleGroup).length > 0 && <SelectMenu
+                          label="Exercise alternatives" options={exerciseAlternatives(exercise.name, exercise.muscleGroup).map(name => ({ label: name, value: name }))}
+                          onChange={name => {
+                            const change = () => updateExercise(exercise.id, { ...exercise, name });
+                            if (hasLoggedSet(exercise)) Alert.alert("Change this exercise?", "The current sets will stay in this draft under the new exercise name.", [
+                              { text: "Cancel", style: "cancel" }, { text: "Change exercise", onPress: change },
+                            ]); else change();
+                          }} />}
                         {exercisePreview ? (
                           <View style={styles.exercisePreview}>
                             <View style={styles.exercisePreviewHeader}>
@@ -1339,6 +1396,13 @@ export function TrainingScreen() {
         </Card>
       </View>
 
+      {plus.hasPlus && <>
+        <TrainingProgressCard sessions={recentSessions} todayKey={todayKey} unitSystem={unitSystem} />
+        <PlusLiftingToolsCard key={unitSystem} unitSystem={unitSystem} />
+        <Pressable accessibilityRole="button" style={styles.secondaryButton} onPress={() => void Share.share({ title: "FitCheck Coach Training CSV", message: trainingCsv(recentSessions) }).catch(() => Alert.alert("Export unavailable", "Try sharing your training CSV again."))}>
+          <Text style={styles.secondaryButtonText}>Export training CSV</Text>
+        </Pressable>
+      </>}
       <TrainingAnalyticsCard
         sessions={recentSessions}
         unitSystem={unitSystem}

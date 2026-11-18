@@ -1,0 +1,23 @@
+{
+  "validatedOn": "2026-11-18",
+  "target": "TestFlight 1.3.5 (41)",
+  "mobileTests": {
+    "passed": 221,
+    "failed": 0
+  },
+  "mobileTypecheck": "passed",
+  "backendTypecheck": "passed",
+  "webTypecheck": "passed",
+  "webProductionBuild": "passed",
+  "cloudEnabledIOSHermesExport": {
+    "result": "passed",
+    "file": "/private/tmp/fitcheck-restored-cloud-ios/_expo/static/js/ios/AppEntry-2b905bb37c8b59ea870531e4a55d8b3d.hbc",
+    "bytes": 4605439,
+    "sha256": "f783de1e3ee62b945ace1c574812bd91331c98a70bfc6175ce93f514d271469a"
+  },
+  "bundleIdentifier": "com.ayushs36.fitcheckai",
+  "easProjectId": "52e56b43-3cc7-4099-81d2-8635b55fcacd",
+  "nativeDeviceTest": "not run: full Xcode is not installed",
+  "originalSourceFullyRecovered": false,
+  "testFlightParityVerified": false
+}

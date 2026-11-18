@@ -5,9 +5,10 @@ type AuthClient = {
   getUser: SupabaseClient["auth"]["getUser"];
   admin: Pick<SupabaseClient["auth"]["admin"], "deleteUser">;
 };
+type StorageClient = Pick<SupabaseClient["storage"], "from">;
 
 // Create this adapter per request, never share an authenticated deletion target.
-export function createSupabaseDeletionAdapter(auth: AuthClient): Pick<DeletionServices, "authenticate" | "deleteUser"> {
+export function createSupabaseDeletionAdapter(auth: AuthClient, storage: StorageClient): Pick<DeletionServices, "authenticate" | "deleteProgressPhotos" | "deleteUser"> {
   let verifiedId: string | null = null;
   return {
     async authenticate(bearer: string) {
@@ -34,6 +35,16 @@ export function createSupabaseDeletionAdapter(auth: AuthClient): Pick<DeletionSe
       verifiedId = null;
       const { error } = await auth.admin.deleteUser(id, false);
       if (error) throw new Error("Account deletion unavailable.");
+    },
+    async deleteProgressPhotos(id: string) {
+      if (!verifiedId || id !== verifiedId) throw new Error("Account was not verified for deletion.");
+      const bucket = storage.from("progress-photos");
+      const { data, error } = await bucket.list(id, { limit: 100 });
+      if (error) throw new Error("Progress photo deletion unavailable.");
+      const paths = (data ?? []).map(photo => `${id}/${photo.name}`);
+      if (!paths.length) return;
+      const removed = await bucket.remove(paths);
+      if (removed.error) throw new Error("Progress photo deletion unavailable.");
     },
   };
 }

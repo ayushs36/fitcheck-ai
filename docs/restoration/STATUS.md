@@ -1,0 +1,93 @@
+# FitCheck Coach build 41 restoration checkpoint
+
+Updated November 18, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
+
+## Where development now lives
+
+- Restoration checkout: `/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-restoration-build-41`
+- Branch: `codex/restore-build-41`
+- Original checkout: `/Users/ayushsharma/Developer/fitcheck-ai`, still clean at `eb6e18f1507da70389a6a3e1a92d6afe056745ed`.
+- Recovery evidence: sibling directory `fitcheck-recovery-2026-11-16`. Its README and original recovery ZIP remain unchanged.
+- The restoration checkout's Git `origin` is the original local checkout. Do not push to it. Nothing has been pushed, deployed, submitted, or installed over TestFlight.
+
+The user approved restoring build 41 in a separate development copy after the recovery audit. Continue that implementation without asking again. Publishing, cloud schema changes, and production releases are outside this checkpoint.
+
+## Target and provenance
+
+Target: TestFlight **1.3.5 (41)**, EAS build `acf7d3c4-adae-4e28-a174-898efb956890`. Build **1.3.7 (45)** is separate evidence and was not selected as the restoration target.
+
+The complete original mobile TypeScript source and historical lockfile were not recovered. Baseline source is GitHub 1.1.0. This copy combines that source with:
+
+1. Exact decoded build-41 training templates and exercise alternative maps.
+2. Reconstructed TypeScript for functions whose bytecode, full strings, literals, and closure IDs were recovered. Comments identify function IDs. Interface layout is reconstructed; visual parity is unverified.
+3. The embedded widget layout translated back into TSX.
+4. Verbatim deployed Supabase function files and two migration records recovered during the audit. These are current deployed source as of recovery, not proven historical build-41 backend source.
+5. Four verbatim Vercel page files. `restored-web-provenance.json` records their hashes and recovery paths. The deployed source used `src/app`; this baseline uses `app`, so the recovered pages were placed in the existing App Router tree. Full web deployment parity is not established.
+
+Build-41 package metadata reported package version **1.3.3**, Expo app version **1.3.5**, and SDK **57**. Those distinctions are preserved. Native build numbering remains EAS-managed; this is not a newly generated build 41.
+
+## Implemented in this copy
+
+- Five training templates, custom program creation/editing, active-plan selection, scheduled workout drafts, adherence scorecards, and progression guidance.
+- Exercise cues, alternate exercises, warm-up loads, per-side plate calculation, and CSV training export.
+- Recent exercise records, estimated 1RM, working-set counts by muscle, rolling volume and 30/90-day comparisons.
+- Optional goal end dates, preservation in phase targets, and Plus goal-roadmap presentation.
+- Four-field daily completion, small/medium widget layout and snapshot updates, optional daily/weekly notifications using recovered identifiers and eligibility rules.
+- Apple sign-in retained; Google/browser and email-link code-exchange flows connected to the account root.
+- RevenueCat offering/customer loading, purchase/restore controls, and Plus feature gating. Product titles/prices come from the offering; no price or SKU was invented.
+- Durable local progress-photo files, migration of readable temporary files, private cloud upload/restore/delete, and preservation of remote-path metadata.
+- Recovered account-deletion photo cleanup, RevenueCat webhook, progress-photo and entitlement migrations. **No backend deployment occurred.**
+- Restored `/fitcheck-coach`, `/mobile-privacy`, `/mobile-support`, and `/mobile-terms` web pages.
+
+Core existing logging, charts, goals, account isolation, offline record sync, conflicts, and history remain based on the recovered Git source. Their full build-41 behavior still needs comparison; passing the baseline tests does not establish feature completeness.
+
+## Deliberate reconstruction safeguards
+
+These are implementation decisions, not claims about the missing original source:
+
+- Explicit PKCE auth configuration because the recovered Google/email functions exchange authorization codes; the baseline SDK default is implicit flow.
+- Billing operations serialized and bound to an active account. Late customer results are rejected after sign-out/account switching.
+- Photo remote paths and identity checked against the current account; restored file names include the owner. Photos larger than the recovered bucket's 8 MiB limit are rejected before upload.
+- Native notification updates serialized; account closure clears schedules and the widget count.
+- Program replacement asks before discarding an existing workout draft. Metric program loads convert to display units before entering the baseline workout composer.
+- Custom program UI rejects zero starting loads because the recovered saved-record validator requires a positive value, although the recovered constructor accepts zero.
+- TypeScript server checks map Deno's `npm:@supabase/supabase-js` import to the installed package declarations. Deployed server files remain unchanged.
+
+## Dependency and configuration state
+
+The previous temporary node_modules symlink has been removed. This copy has independent root and mobile dependencies. The original checkout's dependencies were not changed.
+
+- Mobile direct dependencies are pinned to the version numbers named by the recovered build manifest, with range prefixes removed. This reconstructs a dependency graph; it does not prove those exact transitive versions were installed for build 41.
+- `build41-package-manifest.json` preserves the recovered manifest. `baseline-mobile-package-lock.json` preserves the original 1.1.0 lockfile.
+- Root web dependencies were installed with `npm ci` from the existing lockfile.
+- No automatic fixes, Expo SDK upgrade, native prebuild, or new Expo project was performed.
+- Preserved bundle ID: `com.ayushs36.fitcheckai`; EAS project: `52e56b43-3cc7-4099-81d2-8635b55fcacd`; URL scheme: `fitcheckai`; widget app group: `group.com.ayushs36.fitcheckai`.
+- `eas.json` retains recovered public production configuration. No private Supabase, Apple, OpenAI, or RevenueCat server secrets were recovered into this checkout.
+- No local `.env` was created. Plain `npm start` defaults to local mode. The cloud bundle check passed the public production environment only to the bundling process; it did not launch the app or contact account/billing services.
+
+## Validation completed
+
+- Mobile TypeScript: passed.
+- Supabase TypeScript, including restored RevenueCat handler/server: passed.
+- Mobile/backend tests: **221 passed, 0 failed**.
+- Local-mode iOS Hermes export: passed before the final photo/reminder additions.
+- Final cloud-enabled iOS Hermes export: passed, 948 modules, output hash recorded in `validation/summary.json`.
+- Web TypeScript: passed.
+- Next.js production build: passed after allowing its existing Google Fonts downloads. The first restricted-network attempt failed only on font downloads.
+- Public Expo config resolved successfully with the original project/bundle identifiers.
+- Git whitespace checks passed. Original checkout remains clean.
+
+These checks verify type safety, selected calculations, error/ownership paths, and bundling. They do not verify native rendering, StoreKit transactions, push permissions, live auth providers, real user sync, or TestFlight parity. No actual purchases, user-photo uploads, account deletions, or production database writes were made during validation.
+
+## Required next work before replacing the app
+
+1. Install full Xcode and an iOS simulator runtime, then open Xcode once to finish setup. This Mac currently has only `/Library/Developer/CommandLineTools`; no Xcode application was found. Run the restored app in a development build on a simulator and physical iPhone.
+2. Compare against TestFlight 1.3.5 (41), using the recovered bytecode inventory as the checklist so hidden behavior is not forgotten. Verify every row in `RECOVERY-CHECKLIST.md`.
+3. Verify live Google/email providers and `fitcheckai://auth/callback` allowlisting. Test cold/warm callback links, cancellations, expired links, sign-out and two-account isolation.
+4. Verify RevenueCat's current offering, entitlement `plus`, App Store configuration, sandbox purchase/restore, cancellation, offline access and account changes. No synthetic Plus bypass was added.
+5. Resolve the recovered backend's **Apple-only account-deletion restriction** before claiming Google/email accounts have working deletion. The restored UI still uses the existing Apple reauthentication deletion flow. The recovered photo cleanup lists at most 100 files, so larger account cleanup remains an identified limitation.
+6. Test photo restoration, denied permissions, missing files, interrupted uploads and account changes. The recovered restoration window lists 100 remote objects and displays 12. JSON record exports do not include image bytes. The original metadata loader's malformed-JSON behavior also needs review before release.
+7. Test widget first installation, small/medium layout and day rollover. The pinned widget plugin does not declare `ios.initialLayout` in its current option type even though the recovered config contains it; it has been preserved, and first-run widget behavior must be checked natively. Snapshot updates alone do not prove background midnight refresh.
+8. Verify reminder permission denial, daily completion suppression, weekly decision suppression, timezone/DST and sign-out cleanup.
+9. Review visual differences, assets and remaining web source before claiming complete reconstruction. Additional functionality may remain in the compiled bundle beyond the reconstructed features listed here.
+10. After device parity review, move development into the chosen permanent workspace, back up this branch and the recovery archive off this Mac, and plan an explicitly approved development/TestFlight build. Do not deploy or increment remote versions merely to test these sources.

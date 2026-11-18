@@ -8,6 +8,7 @@ function setup(){
     authenticate:async token=>{calls.push(['authenticate',token]);return {id:'verified-user',appleSubject:'apple-owner'};},
     exchangeAppleCode:async code=>{calls.push(['exchange',code]);return {subject:'apple-owner',refreshToken:'private-refresh'};},
     revokeAppleToken:async token=>{calls.push(['revoke',token]);},
+    deleteProgressPhotos:async id=>{calls.push(['photos',id]);},
     deleteUser:async id=>{calls.push(['delete',id]);},
   };
   return {calls,services,handler:createDeleteAccountHandler(services)};
@@ -20,8 +21,17 @@ test('verified deletion revokes Apple first and returns no credentials',async()=
   const result=await handler(request());
   assert.equal(result.status,200);
   assert.deepEqual(await result.json(),{deleted:true});
-  assert.deepEqual(calls.map(call=>call[0]),['authenticate','exchange','revoke','delete']);
+  assert.deepEqual(calls.map(call=>call[0]),['authenticate','exchange','revoke','photos','delete']);
   assert.equal(calls[3][1],'verified-user');
+  assert.equal(calls[4][1],'verified-user');
+});
+test('photo cleanup failure preserves the account and reports incomplete deletion',async()=>{
+  const {services,calls,handler}=setup();
+  services.deleteProgressPhotos=async()=>{throw new Error('private-storage-detail');};
+  const result=await handler(request());
+  assert.equal(result.status,503);
+  assert.deepEqual(await result.json(),{error:'account_deletion_incomplete',reauthenticateToRetry:true});
+  assert.equal(calls.some(call=>call[0]==='delete'),false);
 });
 test('unauthenticated requests cannot call deletion services',async()=>{
   const {calls,handler}=setup();

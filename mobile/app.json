@@ -2,7 +2,7 @@
   "expo": {
     "name": "FitCheck Coach",
     "slug": "fitcheck-ai-mobile",
-    "version": "1.1.0",
+    "version": "1.3.5",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -21,13 +21,33 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#102A4C"
-      }
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "extra": {
       "productTrack": "mobile-app-store",
       "privacyModel": "local-device-storage",
       "eas": {
-        "projectId": "52e56b43-3cc7-4099-81d2-8635b55fcacd"
+        "projectId": "52e56b43-3cc7-4099-81d2-8635b55fcacd",
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "ExpoWidgetsTarget",
+                  "bundleIdentifier": "com.ayushs36.fitcheckai.ExpoWidgetsTarget",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.ayushs36.fitcheckai"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
       }
     },
     "plugins": [
@@ -37,7 +57,7 @@
         {
           "image": "./assets/splash.png",
           "resizeMode": "contain",
-          "backgroundColor": "#F4F7FB"
+          "backgroundColor": "#F7F9FB"
         }
       ],
       "expo-secure-store",
@@ -47,7 +67,29 @@
         {
           "photosPermission": "Allow FitCheck Coach to add a private progress photo."
         }
-      ]
+      ],
+      "expo-notifications",
+      [
+        "expo-widgets",
+        {
+          "widgets": [
+            {
+              "name": "DailyLogWidget",
+              "displayName": "Daily Log",
+              "description": "See your FitCheck Coach daily log progress at a glance.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium"
+                ],
+                "initialLayout": "./src/widgets/DailyLogWidget.tsx"
+              }
+            }
+          ]
+        }
+      ],
+      "expo-font",
+      "expo-web-browser"
     ]
   }
 }

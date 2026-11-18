@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Linking, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
 import * as AppleAuthentication from "expo-apple-authentication";
+import * as WebBrowser from "expo-web-browser";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { getMobileCloudClient, watchCloudSessionLifecycle } from "./client";
 import { signInWithApple } from "./appleAuth";
@@ -11,6 +12,11 @@ import { colors } from "../theme/colors";
 import { CloudWorkspace } from "./CloudWorkspace";
 import {createDeletionRecovery} from "./deletionRecovery";
 import {nativeOfflineAccess} from "./offlineAccessNative";
+import { TextField } from "../components/TextField";
+import { authorizationCodeFromUrl } from "./authRedirect";
+import { completeAuthRedirect, sendEmailSignInLink, signInWithGoogle } from "./universalAuth";
+import { clearAccountReminders } from "../notifications/remindersNative";
+import { updateDailyLogWidget } from "../widgets/dailyLogWidgetNative";
 
 async function recoverDeletedAccounts() {
   const client = getMobileCloudClient();
@@ -30,19 +36,40 @@ export default function CloudRoot() {
   const [session, setSession] = useState<AccountSession | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [email, setEmail] = useState("");
+  const [notice, setNotice] = useState<string | null>(null);
   const current = useRef<AccountSession | null>(null);
   const mounted = useRef(false);
   const working = useRef(false);
   const generation = useRef(0);
+  const googleBrowserOpen = useRef(false);
+  const pendingLink = useRef<string | null>(null);
+  const handledLinks = useRef(new Set<string>());
+
+  function drainAuthLink() {
+    if (!mounted.current || working.current || current.current || !pendingLink.current) return;
+    const url = pendingLink.current;
+    pendingLink.current = null;
+    if (handledLinks.current.has(url)) return;
+    if (handledLinks.current.size >= 20) handledLinks.current.clear();
+    handledLinks.current.add(url);
+    void perform(async () => {
+      const token = ++generation.current;
+      if (await completeAuthRedirect(getMobileCloudClient().auth, url)) await connect(token);
+    });
+  }
 
   async function connect(token: number) {
     const candidate = await openAccountSession(getMobileCloudClient(), AsyncStorage, nativeOfflineAccess);
     if (!mounted.current || token !== generation.current) { candidate.close(); return; }
     current.current?.close();
     current.current = candidate;
+    pendingLink.current = null;
     candidate.onClosed(() => {
       if (current.current !== candidate) return;
       current.current = null;
+      void clearAccountReminders().catch(() => undefined);
+      try { updateDailyLogWidget(0, 4); } catch { /* No prior account data in the next widget snapshot. */ }
       if (mounted.current) { setSession(null); setPhase("signin"); }
     });
     const needsSetup = await needsWorkspaceSetup(AsyncStorage, candidate.userId);
@@ -54,12 +81,15 @@ export default function CloudRoot() {
 
   useEffect(() => {
     mounted.current = true;
+    working.current = true;
     const token = ++generation.current;
     let stop = () => {};
     async function resume() {
       try {
         await recoverDeletedAccounts();
         stop = watchCloudSessionLifecycle();
+        const initialUrl = await Linking.getInitialURL();
+        if (initialUrl && authorizationCodeFromUrl(initialUrl)) pendingLink.current = initialUrl;
         const {data, error: sessionError} = await getMobileCloudClient().auth.getSession();
         if (sessionError) throw sessionError;
         if (!mounted.current || token !== generation.current) return;
@@ -70,10 +100,16 @@ export default function CloudRoot() {
           setError(failure instanceof Error ? failure.message : "Could not open your account.");
           setPhase("signin");
         }
-      }
+      } finally { working.current = false; drainAuthLink(); }
     }
+    const links = Linking.addEventListener("url", ({ url }) => {
+      // The browser result owns Google callbacks; email callbacks arrive via Linking.
+      if (googleBrowserOpen.current || current.current || !authorizationCodeFromUrl(url)) return;
+      pendingLink.current = url;
+      drainAuthLink();
+    });
     void resume();
-    return () => { mounted.current = false; generation.current++; current.current?.close(); stop(); };
+    return () => { mounted.current = false; generation.current++; current.current?.close(); stop(); links.remove(); pendingLink.current = null; };
   }, []);
 
   async function perform(action: () => Promise<void>) {
@@ -82,7 +118,7 @@ export default function CloudRoot() {
     setBusy(true); setError(null);
     try { await action(); }
     catch (failure) { if (mounted.current) setError(failure instanceof Error ? failure.message : "Please try again. Your saved data was retained."); }
-    finally { working.current = false; if (mounted.current) setBusy(false); }
+    finally { working.current = false; if (mounted.current) { setBusy(false); drainAuthLink(); } }
   }
 
   function signIn() {
@@ -91,6 +127,24 @@ export default function CloudRoot() {
       await recoverDeletedAccounts();
       const user = await signInWithApple();
       if (user) await connect(token);
+    });
+  }
+
+  function googleSignIn() {
+    void perform(async () => {
+      const token = ++generation.current;
+      await recoverDeletedAccounts();
+      googleBrowserOpen.current = true;
+      try { if (await signInWithGoogle(getMobileCloudClient().auth, WebBrowser)) await connect(token); }
+      finally { googleBrowserOpen.current = false; }
+    });
+  }
+
+  function emailSignIn() {
+    void perform(async () => {
+      await recoverDeletedAccounts();
+      await sendEmailSignInLink(getMobileCloudClient().auth, email);
+      if (mounted.current) setNotice("Check your email and open the sign-in link on this iPhone.");
     });
   }
 
@@ -111,7 +165,7 @@ export default function CloudRoot() {
   }
 
   function confirmImport() {
-    Alert.alert("Import your device logs?", "Only continue if these device logs belong to you. They will be backed up locally, then synced to your Apple-linked account. Existing cloud records will not be silently replaced.", [
+    Alert.alert("Import your device logs?", "Only continue if these device logs belong to you. They will be backed up locally, then synced to your account. Existing cloud records will not be silently replaced.", [
       {text: "Cancel", style: "cancel"}, {text: "Import my logs", onPress: () => prepare("import")},
     ]);
   }
@@ -132,7 +186,13 @@ export default function CloudRoot() {
         <AppleAuthentication.AppleAuthenticationButton buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
           buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK} cornerRadius={8} style={styles.apple} onPress={signIn} />
       </View> : <Text style={styles.body}>Account sign-in is available in the iPhone app.</Text>}
+      {Platform.OS === "ios" && <>
+        <Pressable accessibilityRole="button" disabled={busy} style={styles.primary} onPress={googleSignIn}><Text style={styles.primaryText}>Continue with Google</Text></Pressable>
+        <TextField label="Email address" value={email} onChangeText={setEmail} autoCapitalize="none" autoCorrect={false} keyboardType="email-address" autoComplete="email" editable={!busy} />
+        <Pressable accessibilityRole="button" disabled={busy} style={styles.secondary} onPress={emailSignIn}><Text style={styles.buttonText}>Email me a sign-in link</Text></Pressable>
+      </>}
     </>}
+    {notice && <Text accessibilityRole="alert" style={styles.body}>{notice}</Text>}
     {busy && <ActivityIndicator color={colors.primary} />}
     {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
   </ScrollView></SafeAreaView>;

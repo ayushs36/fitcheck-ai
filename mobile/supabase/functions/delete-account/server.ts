@@ -23,7 +23,7 @@ export async function createDeletionServer(readEnv: (name: string) => string | u
     privateKey: required("APPLE_PRIVATE_KEY"),
   });
   return (request: Request) => {
-    const account = createSupabaseDeletionAdapter(admin.auth);
+    const account = createSupabaseDeletionAdapter(admin.auth, admin.storage);
     return createDeleteAccountHandler({...apple, ...account,
       async claimAttempt(userId) {
         const {data, error} = await admin.rpc("mobile_claim_deletion_attempt", {account_id: userId});

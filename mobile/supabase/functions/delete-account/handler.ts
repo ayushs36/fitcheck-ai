@@ -5,6 +5,7 @@ export type DeletionServices = {
   claimAttempt: (userId: string) => Promise<boolean>;
   exchangeAppleCode: (code: string) => Promise<{subject: string; refreshToken: string}>;
   revokeAppleToken: (refreshToken: string) => Promise<void>;
+  deleteProgressPhotos: (id: string) => Promise<void>;
   deleteUser: (id: string) => Promise<void>;
 };
 function response(status: number, body: Record<string, unknown>) {
@@ -58,6 +59,8 @@ export function createDeleteAccountHandler(services: DeletionServices) {
     if (apple.subject !== user.appleSubject || !apple.refreshToken) return response(403, {error: "apple_account_mismatch"});
     try { await services.revokeAppleToken(apple.refreshToken); }
     catch { return response(503, {error: "apple_revocation_incomplete"}); }
+    try { await services.deleteProgressPhotos(user.id); }
+    catch { return response(503, {error: "account_deletion_incomplete", reauthenticateToRetry: true}); }
     try { await services.deleteUser(user.id); }
     catch { return response(503, {error: "account_deletion_incomplete", reauthenticateToRetry: true}); }
     return response(200, {deleted: true});

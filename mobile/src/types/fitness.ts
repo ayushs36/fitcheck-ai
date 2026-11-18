@@ -64,9 +64,57 @@ export type UserSettings = {
   goalPhases?: GoalPhase[];
   weeklyReviews?: WeeklyReviewDecision[];
   exerciseTargets?: ExerciseTarget[];
+  goalEndDate?: string;
+  exerciseCues?: ExerciseCue[];
+  trainingPrograms?: TrainingProgram[];
+  activeTrainingProgramId?: string;
+  reminders?: ReminderSettings;
+  homeWidgetHintDismissed?: boolean;
 };
 
-export type PhaseTargets = Pick<UserSettings, "defaultGoal" | "startingWeightLbs" | "targetWeightLbs" | "weeklyGoalPaceLbs" | "calorieTarget" | "proteinTarget" | "stepTarget">;
+// Reconstructed persisted fields from build 41; retain these names for existing backups.
+export type ExerciseCue = { key: string; name: string; text: string };
+export type ReminderSettings = {
+  dailyLogEnabled: boolean;
+  weeklyReviewEnabled: boolean;
+  dailyReminderHour: number;
+  permissionAskedAt?: string;
+};
+export type TrainingProgramExercise = {
+  id: string;
+  name: string;
+  muscleGroup?: string;
+  sets: number;
+  minReps: number;
+  maxReps: number;
+  targetRir?: number;
+  isBodyweight?: boolean;
+  startingWeightLbs?: number;
+};
+export type TrainingProgramDay = {
+  id: string;
+  name: string;
+  dayOfWeek: number;
+  exercises: TrainingProgramExercise[];
+};
+export type TrainingProgram = {
+  id: string;
+  name: string;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+  days: TrainingProgramDay[];
+};
+export type TrainingProgramTemplate = {
+  id: string;
+  name: string;
+  summary: string;
+  days: Array<Omit<TrainingProgramDay, "id" | "exercises"> & {
+    exercises: Array<Omit<TrainingProgramExercise, "id">>;
+  }>;
+};
+
+export type PhaseTargets = Pick<UserSettings, "defaultGoal" | "startingWeightLbs" | "targetWeightLbs" | "weeklyGoalPaceLbs" | "goalEndDate" | "calorieTarget" | "proteinTarget" | "stepTarget">;
 
 export type GoalPhase = {
   id: string;

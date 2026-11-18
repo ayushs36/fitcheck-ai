@@ -29,7 +29,8 @@ function validPhaseTargets(value: unknown) {
   if (!object(value) || !goal(value.defaultGoal)) return false;
   return ["startingWeightLbs", "targetWeightLbs"].every(key => optionalNumber(value[key], true))
     && ["weeklyGoalPaceLbs", "calorieTarget", "proteinTarget"].every(key => optionalNumber(value[key]))
-    && optionalNumber(value.stepTarget, false, true);
+    && optionalNumber(value.stepTarget, false, true)
+    && (value.goalEndDate === undefined || date(value.goalEndDate));
 }
 
 function validGoalPhases(value: unknown) {
@@ -87,6 +88,58 @@ function validExerciseTargets(value: unknown) {
   });
 }
 
+// Build 41 persisted contracts, reconstructed from functions 6567, 9062–9063,
+// 11371 and 13574. Preserve unknown fields rather than stripping newer data.
+function validExerciseCues(value: unknown) {
+  if (value === undefined) return true;
+  if (!Array.isArray(value) || value.length > 100) return false;
+  const keys = new Set<string>();
+  return value.every(cue => {
+    if (!object(cue) || !text(cue.key) || keys.has(cue.key as string) || !text(cue.name)
+      || !text(cue.text) || (cue.text as string).length > 180) return false;
+    keys.add(cue.key as string);
+    return true;
+  });
+}
+
+function validTrainingPrograms(value: unknown) {
+  if (value === undefined) return true;
+  if (!Array.isArray(value) || value.length > 20) return false;
+  const ids = new Set<string>();
+  return value.every(program => {
+    if (!object(program) || !text(program.id) || ids.has(program.id as string) || !text(program.name)
+      || !timestamp(program.createdAt) || !timestamp(program.updatedAt) || !optionalBoolean(program.active)
+      || !Array.isArray(program.days) || program.days.length < 1 || program.days.length > 7) return false;
+    ids.add(program.id as string);
+    const dayIds = new Set<string>();
+    const weekdays = new Set<number>();
+    return program.days.every(day => {
+      if (!object(day) || !text(day.id) || dayIds.has(day.id as string) || !text(day.name)
+        || typeof day.dayOfWeek !== "number" || !Number.isInteger(day.dayOfWeek) || day.dayOfWeek < 0 || day.dayOfWeek > 6
+        || weekdays.has(day.dayOfWeek) || !Array.isArray(day.exercises) || !day.exercises.length || day.exercises.length > 20) return false;
+      dayIds.add(day.id as string); weekdays.add(day.dayOfWeek);
+      const exerciseIds = new Set<string>();
+      return day.exercises.every(ex => {
+        if (!object(ex) || !text(ex.id) || exerciseIds.has(ex.id as string) || !text(ex.name) || !optionalText(ex.muscleGroup)
+          || typeof ex.sets !== "number" || !Number.isInteger(ex.sets) || ex.sets < 1 || ex.sets > 20
+          || typeof ex.minReps !== "number" || !Number.isInteger(ex.minReps) || ex.minReps < 1 || ex.minReps > 1000
+          || typeof ex.maxReps !== "number" || !Number.isInteger(ex.maxReps) || ex.maxReps < ex.minReps || ex.maxReps > 1000
+          || !optionalRir(ex.targetRir) || !optionalBoolean(ex.isBodyweight) || !optionalNumber(ex.startingWeightLbs, true)
+          || (ex.isBodyweight === true && ex.startingWeightLbs !== undefined)) return false;
+        exerciseIds.add(ex.id as string);
+        return true;
+      });
+    });
+  });
+}
+
+function validReminders(value: unknown) {
+  return value === undefined || (object(value) && typeof value.dailyLogEnabled === "boolean"
+    && typeof value.weeklyReviewEnabled === "boolean" && typeof value.dailyReminderHour === "number"
+    && Number.isInteger(value.dailyReminderHour) && value.dailyReminderHour >= 0 && value.dailyReminderHour <= 23
+    && (value.permissionAskedAt === undefined || timestamp(value.permissionAskedAt)));
+}
+
 export function isDailyLog(value: unknown): value is DailyLog {
   return object(value) && text(value.id) && date(value.date) && goal(value.goal)
     && timestamp(value.createdAt) && timestamp(value.updatedAt)
@@ -128,7 +181,14 @@ export function isUserSettings(value: unknown): value is UserSettings {
     && optionalNumber(value.stepTarget, false, true)
     && validGoalPhases(value.goalPhases)
     && validWeeklyReviews(value.weeklyReviews)
-    && validExerciseTargets(value.exerciseTargets);
+    && validExerciseTargets(value.exerciseTargets)
+    && (value.goalEndDate === undefined || date(value.goalEndDate))
+    && validExerciseCues(value.exerciseCues)
+    && validTrainingPrograms(value.trainingPrograms)
+    && (value.activeTrainingProgramId === undefined || (Array.isArray(value.trainingPrograms)
+      && value.trainingPrograms.some(program => object(program) && program.id === value.activeTrainingProgramId)))
+    && validReminders(value.reminders)
+    && optionalBoolean(value.homeWidgetHintDismissed);
 }
 
 export function validateRecordArray<T>(value: unknown, predicate: (item: unknown) => item is T,

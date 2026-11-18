@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "FitCheck Coach Support",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 const supportItems = [
   {
     title: "Getting Started",
-    body: "Sign in with Apple, choose cutting, maintaining, or bulking, then log only the fields you know each day.",
+    body: "Sign in with Apple, Google, or email, choose cutting, maintaining, or bulking, then log only the fields you know each day.",
   },
   {
     title: "Blank Fields",
@@ -24,7 +25,15 @@ const supportItems = [
   },
   {
     title: "Account And Deletion",
-    body: "Sign in with Apple to sync your records between your devices. In Account, choose Delete account to remove your cloud account and synced records. Signing out only ends the session.",
+    body: "Sign in to sync your records between your devices. In Account, choose Delete account to remove your cloud account and synced records. Signing out only ends the session.",
+  },
+  {
+    title: "FitCheck Coach Plus",
+    body: "Plus is an optional one-time purchase that permanently unlocks structured programs, deeper training and goal insights, lifting tools, and CSV export. Core logging, charts, history, and goals remain free.",
+  },
+  {
+    title: "Purchases And Restore",
+    body: "Purchases are processed by Apple. To restore a previous Plus purchase, sign in to the same Apple Account used to buy it, then choose Restore Purchases from the Plus section in Account.",
   },
 ];
 
@@ -37,8 +46,8 @@ export default function MobileSupportPage() {
         </p>
         <h1 className="mt-2 text-3xl font-semibold">Support</h1>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-          Help for the public mobile app focused on weight, nutrition, steps, workout logging, and
-          goal-aware progress tracking.
+          Help with daily logging, training, goal-aware progress, FitCheck Coach Plus, and your
+          private account.
         </p>
 
         <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -55,10 +64,10 @@ export default function MobileSupportPage() {
           <p className="mt-2">
             Email{" "}
             <a
-              href="mailto:epasronaldo@gmail.com?subject=FitCheck%20Coach%20Support"
+              href="mailto:fitcheckcoach.support@gmail.com?subject=FitCheck%20Coach%20Support"
               className="break-all font-medium text-blue-700 underline underline-offset-4"
             >
-              epasronaldo@gmail.com
+              fitcheckcoach.support@gmail.com
             </a>
             {" "}for FitCheck Coach support or privacy questions.
           </p>
@@ -66,6 +75,16 @@ export default function MobileSupportPage() {
             Include your device model, iOS version, app version, and a short description of what you
             were trying to do. Do not send sensitive health information unless it is required to
             explain the issue.
+          </p>
+          <p className="mt-2">
+            Review the{" "}
+            <Link href="/mobile-privacy" className="font-medium text-blue-700 underline underline-offset-4">
+              Privacy Policy
+            </Link>{" "}
+            and{" "}
+            <Link href="/mobile-terms" className="font-medium text-blue-700 underline underline-offset-4">
+              Terms of Use
+            </Link>.
           </p>
         </div>
       </section>

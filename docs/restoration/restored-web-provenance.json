@@ -1,0 +1,22 @@
+[
+  {
+    "file": "app/fitcheck-coach/page.tsx",
+    "recoverySource": "/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-recovery-2026-11-16/web-deployment/recovered-source/app/fitcheck-coach/page.tsx",
+    "sha256": "87a0c12a7328306671bb8b29392baac3c1d714bb2481a988b28525721b67a537"
+  },
+  {
+    "file": "app/mobile-privacy/page.tsx",
+    "recoverySource": "/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-recovery-2026-11-16/web-deployment/recovered-source/app/mobile-privacy/page.tsx",
+    "sha256": "07532f53c9eed8c90ea0bdc1158a3c1d3e78f8744b3311c25dc5a6fbeeb74ce6"
+  },
+  {
+    "file": "app/mobile-support/page.tsx",
+    "recoverySource": "/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-recovery-2026-11-16/web-deployment/recovered-source/app/mobile-support/page.tsx",
+    "sha256": "dcc0d33ae157196eb9db7da84b4663e89aaf1b0b2c275e55c13f8c6526d0a8cb"
+  },
+  {
+    "file": "app/mobile-terms/page.tsx",
+    "recoverySource": "/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-recovery-2026-11-16/web-deployment/recovered-source/app/mobile-terms/page.tsx",
+    "sha256": "d5ce8e408b9fd03daf891d9bbb69810f39b073ed9e2e1554f96702d37f71b1a1"
+  }
+]

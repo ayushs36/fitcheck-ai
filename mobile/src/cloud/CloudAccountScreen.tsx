@@ -7,6 +7,7 @@ import type { MobileStorage } from "../storage/StorageProvider";
 import type { SyncConflict } from "./reconcile";
 import { describeRecord } from "./recordDescription";
 import { confirmAppleAccountDeletion } from "./appleAuth";
+import { PlusMembershipCard } from "../components/PlusMembershipCard";
 
 const SUPPORT_URL = "https://fitcheck-ai-psi.vercel.app/mobile-support";
 const PRIVACY_URL = "https://fitcheck-ai-psi.vercel.app/mobile-privacy";
@@ -61,6 +62,7 @@ export function CloudAccountScreen({session, storage, conflicts, error, status, 
       <Pressable accessibilityRole="button" disabled={working} style={styles.button} onPress={() => choose("remote")}><Text style={styles.link}>Keep cloud version</Text></Pressable>
     </View>}
     <View style={styles.section}>
+      <PlusMembershipCard />
       <Text style={styles.title}>Backup</Text>
       <Pressable accessibilityRole="button" disabled={working} style={styles.button} onPress={() => void perform(async () => {
         const backup = await storage.loadMobileDataBackup();

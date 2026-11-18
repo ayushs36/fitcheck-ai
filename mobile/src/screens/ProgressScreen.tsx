@@ -6,6 +6,8 @@ import { LogEditorCard } from "../components/LogEditorCard";
 import { ProgressDashboardCard } from "../components/ProgressDashboardCard";
 import { WeeklyReviewCard } from "../components/WeeklyReviewCard";
 import { ProgressPhotosCard } from "../components/ProgressPhotosCard";
+import { PlusGoalRoadmapCard } from "../components/PlusGoalRoadmapCard";
+import { usePlus } from "../billing/PlusProvider";
 import { LogHistory } from "../components/LogHistory";
 import { Screen } from "../components/Screen";
 import { SegmentedControl } from "../components/SegmentedControl";
@@ -19,6 +21,7 @@ import { activePhase, logsForActivePhase } from "../utils/goalPhases";
 import { getWeightUnitLabel } from "../utils/units";
 
 export function ProgressScreen() {
+  const plus = usePlus();
   const { deleteDailyLogByDate, loadDailyLogsDescending, loadUserSettings, upsertDailyLog } = useMobileStorage();
   const [logs, setLogs] = useState<DailyLog[]>([]);
   const [selectedLog, setSelectedLog] = useState<DailyLog | undefined>();
@@ -144,6 +147,7 @@ export function ProgressScreen() {
       ) : null}
       {view === "overview" && <>
         <ProgressDashboardCard insights={insights} unitSystem={unitSystem} />
+        {plus.hasPlus && <PlusGoalRoadmapCard insights={insights} unitSystem={unitSystem} />}
         {!isLoading && <WeeklyReviewCard logs={logs} settings={settings} onSaved={setSettings} />}
         <ProgressPhotosCard />
       </>}
