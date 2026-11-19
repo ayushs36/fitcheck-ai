@@ -1,6 +1,6 @@
 # FitCheck Coach build 41 restoration checkpoint
 
-Updated November 18, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
+Updated November 19, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
 
 ## Where development now lives
 
@@ -60,7 +60,7 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 - Mobile direct dependencies are pinned to the version numbers named by the recovered build manifest, with range prefixes removed. This reconstructs a dependency graph; it does not prove those exact transitive versions were installed for build 41.
 - `build41-package-manifest.json` preserves the recovered manifest. `baseline-mobile-package-lock.json` preserves the original 1.1.0 lockfile.
 - Root web dependencies were installed with `npm ci` from the existing lockfile.
-- No automatic fixes, Expo SDK upgrade, native prebuild, or new Expo project was performed.
+- No dependency upgrades or new Expo project were performed. Native prebuild and CocoaPods installation were completed only in the separate `fitcheck-ios-validation-2026-11-19` copy. The restoration checkout retains managed Expo source.
 - Preserved bundle ID: `com.ayushs36.fitcheckai`; EAS project: `52e56b43-3cc7-4099-81d2-8635b55fcacd`; URL scheme: `fitcheckai`; widget app group: `group.com.ayushs36.fitcheckai`.
 - `eas.json` retains recovered public production configuration. No private Supabase, Apple, OpenAI, or RevenueCat server secrets were recovered into this checkout.
 - No local `.env` was created. Plain `npm start` defaults to local mode. The cloud bundle check passed the public production environment only to the bundling process; it did not launch the app or contact account/billing services.
@@ -75,13 +75,22 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 - Web TypeScript: passed.
 - Next.js production build: passed after allowing its existing Google Fonts downloads. The first restricted-network attempt failed only on font downloads.
 - Public Expo config resolved successfully with the original project/bundle identifiers.
+- Native iOS app and widget extension compiled with Xcode 27.2 after the documented scene-lifecycle compatibility fix.
+- A simulator XCTest passed local profile creation, onboarding, all five main screens, and persisted relaunch (1 test, 0 failures). Nine screenshots and the native Podfile.lock are saved under `validation/native-2026-11-19/`.
+- The Expo scene plugin reproduces the tested native files and leaves them unchanged on repeat generation.
 - Git whitespace checks passed. Original checkout remains clean.
 
-These checks verify type safety, selected calculations, error/ownership paths, and bundling. They do not verify native rendering, StoreKit transactions, push permissions, live auth providers, real user sync, or TestFlight parity. No actual purchases, user-photo uploads, account deletions, or production database writes were made during validation.
+These checks verify type safety, selected calculations, error/ownership paths, and bundling. The native smoke test verifies the initial local-mode screens and profile persistence. These checks do not verify every feature, widget rendering, StoreKit transactions, notification permissions, live auth providers, real user sync, or TestFlight parity. No actual purchases, user-photo uploads, account deletions, or production database writes were made during validation.
+
+## New-Mac native compatibility fix
+
+The recovered build-41 and build-45 IPAs both report SDK `iphoneos26.5` and have no scene manifest. The new Mac has Xcode 27.2. The first simulator build compiled but crashed before rendering because UIKit now requires scene lifecycle for apps built with the new SDK. This is a verified compatibility difference, not a newly discovered historical app feature.
+
+`mobile/plugins/withSceneLifecycle.js` uses the scene delegate and React Native factory protocol already present in pinned Expo 57.0.31. It declares the single app scene and moves window creation/React Native startup to Expo's scene delegate, which forwards lifecycle and link callbacks. No dependency, bundle ID, EAS ID, or remote build number changed. This compatibility code is newly authored and is not presented as recovered source. Live authentication redirects and physical-device behavior remain unverified.
 
 ## Required next work before replacing the app
 
-1. Install full Xcode and an iOS simulator runtime, then open Xcode once to finish setup. This Mac currently has only `/Library/Developer/CommandLineTools`; no Xcode application was found. Run the restored app in a development build on a simulator and physical iPhone.
+1. Xcode 27.2 and iOS 27.2 simulators are installed; a local-mode simulator build and navigation smoke test passed. Next test the cloud-enabled development build and a physical iPhone. See `NATIVE-VALIDATION.md` for paths, the discovered SDK compatibility issue, and reproduction commands.
 2. Compare against TestFlight 1.3.5 (41), using the recovered bytecode inventory as the checklist so hidden behavior is not forgotten. Verify every row in `RECOVERY-CHECKLIST.md`.
 3. Verify live Google/email providers and `fitcheckai://auth/callback` allowlisting. Test cold/warm callback links, cancellations, expired links, sign-out and two-account isolation.
 4. Verify RevenueCat's current offering, entitlement `plus`, App Store configuration, sandbox purchase/restore, cancellation, offline access and account changes. No synthetic Plus bypass was added.

@@ -1,0 +1,10 @@
+- Creating native directory (./ios)
+✔ Created native directory | reusing /ios
+- Updating package.json
+✔ Updated package.json | no changes
+- Running prebuild
+» ios: groupIdentifier: Expo Widgets: No group identifier provided, using fallback: group.com.ayushs36.fitcheckai.
+- Running prebuild
+» ios: bundleIdentifier: Expo Widgets: No bundle identifier provided, using fallback: com.ayushs36.fitcheckai.ExpoWidgetsTarget.
+- Running prebuild
+✔ Finished prebuild

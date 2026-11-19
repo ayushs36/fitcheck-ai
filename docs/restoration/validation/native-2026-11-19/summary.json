@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-19",
+  "restorationCommit": "e8197e222551f2a7244a9d977825307b782eb939",
+  "nativeCopy": "/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-ios-validation-2026-11-19",
+  "mode": "local-only",
+  "sourceDifferences": [
+    "mobile/package.json (Expo run scripts only)",
+    "mobile/app.json (scene lifecycle plugin)",
+    "mobile/plugins/withSceneLifecycle.js (new compatibility plugin)"
+  ],
+  "xcode": "27.2 (27B52)",
+  "runtime": "iOS 27.2 (24B8117)",
+  "simulator": "E25A659F-AAE4-4B24-9164-2EDDFC5A8637",
+  "ruby": "4.0.10",
+  "rubyArchiveSha256": "832729e175b3c0864c8417ebc2bdcf1509e3856a08bd866c8bb0de806da6964e",
+  "rubyMetadata": "https://raw.githubusercontent.com/Homebrew/brew/main/Library/Homebrew/vendor/portable-ruby-arm64-darwin",
+  "cocoapods": "1.16.2",
+  "podfileLockSha256": "b2b90284321c5d0e17ac2c0cd2c180b7d9317e15070d20792c00d288925606ff",
+  "bundleId": "com.ayushs36.fitcheckai",
+  "easProjectId": "52e56b43-3cc7-4099-81d2-8635b55fcacd",
+  "appVersion": "1.3.5",
+  "localBuildNumber": "1",
+  "testFlightTarget": "1.3.5 (41)",
+  "published": false,
+  "nativeBuild": "passed after scene lifecycle migration",
+  "uiSmokeTest": {
+    "passed": 1,
+    "failed": 0,
+    "coverage": [
+      "local profile creation",
+      "onboarding",
+      "Today",
+      "Training",
+      "Progress",
+      "Goals",
+      "Settings",
+      "profile and onboarding persistence after relaunch"
+    ]
+  },
+  "pluginMigrationVerified": true,
+  "pluginRepeatGenerationUnchanged": true,
+  "originalBinarySDK": "iphoneos26.5",
+  "newBinarySDK": "iphonesimulator27.2",
+  "fullBuildLogs": "/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-ios-validation-2026-11-19/logs",
+  "logsSha256": {
+    "xcodebuild-release-resumed.log": "b83a366634e5117bb6cb38944e464fa7dd6559f28f4acc3b2f1d8c2b8c51eb78",
+    "xcodebuild-scene.log": "fcbb1bac4216956c54d2b2d36c448874882b5c98814326a83df21c00d730dcc6",
+    "xcodebuild-release.log": "89bab1b6d4a9618e74998b0e4ea9ef1e1736ae4a3cd1748f5af046e9cda4b371"
+  }
+}
