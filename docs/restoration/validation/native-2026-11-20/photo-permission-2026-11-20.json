@@ -1,0 +1,11 @@
+{
+  "simulator": "E25A659F-AAE4-4B24-9164-2EDDFC5A8637",
+  "records": [
+    {
+      "service": "kTCCServicePhotos",
+      "client": "com.ayushs36.fitcheckai",
+      "auth_value": 2,
+      "auth_reason": 2
+    }
+  ]
+}

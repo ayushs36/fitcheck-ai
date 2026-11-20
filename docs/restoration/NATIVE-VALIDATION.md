@@ -1,6 +1,37 @@
-# Native validation — November 19, 2026
+# Native validation — November 19–20, 2026
 
-The reconstructed app now compiles and runs locally on the iPhone 18 Pro simulator (iOS 27.2, build 24B8117), using Xcode 27.2 (27B52). The widget extension compiles and installs with the app; widget display and updates have not yet been exercised.
+The reconstructed app compiles and runs locally on the iPhone 18 Pro simulator (iOS 27.2, build 24B8117), using Xcode 27.2 (27B52). The small Daily Log widget has also been installed and visibly updated. These results do not establish parity with TestFlight 1.3.5 (41).
+
+## Functional checks added November 20
+
+Using the local-only synthetic profile, the following were observed in the simulator UI and, where applicable, confirmed in its stored records:
+
+- Saved November 19 daily log: 180 lb, 2,400 calories, 150 g protein and 8,000 steps. The screen reported 4/4 and the saved record contained those values.
+- Saved `Recovery QA Workout` with Bench press, 8 reps at 135 lb. Empty sets were omitted. Training reported one weighted set and 1,080 lb volume. Workout duration was 244 seconds.
+- Progress displayed one recent weigh-in and a 180 lb average, with insufficient-data guidance for week-to-week comparisons.
+- The saved log and local profile survived app reinstallation. On November 20, Today opened with a new empty form and retained November 19 in recent history. This verifies reopening on a new date, not unattended midnight refresh.
+- Denying photo access produced the actionable “Photos unavailable” message and re-enabled Add photo. Denying notifications produced “Reminders are off” and left Enable reminders available.
+- After the user's explicit simulator-only approval, notification permission was enabled through iOS Settings. Full photo access was enabled and the native picker displayed the imported app icon as a synthetic fixture. Photo selection/persistence and actual reminder scheduling remain separate pending checks.
+- The small Daily Log widget rendered 0/4, then visibly updated to 1/4 after entering an unsaved 179 lb weight. The shared app-group timeline contained the matching count and “3 items left to log.” Draft values currently affect the widget; compare this behavior with TestFlight before changing it. The partial November 20 form was not verified saved.
+- A cloud-enabled Release simulator build compiled successfully using the recovered public production environment. It installed and launched on the empty cloud QA simulator, and the process remained running with no AsyncStorage records. Its sign-in screen and authentication behavior remain visually unverified because Device Hub window access failed. A read-only public Supabase settings request reported Apple, Google and email providers enabled; this does not verify redirect configuration or a completed login.
+
+Evidence is under `validation/native-2026-11-20/`: synthetic storage snapshots, public provider settings, photo-permission record, simulated entitlements, build-log hashes and a summary. No real account, purchase, cloud upload or production write was used. The earlier 221 tests were not rerun for these documentation-only additions.
+
+The computer-control tool intermittently returned `noWindowsAvailable` for coordinate clicks/scrolling, including the native photo picker. Accessible buttons remained usable. Photo import completion, reminder scheduling/delivery, medium widget rendering, widget tap-to-open, full completion styling, background rollover and live services must not be marked passed from these partial checks.
+
+## Simulator signing needed for widget sharing
+
+The initial `CODE_SIGNING_ALLOWED=NO` build launched but did not have a real shared app-group container. Its preferences alone were insufficient evidence of widget communication. Manually applying the iOS entitlement plist with `codesign` produced an app that installed but failed to launch (`NSPOSIXErrorDomain 163`). That unsuccessful artifact is preserved only for diagnostics.
+
+Rebuilding through Xcode with `CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO` succeeded. Xcode generated `*-Simulated.xcent` files and embedded simulator entitlements correctly. The app launched, and `simctl get_app_container` resolved the existing group `group.com.ayushs36.fitcheckai`. The widget then rendered and updated. No Apple certificate, provisioning profile, bundle ID change or new Expo project was needed.
+
+For widget-capable local validation, use the build command below with the signing settings replaced by:
+
+```sh
+CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO build
+```
+
+Products are preserved in the native copy's `products/`: `local/FitCheckCoach.app` (initial unsigned), `local-signed/FitCheckCoach.app` (failed manual-signing experiment), `local-simulator-signed/` (successful Xcode-signed app directory), and `cloud/FitCheckCoach.app` (cloud-enabled unsigned build). Prefer the successful Xcode-signed product for local widget tests. The separate empty cloud QA simulator is `0E7AED14-9673-40EA-8D06-FC140B4DABA2`.
 
 ## What passed
 

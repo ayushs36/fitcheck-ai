@@ -1,0 +1,8 @@
+{
+  "simulator": "0E7AED14-9673-40EA-8D06-FC140B4DABA2",
+  "simctlLaunchSucceeded": true,
+  "processStillRunning": true,
+  "asyncStorageKeyNames": [],
+  "visualSignInScreenVerified": false,
+  "uiBlocker": "Device Hub CUA returned cgWindowNotFound / timeoutReached; coordinate controls previously returned noWindowsAvailable"
+}

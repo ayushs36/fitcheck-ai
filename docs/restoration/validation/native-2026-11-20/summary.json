@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-20",
+  "sourceCommit": "cd1b7e0a6aa8011eee287cc198926922749d0a4a",
+  "target": "TestFlight 1.3.5 (41), parity not established",
+  "localBuild": "1.3.5 (1), simulator-only",
+  "verified": [
+    "Daily log save (Nov 19): 180 lb, 2400 calories, 150 g protein, 8000 steps",
+    "Workout save: Recovery QA Workout, Bench press 8 x 135 lb; 1080 lb volume",
+    "Saved log and profile survived simulator app reinstall",
+    "Nov 20 Today form starts empty, Nov 19 log remains in history",
+    "Photo and notification denial messages recover controls",
+    "Xcode-generated simulator signing launches and creates shared app-group container",
+    "Small Daily Log widget renders 0/4 then updates to 1/4 from unsaved weight form",
+    "Notifications enabled in iOS Settings; app scheduling not yet checked",
+    "Full photo access granted; native picker displays imported app-icon fixture",
+    "Cloud-enabled native build compiles, installs and starts a process on the empty cloud QA simulator; sign-in screen not visually verified"
+  ],
+  "notVerified": [
+    "Photo selection, crop and persistence (computer tool could not click picker: noWindowsAvailable)",
+    "Reminder scheduling/delivery after permission grant",
+    "Medium widget, complete state, tap launch, background midnight refresh",
+    "Live auth, sync, billing and physical iPhone behavior",
+    "TestFlight visual and functional parity"
+  ],
+  "buildProducts": {
+    "localSimulatorSigned": {
+      "bundleIdentifier": "com.ayushs36.fitcheckai",
+      "version": "1.3.5",
+      "build": "1",
+      "hermesSha256": "55124fc361da7356b2fde0437a3e6a336c580122dbe4407e4540981b948a5219"
+    },
+    "cloudUnsigned": {
+      "bundleIdentifier": "com.ayushs36.fitcheckai",
+      "version": "1.3.5",
+      "build": "1",
+      "hermesSha256": "01067224d12d4d42d4785e47fa3fd21363346804d416c11b2e400eb5e1824eb5"
+    }
+  },
+  "uiBlocker": "Device Hub reports noWindowsAvailable / cgWindowNotFound / timeoutReached. Native photo picker selection and cloud screen verification require working computer controls."
+}

@@ -1,0 +1,59 @@
+{
+  "fitcheck-mobile:daily-logs:v1": [
+    {
+      "id": "2026-11-19",
+      "date": "2026-11-19",
+      "goal": "maintain",
+      "weightLbs": 180,
+      "calories": 2400,
+      "proteinGrams": 150,
+      "steps": 8000,
+      "createdAt": "2026-11-20T00:06:37.782Z",
+      "updatedAt": "2026-11-20T00:06:37.782Z"
+    }
+  ],
+  "fitcheck-mobile:workout-sessions:v1": [
+    {
+      "id": "workout-1795133483184-h3n0my",
+      "date": "2026-11-19",
+      "type": "Recovery QA Workout",
+      "exercises": [
+        {
+          "id": "exercise-1795133204201-xh0dpi",
+          "name": "Bench press",
+          "sets": [
+            {
+              "id": "set-1795133204202-rhabpr",
+              "reps": 8,
+              "weightLbs": 135,
+              "isBodyweight": false,
+              "formFocus": false,
+              "isWarmup": false
+            }
+          ]
+        }
+      ],
+      "durationSeconds": 244,
+      "createdAt": "2026-11-20T00:11:23.183Z",
+      "updatedAt": "2026-11-20T00:11:23.183Z"
+    }
+  ],
+  "fitcheck-mobile:user-settings:v1": {
+    "unitSystem": "imperial",
+    "defaultGoal": "maintain",
+    "hasCompletedOnboarding": true,
+    "updatedAt": "2026-11-19T20:15:02.797Z"
+  },
+  "fitcheck-mobile:progress-photos:v1": [],
+  "unsignedWidgetSnapshot": [
+    {
+      "props": {
+        "title": "Daily log complete",
+        "detail": "Nice work. You're all set.",
+        "completed": 4.0,
+        "total": 4.0
+      },
+      "timestamp": 1795133594034
+    }
+  ]
+}

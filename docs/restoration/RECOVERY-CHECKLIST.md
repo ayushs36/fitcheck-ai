@@ -4,6 +4,8 @@ The original project is `/Users/ayushsharma/Developer/fitcheck-ai`. Mobile code 
 
 **Current authorization:** the user subsequently approved implementation in the separate `codex/restore-build-41` checkout. Continue from `STATUS.md`; do not repeat the initial approval request. Preserve the original checkout, Apple/EAS identifiers and recovery evidence. No publishing, backend deployment or replacement of TestFlight is authorized by this checkpoint.
 
+The user also explicitly approved notifications, photo access, and Daily Log widget installation **on the test simulator using synthetic data only**. Permission-denial paths, Settings grants, and small-widget updates have been checked; see `NATIVE-VALIDATION.md` for coverage. This does not authorize real-user cloud writes or purchases.
+
 Read `STATUS.md` here and the recovery README, `build-41/config/`, `backend/`, `web-deployment/recovered-source/`, and `comparison-summary.json` in the sibling recovery directory. Use `feature-functions/index.json` to locate relevant bytecode. Do not describe the original 1.3.5 TypeScript source as recovered.
 
 ## Areas requiring parity verification

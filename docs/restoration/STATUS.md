@@ -1,6 +1,6 @@
 # FitCheck Coach build 41 restoration checkpoint
 
-Updated November 19, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
+Updated November 20, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
 
 ## Where development now lives
 
@@ -78,9 +78,11 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 - Native iOS app and widget extension compiled with Xcode 27.2 after the documented scene-lifecycle compatibility fix.
 - A simulator XCTest passed local profile creation, onboarding, all five main screens, and persisted relaunch (1 test, 0 failures). Nine screenshots and the native Podfile.lock are saved under `validation/native-2026-11-19/`.
 - The Expo scene plugin reproduces the tested native files and leaves them unchanged on repeat generation.
+- Native functional checks passed daily-log/workout saving, persistence across reinstall, new-date opening, and permission-denial handling. The small widget installed and visibly updated from 0/4 to 1/4 using a real shared app-group container after Xcode simulator signing. Notification/photo permissions were granted only on the synthetic test simulator. See `NATIVE-VALIDATION.md` and `validation/native-2026-11-20/` for exact coverage and pending checks.
+- A cloud-enabled native simulator build compiled, installed and started a process on the separate empty cloud QA simulator. Its screen could not be verified because Device Hub window access failed. Public Supabase settings reported Apple/Google/email enabled; completed authentication is still unverified.
 - Git whitespace checks passed. Original checkout remains clean.
 
-These checks verify type safety, selected calculations, error/ownership paths, and bundling. The native smoke test verifies the initial local-mode screens and profile persistence. These checks do not verify every feature, widget rendering, StoreKit transactions, notification permissions, live auth providers, real user sync, or TestFlight parity. No actual purchases, user-photo uploads, account deletions, or production database writes were made during validation.
+These checks verify type safety, selected calculations, error/ownership paths, bundling, and the specific native behaviors listed above. They do not verify every feature, medium-widget rendering/background refresh, StoreKit transactions, notification scheduling/delivery, completed photo import, live authentication, real user sync, or TestFlight parity. No actual purchases, user-photo uploads, account deletions, or production database writes were made during validation.
 
 ## New-Mac native compatibility fix
 

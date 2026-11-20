@@ -1,0 +1,4 @@
+Command line invocation:
+** BUILD SUCCEEDED **
+Full log: /Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-ios-validation-2026-11-19/logs/xcodebuild-simulator-entitlements.log
+SHA-256: 566194f7a24274e7b823a29090bea48cae591ccb3aa3aec6f08ca7dd1915c3fc
