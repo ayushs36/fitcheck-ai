@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-21",
+  "permanentCheckout": "/Users/ayushsharma/Developer/fitcheck-coach-restored",
+  "priorCheckout": "/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-restoration-build-41",
+  "copiedCommit": "ea122bf1756fa3d9ddcca0d34014d100875bbe33",
+  "branch": "codex/restore-build-41",
+  "origin": "https://github.com/ayushs36/fitcheck-ai.git",
+  "githubVisibility": "public",
+  "remotePushPerformed": false,
+  "independentGitClone": true,
+  "dependencyMethod": "APFS copy of existing pinned node_modules; no npm install or upgrades",
+  "mobileTypecheck": "passed in permanent checkout",
+  "configurationHashes": {
+    "package-lock.json": "0c34320a0f77c12cdcb2893ecc07f1e5d77cafaa39b47140e92e9277f8d318e1",
+    "mobile/package-lock.json": "7da8425212a36b84ce66843bcde4cb3b2167573b9bf235b20e681e6c21101788",
+    "mobile/app.json": "6dcf5ee75c86e183f7951bc4e0a5db5375780d0c11767d1708bb4d0686b84ca3",
+    "mobile/eas.json": "86ca7ddb7458039b04ff244408f454e4813738133e723dcf87e747b9901f6495"
+  },
+  "originalCheckoutPreserved": true
+}

@@ -1,12 +1,12 @@
 # Restoration checklist and future-chat handoff
 
-The original project is `/Users/ayushsharma/Developer/fitcheck-ai`. Mobile code is in `mobile/`. Source is still at `eb6e18f` / 1.1.0. The parity target is TestFlight **1.3.5 (41)**. Build **1.3.7 (45)** is separate evidence, not an automatically selected replacement.
+The original project is `/Users/ayushsharma/Developer/fitcheck-ai`; that preserved baseline remains at `eb6e18f` / 1.1.0. Current development is `/Users/ayushsharma/Developer/fitcheck-coach-restored`, branch `codex/restore-build-41`. Mobile code is in `mobile/`. The parity target is TestFlight **1.3.5 (41)**. Build **1.3.7 (45)** is separate evidence, not an automatically selected replacement.
 
 **Current authorization:** the user subsequently approved implementation in the separate `codex/restore-build-41` checkout. Continue from `STATUS.md`; do not repeat the initial approval request. Preserve the original checkout, Apple/EAS identifiers and recovery evidence. No publishing, backend deployment or replacement of TestFlight is authorized by this checkpoint.
 
 The user also explicitly approved notifications, photo access, and Daily Log widget installation **on the test simulator using synthetic data only**. Permission-denial paths, Settings grants, and small-widget updates have been checked; see `NATIVE-VALIDATION.md` for coverage. This does not authorize real-user cloud writes or purchases.
 
-Read `STATUS.md` here and the recovery README, `build-41/config/`, `backend/`, `web-deployment/recovered-source/`, and `comparison-summary.json` in the sibling recovery directory. Use `feature-functions/index.json` to locate relevant bytecode. Do not describe the original 1.3.5 TypeScript source as recovered.
+Read `STATUS.md` here for the absolute evidence locations, then the recovery README, `build-41/config/`, `backend/`, `web-deployment/recovered-source/`, and `comparison-summary.json` in the preserved recovery directory. Use `feature-functions/index.json` to locate relevant bytecode. Do not describe the original 1.3.5 TypeScript source as recovered.
 
 ## Areas requiring parity verification
 
@@ -33,6 +33,6 @@ Read `STATUS.md` here and the recovery README, `build-41/config/`, `backend/`, `
 
 ## Suggested next-chat instruction
 
-> Read the FitCheck recovery README and RESTORATION-CHECKLIST in the attached/local recovery folder. Continue from the saved evidence; do not repeat account login or downloads already completed. The repository at ~/Developer/fitcheck-ai remains version 1.1.0. TestFlight 1.3.5 (41) is the parity target; 1.3.7 (45) is separate. Distinguish original deployed source, decoded data and reconstructed code. Implementation in the separate restoration checkout is already approved. Read STATUS.md, retain provenance, continue the outstanding checks, and do not deploy or replace the live app. Preserve bundle ID com.ayushs36.fitcheckai and EAS project ID 52e56b43-3cc7-4099-81d2-8635b55fcacd.
+> Work in /Users/ayushsharma/Developer/fitcheck-coach-restored. Read AGENTS.md, docs/restoration/STATUS.md, RECOVERY-CHECKLIST.md and NATIVE-VALIDATION.md, plus the recovery README at the evidence path recorded in STATUS.md. Confirm the current branch and latest commit. Continue from the saved evidence; do not repeat account login or downloads already completed. The repository at ~/Developer/fitcheck-ai remains version 1.1.0. TestFlight 1.3.5 (41) is the parity target; 1.3.7 (45) is separate. Distinguish original deployed source, decoded data and reconstructed code. Implementation in the separate restoration checkout is already approved. Read STATUS.md, retain provenance, continue the outstanding checks, and do not deploy or replace the live app. Preserve bundle ID com.ayushs36.fitcheckai and EAS project ID 52e56b43-3cc7-4099-81d2-8635b55fcacd.
 
 The archived IPAs and bytecode capture executable behavior that screenshots cannot show. Remaining unknowns are explicitly tracked above rather than left to memory.

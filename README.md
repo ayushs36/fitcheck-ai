@@ -1,3 +1,5 @@
+> **FitCheck Coach recovery:** Current development is in `~/Developer/fitcheck-coach-restored` on `codex/restore-build-41`. Read [the recovery status](docs/restoration/STATUS.md) and [the feature checklist](docs/restoration/RECOVERY-CHECKLIST.md) first. The mobile reconstruction targets TestFlight 1.3.5 (41); full parity remains unverified. The original `~/Developer/fitcheck-ai` checkout remains preserved. Mobile code is in `mobile/`; the web-app documentation follows below.
+
 # FitCheck AI
 
 FitCheck AI is a fitness analytics web app built around an AI coaching agent. It

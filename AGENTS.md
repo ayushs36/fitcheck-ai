@@ -3,3 +3,19 @@
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
+
+
+# FitCheck Coach recovery and development
+
+Before making changes, read `docs/restoration/STATUS.md`, `docs/restoration/RECOVERY-CHECKLIST.md`, and `docs/restoration/NATIVE-VALIDATION.md`. Confirm the working directory, current branch, latest commit, and relevant outstanding checks.
+
+- The permanent development checkout is `/Users/ayushsharma/Developer/fitcheck-coach-restored`, branch `codex/restore-build-41`. Work on the latest commit; do not reset to a checkpoint mentioned in an older chat.
+- `/Users/ayushsharma/Developer/fitcheck-ai` is the preserved older GitHub baseline. The earlier restoration checkout in the Codex visualizations directory is also preserved. Do not develop in both copies or overwrite either baseline.
+- The mobile app is in `mobile/`; the repository root also contains the original Next.js web app. Read mobile configuration before choosing run/build commands.
+- Target TestFlight 1.3.5 (41). Build 1.3.7 (45) is separate evidence. The source is a reconstruction; passing tests or matching version strings does not establish complete TestFlight parity.
+- Preserve Apple bundle identifier `com.ayushs36.fitcheckai`, EAS project ID `52e56b43-3cc7-4099-81d2-8635b55fcacd`, and widget group `group.com.ayushs36.fitcheckai`. Do not create another Expo project or upgrade dependencies as part of recovery.
+- Implementation in the separate restoration checkout and simulator-only notification/photo/widget tests with synthetic data are already authorized. Continue within that scope without asking for it again. Remote publishing, backend deployment, real-account data changes, purchases and replacement of TestFlight require the user's specific authorization.
+- Keep recovered evidence separate from new fixes. Update the recovery status and relevant validation evidence when behavior or verification changes; state what remains unverified.
+- Relevant checks from `mobile/`: `npm run typecheck`, `npm run test:cloud`, and `npm run typecheck:server` for backend changes. Run checks appropriate to the change; documentation-only edits do not need the full test suite.
+- Plain `npm start` from `mobile/` runs local mode. The signed native QA products and reproduction commands are in NATIVE-VALIDATION.md. No private `.env` has been recovered here.
+- `origin` in this permanent checkout points to GitHub. `recovery-local` points to the preserved prior checkout and is for reference only. No remote backup has been made until a push is explicitly completed and verified. Never push to `recovery-local`.

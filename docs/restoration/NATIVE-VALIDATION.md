@@ -57,7 +57,7 @@ The plugin was tested against the old generated AppDelegate/Info.plist and repro
 
 ## Locations and versions
 
-- Development source: sibling `fitcheck-restoration-build-41`, branch `codex/restore-build-41`.
+- Current development source: `/Users/ayushsharma/Developer/fitcheck-coach-restored`, branch `codex/restore-build-41`. Earlier validation used the preserved `fitcheck-restoration-build-41` checkout.
 - Isolated native copy: `/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-ios-validation-2026-11-19`.
 - Native Xcode workspace: `mobile/ios/FitCheckCoach.xcworkspace` within that copy.
 - Simulator: `E25A659F-AAE4-4B24-9164-2EDDFC5A8637`.

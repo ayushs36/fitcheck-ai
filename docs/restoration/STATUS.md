@@ -4,11 +4,12 @@ Updated November 21, 2026. This is reconstructed development source, **not a ver
 
 ## Where development now lives
 
-- Restoration checkout: `/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-restoration-build-41`
+- Permanent development checkout: `/Users/ayushsharma/Developer/fitcheck-coach-restored`
+- Earlier restoration checkout: `/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-restoration-build-41`, preserved as a prior checkpoint. Continue development only in the permanent checkout.
 - Branch: `codex/restore-build-41`
 - Original checkout: `/Users/ayushsharma/Developer/fitcheck-ai`, still clean at `eb6e18f1507da70389a6a3e1a92d6afe056745ed`.
-- Recovery evidence: sibling directory `fitcheck-recovery-2026-11-16`. Its README and original recovery ZIP remain unchanged.
-- The restoration checkout's Git `origin` is the original local checkout. Do not push to it. Nothing has been pushed, deployed, submitted, or installed over TestFlight.
+- Recovery evidence: `/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-recovery-2026-11-16`. Its README and original recovery ZIP remain unchanged.
+- In this permanent checkout, `origin` points to `https://github.com/ayushs36/fitcheck-ai.git`; `recovery-local` points to the earlier restoration checkout. Do not push to `recovery-local`. The prior checkout still has a local origin and must not be pushed. No restoration branch has been pushed, deployed, submitted, or installed over TestFlight.
 
 The user approved restoring build 41 in a separate development copy after the recovery audit. Continue that implementation without asking again. Publishing, cloud schema changes, and production releases are outside this checkpoint.
 
@@ -104,4 +105,4 @@ The recovered build-41 and build-45 IPAs both report SDK `iphoneos26.5` and have
 7. Test widget first installation, small/medium layout and day rollover. The pinned widget plugin does not declare `ios.initialLayout` in its current option type even though the recovered config contains it; it has been preserved, and first-run widget behavior must be checked natively. Snapshot updates alone do not prove background midnight refresh.
 8. Verify reminder permission denial, daily completion suppression, weekly decision suppression, timezone/DST and sign-out cleanup.
 9. Review visual differences, assets and remaining web source before claiming complete reconstruction. Additional functionality may remain in the compiled bundle beyond the reconstructed features listed here.
-10. After device parity review, move development into the chosen permanent workspace, back up this branch and the recovery archive off this Mac, and plan an explicitly approved development/TestFlight build. Do not deploy or increment remote versions merely to test these sources.
+10. The permanent development workspace is now established with project startup guidance in AGENTS.md. Back up this branch and the recovery archive off this Mac, then after device parity review plan an explicitly approved development/TestFlight build. Do not deploy or increment remote versions merely to test these sources.
