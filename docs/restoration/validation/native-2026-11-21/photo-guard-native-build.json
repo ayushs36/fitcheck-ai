@@ -1,0 +1,14 @@
+{
+  "result": "BUILD SUCCEEDED",
+  "sourceChange": "photo metadata preservation guard",
+  "logPath": "/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-ios-validation-2026-11-19/logs/xcodebuild-photo-guard-2026-11-21.log",
+  "logSha256": "82e1b6e957d9508e197406acfafecf0f66f78b36a293d3f93ffd9c32df48547f",
+  "productPath": "/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-ios-validation-2026-11-19/products/cloud-photo-guard-2026-11-21",
+  "version": "1.3.5",
+  "build": "1",
+  "bundleIdentifier": "com.ayushs36.fitcheckai",
+  "hermesSha256": "75b5c0f42a72736c79759d4fa8a59c4becb68181da53785d7921b303fedc1341",
+  "photoSourceSha256": "b41806c5f04a48131b9856623cc13584c1aa322d79f3deaa7c720c8023fcbd41",
+  "uiTested": false,
+  "note": "Compiled after 225 automated tests and mobile typecheck passed. Device Hub controls remain unreliable; no live login or production writes."
+}

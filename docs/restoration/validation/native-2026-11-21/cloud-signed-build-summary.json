@@ -1,0 +1,17 @@
+{
+  "buildSucceeded": true,
+  "logPath": "/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-ios-validation-2026-11-19/logs/xcodebuild-cloud-simulator-signed.log",
+  "logSha256": "5d52e2e9bd654f0fa27db69712bb11d7d48f83a365bc99dacd83f37de25cf5f6",
+  "signingSettings": [
+    "CODE_SIGNING_ALLOWED=YES",
+    "CODE_SIGN_IDENTITY=-",
+    "CODE_SIGNING_REQUIRED=NO"
+  ],
+  "unsignedUI": "Sign-in controls visible; SecureStore missing-entitlement error",
+  "signedUI": "Not verified: Device Hub timeout",
+  "signedProcessLaunch": true,
+  "noLiveSignInAttempted": true,
+  "runtimeLogPath": "/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-ios-validation-2026-11-19/logs/cloud-signed-launch-2026-11-21.log",
+  "runtimeLogSha256": "b147b877686c783d139d472422f89c4d12db083db6b17423c47ecabf08a857b2",
+  "runtimeLogNote": "No KeyChainException or missing-entitlement exception appeared in this captured log. Absence in logs does not verify the on-screen result."
+}

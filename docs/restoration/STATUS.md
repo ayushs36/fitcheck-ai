@@ -1,6 +1,6 @@
 # FitCheck Coach build 41 restoration checkpoint
 
-Updated November 20, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
+Updated November 21, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
 
 ## Where development now lives
 
@@ -49,6 +49,7 @@ These are implementation decisions, not claims about the missing original source
 - Billing operations serialized and bound to an active account. Late customer results are rejected after sign-out/account switching.
 - Photo remote paths and identity checked against the current account; restored file names include the owner. Photos larger than the recovered bucket's 8 MiB limit are rejected before upload.
 - Native notification updates serialized; account closure clears schedules and the widget count.
+- Unreadable photo metadata now stops loading rather than being converted to an empty or filtered collection that Progress would persist over the original. Missing metadata and valid empty collections still work. This preserves damaged records for recovery; it does not repair them automatically.
 - Program replacement asks before discarding an existing workout draft. Metric program loads convert to display units before entering the baseline workout composer.
 - Custom program UI rejects zero starting loads because the recovered saved-record validator requires a positive value, although the recovered constructor accepts zero.
 - TypeScript server checks map Deno's `npm:@supabase/supabase-js` import to the installed package declarations. Deployed server files remain unchanged.
@@ -70,6 +71,7 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 - Mobile TypeScript: passed.
 - Supabase TypeScript, including restored RevenueCat handler/server: passed.
 - Mobile/backend tests: **221 passed, 0 failed**.
+- After the photo-metadata preservation fix: **225 passed, 0 failed**, including four new storage regression tests; mobile TypeScript passed again. The new regression failed before the fix and passed afterward. The cloud-enabled signed native build including this fix also compiled successfully. Logs and build hashes are under `validation/native-2026-11-21/`.
 - Local-mode iOS Hermes export: passed before the final photo/reminder additions.
 - Final cloud-enabled iOS Hermes export: passed, 948 modules, output hash recorded in `validation/summary.json`.
 - Web TypeScript: passed.
@@ -80,6 +82,7 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 - The Expo scene plugin reproduces the tested native files and leaves them unchanged on repeat generation.
 - Native functional checks passed daily-log/workout saving, persistence across reinstall, new-date opening, and permission-denial handling. The small widget installed and visibly updated from 0/4 to 1/4 using a real shared app-group container after Xcode simulator signing. Notification/photo permissions were granted only on the synthetic test simulator. See `NATIVE-VALIDATION.md` and `validation/native-2026-11-20/` for exact coverage and pending checks.
 - A cloud-enabled native simulator build compiled, installed and started a process on the separate empty cloud QA simulator. Its screen could not be verified because Device Hub window access failed. Public Supabase settings reported Apple/Google/email enabled; completed authentication is still unverified.
+- Subsequent inspection of the unsigned cloud build showed the Apple/Google/email sign-in screen and a SecureStore missing-entitlement error. Rebuilding with Xcode simulator signing succeeded and the signed app launched. The signed screen/error resolution remains unverified because Device Hub subsequently timed out. Use signed simulator builds for cloud and widget checks; unsigned launch alone was insufficient validation.
 - Git whitespace checks passed. Original checkout remains clean.
 
 These checks verify type safety, selected calculations, error/ownership paths, bundling, and the specific native behaviors listed above. They do not verify every feature, medium-widget rendering/background refresh, StoreKit transactions, notification scheduling/delivery, completed photo import, live authentication, real user sync, or TestFlight parity. No actual purchases, user-photo uploads, account deletions, or production database writes were made during validation.
@@ -97,7 +100,7 @@ The recovered build-41 and build-45 IPAs both report SDK `iphoneos26.5` and have
 3. Verify live Google/email providers and `fitcheckai://auth/callback` allowlisting. Test cold/warm callback links, cancellations, expired links, sign-out and two-account isolation.
 4. Verify RevenueCat's current offering, entitlement `plus`, App Store configuration, sandbox purchase/restore, cancellation, offline access and account changes. No synthetic Plus bypass was added.
 5. Resolve the recovered backend's **Apple-only account-deletion restriction** before claiming Google/email accounts have working deletion. The restored UI still uses the existing Apple reauthentication deletion flow. The recovered photo cleanup lists at most 100 files, so larger account cleanup remains an identified limitation.
-6. Test photo restoration, denied permissions, missing files, interrupted uploads and account changes. The recovered restoration window lists 100 remote objects and displays 12. JSON record exports do not include image bytes. The original metadata loader's malformed-JSON behavior also needs review before release.
+6. Test photo restoration, denied permissions, missing files, interrupted uploads and account changes. The recovered restoration window lists 100 remote objects and displays 12. JSON record exports do not include image bytes. The metadata loader now rejects unreadable records without overwriting them; damaged-data repair remains a separate recovery task.
 7. Test widget first installation, small/medium layout and day rollover. The pinned widget plugin does not declare `ios.initialLayout` in its current option type even though the recovered config contains it; it has been preserved, and first-run widget behavior must be checked natively. Snapshot updates alone do not prove background midnight refresh.
 8. Verify reminder permission denial, daily completion suppression, weekly decision suppression, timezone/DST and sign-out cleanup.
 9. Review visual differences, assets and remaining web source before claiming complete reconstruction. Additional functionality may remain in the compiled bundle beyond the reconstructed features listed here.

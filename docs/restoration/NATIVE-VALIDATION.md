@@ -1,6 +1,14 @@
-# Native validation — November 19–20, 2026
+# Native validation — November 19–21, 2026
 
 The reconstructed app compiles and runs locally on the iPhone 18 Pro simulator (iOS 27.2, build 24B8117), using Xcode 27.2 (27B52). The small Daily Log widget has also been installed and visibly updated. These results do not establish parity with TestFlight 1.3.5 (41).
+
+## November 21 checkpoint
+
+The unsigned cloud build's screen was eventually observed: Apple, Google and email controls rendered, but startup reported `SecureStore` / `KeyChainException: A required entitlement is not present`. A successful process launch had not revealed this error. The cloud app was rebuilt with Xcode's simulator signing settings below, installed and launched. The product is preserved at `products/cloud-simulator-signed/` in the native validation copy. Device Hub then returned window errors/timeouts, so removal of the on-screen keychain error and actual authentication remain unverified. No credentials were entered or sign-in email requested.
+
+Source review also reproduced a photo data-loss path: `loadProgressPhotos` returned an empty array for malformed JSON or a non-array payload, and silently filtered invalid entries. `ProgressPhotosCard` saves the loaded collection after file migration, which could overwrite those unreadable records. The loader now rejects the entire unreadable collection. The card's existing failed-load handling blocks adding photos and preserves the original metadata. Valid local records, remote-only references, a missing storage key and an explicitly empty array continue to load. No automatic repair or deletion is performed.
+
+The new malformed-metadata regression failed before the change. Afterward, all **225 mobile/backend tests passed** and mobile TypeScript passed. Four new tests cover missing/empty collections, valid round trips, malformed/partially invalid records and storage read failures. This is a new preservation safeguard, not a claim about the original TestFlight implementation. Full photo picker/crop/persistence testing is still pending. The isolated native copy was updated with this one source change, and its signed cloud-enabled Release build passed. That product is preserved at `products/cloud-photo-guard-2026-11-21/`; it has not been UI-tested. Evidence and build hashes are under `validation/native-2026-11-21/`.
 
 ## Functional checks added November 20
 
@@ -66,7 +74,7 @@ EXPO_PUBLIC_ACCOUNT_SYNC_ENABLED=false EXPO_NO_TELEMETRY=1 xcodebuild \
   -workspace mobile/ios/FitCheckCoach.xcworkspace -scheme FitCheckCoach \
   -configuration Release -sdk iphonesimulator \
   -destination 'platform=iOS Simulator,id=E25A659F-AAE4-4B24-9164-2EDDFC5A8637' \
-  -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build
+  -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO build
 ```
 
 The product is `DerivedData/Build/Products/Release-iphonesimulator/FitCheckCoach.app`. It embeds its JavaScript bundle and does not require Metro. Install/launch only on the test simulator with `xcrun simctl install` and `xcrun simctl launch`. The local profile from the successful test remains in that simulator. The onboarding test expects a fresh app data container; do not erase an existing device or account just to rerun it.

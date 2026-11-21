@@ -1,0 +1,12 @@
+{
+  "reviewDate": "2026-11-21",
+  "regressionFailedBeforeFix": true,
+  "targetedTestsPassed": 9,
+  "fullTestsPassed": 225,
+  "fullTestsFailed": 0,
+  "mobileTypecheck": "passed",
+  "behavior": "Reject malformed JSON, non-array or partly invalid photo metadata; preserve stored data instead of saving an empty/partial replacement",
+  "nativePhotoWorkflow": "Not yet verified",
+  "source": "mobile/src/storage/progressPhotos.ts",
+  "tests": "mobile/tests/progressPhotoStorage.test.mjs"
+}
