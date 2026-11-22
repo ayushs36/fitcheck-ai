@@ -1,0 +1,276 @@
+(node:99230) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/supabase/functions/delete-account/supabase.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ deletion uses server-verified Apple identity and hard deletes only verified caller (1.101583ms)
+✔ deletion cannot target an unverified or different account (0.129584ms)
+✔ missing, ambiguous, foreign, or anonymous Apple identity fails closed (0.169375ms)
+✔ failed reauthentication clears previous deletion authorization (0.355334ms)
+✔ Supabase service errors stay generic and cannot report deletion success (0.205875ms)
+✖ photo deletion drains more than one page without skipping records or touching another account (1.660083ms)
+✔ photo deletion requires the verified owner before any storage request (0.11125ms)
+✖ later photo-list and remove failures stop cleanup with a generic error (0.175791ms)
+✖ repeated undeleted objects cannot cause an endless cleanup loop or false success (0.107125ms)
+✖ invalid object names or missing listing data fail before deletion (0.129083ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 6
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 108.571833
+
+✖ failing tests:
+
+test at mobile/tests/supabaseDeletion.test.mjs:87:1
+✖ photo deletion drains more than one page without skipping records or touching another account (1.660083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'owner/photo-0100.jpg',
+  +   'owner/photo-0101.jpg',
+  +   'owner/photo-0102.jpg',
+  +   'owner/photo-0103.jpg',
+  +   'owner/photo-0104.jpg',
+  +   'owner/photo-0105.jpg',
+  +   'owner/photo-0106.jpg',
+  +   'owner/photo-0107.jpg',
+  +   'owner/photo-0108.jpg',
+  +   'owner/photo-0109.jpg',
+  +   'owner/photo-0110.jpg',
+  +   'owner/photo-0111.jpg',
+  +   'owner/photo-0112.jpg',
+  +   'owner/photo-0113.jpg',
+  +   'owner/photo-0114.jpg',
+  +   'owner/photo-0115.jpg',
+  +   'owner/photo-0116.jpg',
+  +   'owner/photo-0117.jpg',
+  +   'owner/photo-0118.jpg',
+  +   'owner/photo-0119.jpg',
+  +   'owner/photo-0120.jpg',
+  +   'owner/photo-0121.jpg',
+  +   'owner/photo-0122.jpg',
+  +   'owner/photo-0123.jpg',
+  +   'owner/photo-0124.jpg',
+  +   'owner/photo-0125.jpg',
+  +   'owner/photo-0126.jpg',
+  +   'owner/photo-0127.jpg',
+  +   'owner/photo-0128.jpg',
+  +   'owner/photo-0129.jpg',
+  +   'owner/photo-0130.jpg',
+  +   'owner/photo-0131.jpg',
+  +   'owner/photo-0132.jpg',
+  +   'owner/photo-0133.jpg',
+  +   'owner/photo-0134.jpg',
+  +   'owner/photo-0135.jpg',
+  +   'owner/photo-0136.jpg',
+  +   'owner/photo-0137.jpg',
+  +   'owner/photo-0138.jpg',
+  +   'owner/photo-0139.jpg',
+  +   'owner/photo-0140.jpg',
+  +   'owner/photo-0141.jpg',
+  +   'owner/photo-0142.jpg',
+  +   'owner/photo-0143.jpg',
+  +   'owner/photo-0144.jpg',
+  +   'owner/photo-0145.jpg',
+  +   'owner/photo-0146.jpg',
+  +   'owner/photo-0147.jpg',
+  +   'owner/photo-0148.jpg',
+  +   'owner/photo-0149.jpg',
+  +   'owner/photo-0150.jpg',
+  +   'owner/photo-0151.jpg',
+  +   'owner/photo-0152.jpg',
+  +   'owner/photo-0153.jpg',
+  +   'owner/photo-0154.jpg',
+  +   'owner/photo-0155.jpg',
+  +   'owner/photo-0156.jpg',
+  +   'owner/photo-0157.jpg',
+  +   'owner/photo-0158.jpg',
+  +   'owner/photo-0159.jpg',
+  +   'owner/photo-0160.jpg',
+  +   'owner/photo-0161.jpg',
+  +   'owner/photo-0162.jpg',
+  +   'owner/photo-0163.jpg',
+  +   'owner/photo-0164.jpg',
+  +   'owner/photo-0165.jpg',
+  +   'owner/photo-0166.jpg',
+  +   'owner/photo-0167.jpg',
+  +   'owner/photo-0168.jpg',
+  +   'owner/photo-0169.jpg',
+  +   'owner/photo-0170.jpg',
+  +   'owner/photo-0171.jpg',
+  +   'owner/photo-0172.jpg',
+  +   'owner/photo-0173.jpg',
+  +   'owner/photo-0174.jpg',
+  +   'owner/photo-0175.jpg',
+  +   'owner/photo-0176.jpg',
+  +   'owner/photo-0177.jpg',
+  +   'owner/photo-0178.jpg',
+  +   'owner/photo-0179.jpg',
+  +   'owner/photo-0180.jpg',
+  +   'owner/photo-0181.jpg',
+  +   'owner/photo-0182.jpg',
+  +   'owner/photo-0183.jpg',
+  +   'owner/photo-0184.jpg',
+  +   'owner/photo-0185.jpg',
+  +   'owner/photo-0186.jpg',
+  +   'owner/photo-0187.jpg',
+  +   'owner/photo-0188.jpg',
+  +   'owner/photo-0189.jpg',
+  +   'owner/photo-0190.jpg',
+  +   'owner/photo-0191.jpg',
+  +   'owner/photo-0192.jpg',
+  +   'owner/photo-0193.jpg',
+  +   'owner/photo-0194.jpg',
+  +   'owner/photo-0195.jpg',
+  +   'owner/photo-0196.jpg',
+  +   'owner/photo-0197.jpg',
+  +   'owner/photo-0198.jpg',
+  +   'owner/photo-0199.jpg',
+  +   'owner/photo-0200.jpg',
+  +   'owner/photo-0201.jpg',
+  +   'owner/photo-0202.jpg',
+  +   'owner/photo-0203.jpg',
+  +   'owner/photo-0204.jpg',
+  +   'owner/photo-0205.jpg',
+  +   'owner/photo-0206.jpg',
+  +   'owner/photo-0207.jpg',
+  +   'owner/photo-0208.jpg',
+  +   'owner/photo-0209.jpg',
+  +   'owner/photo-0210.jpg',
+  +   'owner/photo-0211.jpg',
+  +   'owner/photo-0212.jpg',
+  +   'owner/photo-0213.jpg',
+  +   'owner/photo-0214.jpg',
+  +   'owner/photo-0215.jpg',
+  +   'owner/photo-0216.jpg',
+  +   'owner/photo-0217.jpg',
+  +   'owner/photo-0218.jpg',
+  +   'owner/photo-0219.jpg',
+  +   'owner/photo-0220.jpg',
+  +   'owner/photo-0221.jpg',
+  +   'owner/photo-0222.jpg',
+  +   'owner/photo-0223.jpg',
+  +   'owner/photo-0224.jpg',
+  +   'owner/photo-0225.jpg',
+  +   'owner/photo-0226.jpg',
+  +   'owner/photo-0227.jpg',
+  +   'owner/photo-0228.jpg',
+  +   'owner/photo-0229.jpg',
+  +   'owner/photo-0230.jpg',
+  +   'owner/photo-0231.jpg',
+  +   'owner/photo-0232.jpg',
+  +   'owner/photo-0233.jpg',
+  +   'owner/photo-0234.jpg',
+  +   'owner/photo-0235.jpg',
+  +   'owner/photo-0236.jpg',
+  +   'owner/photo-0237.jpg',
+  +   'owner/photo-0238.jpg',
+  +   'owner/photo-0239.jpg',
+  +   'owner/photo-0240.jpg',
+  +   'owner/photo-0241.jpg',
+  +   'owner/photo-0242.jpg',
+  +   'owner/photo-0243.jpg',
+  +   'owner/photo-0244.jpg',
+  +   'owner/photo-0245.jpg',
+  +   'owner/photo-0246.jpg',
+  +   'owner/photo-0247.jpg',
+  +   'owner/photo-0248.jpg',
+  +   'owner/photo-0249.jpg',
+      'another-account/keep.jpg'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/tests/supabaseDeletion.test.mjs:91:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'owner/photo-0100.jpg', 'owner/photo-0101.jpg', 'owner/photo-0102.jpg',
+      'owner/photo-0103.jpg', 'owner/photo-0104.jpg', 'owner/photo-0105.jpg',
+      'owner/photo-0106.jpg', 'owner/photo-0107.jpg', 'owner/photo-0108.jpg',
+      'owner/photo-0109.jpg', 'owner/photo-0110.jpg', 'owner/photo-0111.jpg',
+      'owner/photo-0112.jpg', 'owner/photo-0113.jpg', 'owner/photo-0114.jpg',
+      'owner/photo-0115.jpg', 'owner/photo-0116.jpg', 'owner/photo-0117.jpg',
+      'owner/photo-0118.jpg', 'owner/photo-0119.jpg', 'owner/photo-0120.jpg',
+      'owner/photo-0121.jpg', 'owner/photo-0122.jpg', 'owner/photo-0123.jpg',
+      'owner/photo-0124.jpg', 'owner/photo-0125.jpg', 'owner/photo-0126.jpg',
+      'owner/photo-0127.jpg', 'owner/photo-0128.jpg', 'owner/photo-0129.jpg',
+      'owner/photo-0130.jpg', 'owner/photo-0131.jpg', 'owner/photo-0132.jpg',
+      'owner/photo-0133.jpg', 'owner/photo-0134.jpg', 'owner/photo-0135.jpg',
+      'owner/photo-0136.jpg', 'owner/photo-0137.jpg', 'owner/photo-0138.jpg',
+      'owner/photo-0139.jpg', 'owner/photo-0140.jpg', 'owner/photo-0141.jpg',
+      'owner/photo-0142.jpg', 'owner/photo-0143.jpg', 'owner/photo-0144.jpg',
+      'owner/photo-0145.jpg', 'owner/photo-0146.jpg', 'owner/photo-0147.jpg',
+      'owner/photo-0148.jpg', 'owner/photo-0149.jpg', 'owner/photo-0150.jpg',
+      'owner/photo-0151.jpg', 'owner/photo-0152.jpg', 'owner/photo-0153.jpg',
+      'owner/photo-0154.jpg', 'owner/photo-0155.jpg', 'owner/photo-0156.jpg',
+      'owner/photo-0157.jpg', 'owner/photo-0158.jpg', 'owner/photo-0159.jpg',
+      'owner/photo-0160.jpg', 'owner/photo-0161.jpg', 'owner/photo-0162.jpg',
+      'owner/photo-0163.jpg', 'owner/photo-0164.jpg', 'owner/photo-0165.jpg',
+      'owner/photo-0166.jpg', 'owner/photo-0167.jpg', 'owner/photo-0168.jpg',
+      'owner/photo-0169.jpg', 'owner/photo-0170.jpg', 'owner/photo-0171.jpg',
+      'owner/photo-0172.jpg', 'owner/photo-0173.jpg', 'owner/photo-0174.jpg',
+      'owner/photo-0175.jpg', 'owner/photo-0176.jpg', 'owner/photo-0177.jpg',
+      'owner/photo-0178.jpg', 'owner/photo-0179.jpg', 'owner/photo-0180.jpg',
+      'owner/photo-0181.jpg', 'owner/photo-0182.jpg', 'owner/photo-0183.jpg',
+      'owner/photo-0184.jpg', 'owner/photo-0185.jpg', 'owner/photo-0186.jpg',
+      'owner/photo-0187.jpg', 'owner/photo-0188.jpg', 'owner/photo-0189.jpg',
+      'owner/photo-0190.jpg', 'owner/photo-0191.jpg', 'owner/photo-0192.jpg',
+      'owner/photo-0193.jpg', 'owner/photo-0194.jpg', 'owner/photo-0195.jpg',
+      'owner/photo-0196.jpg', 'owner/photo-0197.jpg', 'owner/photo-0198.jpg',
+      'owner/photo-0199.jpg',
+      ... 51 more items
+    ],
+    expected: [ 'another-account/keep.jpg' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at mobile/tests/supabaseDeletion.test.mjs:106:1
+✖ later photo-list and remove failures stop cleanup with a generic error (0.175791ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/tests/supabaseDeletion.test.mjs:113:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { message: 'Progress photo deletion unavailable.' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at mobile/tests/supabaseDeletion.test.mjs:119:1
+✖ repeated undeleted objects cannot cause an endless cleanup loop or false success (0.107125ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/tests/supabaseDeletion.test.mjs:123:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { message: 'Progress photo deletion unavailable.' },
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at mobile/tests/supabaseDeletion.test.mjs:128:1
+✖ invalid object names or missing listing data fail before deletion (0.129083ms)
+  AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async TestContext.<anonymous> (file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/tests/supabaseDeletion.test.mjs:133:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: { message: 'Progress photo deletion unavailable.' },
+    operator: 'rejects',
+    diff: 'simple'
+  }

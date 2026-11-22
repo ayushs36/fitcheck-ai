@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createSupabaseDeletionAdapter} from '../supabase/functions/delete-account/supabase.ts';
 
-function setup() {
+function setup(storage) {
   const user = {id: 'owner', is_anonymous: false,
     user_metadata: {sub: 'untrusted-subject'},
     identities: [{provider: 'apple', user_id: 'owner', identity_data: {sub: 'verified-apple'}}]};
@@ -11,7 +11,7 @@ function setup() {
     getUser: async token => {calls.push(['verify', token]); return {data: {user}, error: null};},
     admin: {deleteUser: async (...args) => {calls.push(['delete', ...args]); return {data: {user}, error: null};}},
   };
-  return {user, calls, auth, adapter: createSupabaseDeletionAdapter(auth)};
+  return {user, calls, auth, adapter: createSupabaseDeletionAdapter(auth, storage)};
 }
 
 test('deletion uses server-verified Apple identity and hard deletes only verified caller', async () => {
@@ -61,4 +61,76 @@ test('Supabase service errors stay generic and cannot report deletion success', 
   await second.adapter.authenticate('token');
   second.auth.admin.deleteUser = async () => ({error: {message: 'private-details'}});
   await assert.rejects(second.adapter.deleteUser('owner'), {message: 'Account deletion unavailable.'});
+});
+
+
+function photoStorage(count) {
+  const objects = new Set(Array.from({length: count}, (_, i) => `owner/photo-${String(i).padStart(4, '0')}.jpg`));
+  objects.add('another-account/keep.jpg');
+  const lists = [], removals = [];
+  const bucket = {
+    async list(prefix, options) {
+      lists.push({prefix, ...options});
+      const names = [...objects].filter(path => path.startsWith(`${prefix}/`)).sort();
+      return {data: names.slice(options.offset ?? 0, (options.offset ?? 0) + options.limit).map(path => ({name: path.slice(prefix.length + 1)})), error: null};
+    },
+    async remove(paths) {
+      removals.push(paths);
+      for (const path of paths) objects.delete(path);
+      return {data: [], error: null};
+    },
+  };
+  const storage = {from(name) {assert.equal(name, 'progress-photos'); return bucket;}};
+  return {objects, lists, removals, bucket, ...setup(storage)};
+}
+
+test('photo deletion drains more than one page without skipping records or touching another account', async () => {
+  const m = photoStorage(250);
+  await m.adapter.authenticate('token');
+  await m.adapter.deleteProgressPhotos('owner');
+  assert.deepEqual([...m.objects], ['another-account/keep.jpg']);
+  assert.deepEqual(m.removals.map(paths => paths.length), [100, 100, 50]);
+  assert.ok(m.lists.every(call => (call.offset ?? 0) === 0));
+  assert.equal(m.lists.length, 4);
+});
+
+test('photo deletion requires the verified owner before any storage request', async () => {
+  const m = photoStorage(1);
+  await assert.rejects(m.adapter.deleteProgressPhotos('owner'), /not verified/);
+  await m.adapter.authenticate('token');
+  await assert.rejects(m.adapter.deleteProgressPhotos('another-account'), /not verified/);
+  assert.equal(m.lists.length, 0);
+  assert.equal(m.removals.length, 0);
+});
+
+test('later photo-list and remove failures stop cleanup with a generic error', async () => {
+  for (const failure of ['list', 'remove']) {
+    const m = photoStorage(150);
+    const original = m.bucket[failure];
+    let calls = 0;
+    m.bucket[failure] = async (...args) => ++calls === 2 ? {data: null, error: {message: 'private-service-detail'}} : original(...args);
+    await m.adapter.authenticate('token');
+    await assert.rejects(m.adapter.deleteProgressPhotos('owner'), {message: 'Progress photo deletion unavailable.'});
+    assert.equal([...m.objects].filter(path => path.startsWith('owner/')).length, 50);
+    assert.equal(m.calls.some(call => call[0] === 'delete'), false);
+  }
+});
+
+test('repeated undeleted objects cannot cause an endless cleanup loop or false success', async () => {
+  const m = photoStorage(1);
+  m.bucket.remove = async () => ({data: [], error: null});
+  await m.adapter.authenticate('token');
+  await assert.rejects(m.adapter.deleteProgressPhotos('owner'), {message: 'Progress photo deletion unavailable.'});
+  assert.equal(m.lists.length, 2);
+  assert.equal(m.objects.has('owner/photo-0000.jpg'), true);
+});
+
+test('invalid object names or missing listing data fail before deletion', async () => {
+  for (const data of [null, [{name: '../outside.jpg'}], [{name: ''}], [{name: 'nested/photo.jpg'}], [{name: '..'}], [{name: '.'}], [{name: '   '}], [{name: 'nested\\photo.jpg'}]]) {
+    const m = photoStorage(1);
+    m.bucket.list = async () => ({data, error: null});
+    await m.adapter.authenticate('token');
+    await assert.rejects(m.adapter.deleteProgressPhotos('owner'), {message: 'Progress photo deletion unavailable.'});
+    assert.equal(m.removals.length, 0);
+  }
 });

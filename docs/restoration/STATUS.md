@@ -22,7 +22,7 @@ The complete original mobile TypeScript source and historical lockfile were not 
 1. Exact decoded build-41 training templates and exercise alternative maps.
 2. Reconstructed TypeScript for functions whose bytecode, full strings, literals, and closure IDs were recovered. Comments identify function IDs. Interface layout is reconstructed; visual parity is unverified.
 3. The embedded widget layout translated back into TSX.
-4. Verbatim deployed Supabase function files and two migration records recovered during the audit. These are current deployed source as of recovery, not proven historical build-41 backend source.
+4. Deployed Supabase function files and two migration records recovered during the audit. They were copied verbatim initially; the local delete-account storage adapter now includes the explicitly documented pagination safeguard below. Original recovered files remain in the evidence directory. These are deployed source as of recovery, not proven historical build-41 backend source.
 5. Four verbatim Vercel page files. `restored-web-provenance.json` records their hashes and recovery paths. The deployed source used `src/app`; this baseline uses `app`, so the recovered pages were placed in the existing App Router tree. Full web deployment parity is not established.
 
 Build-41 package metadata reported package version **1.3.3**, Expo app version **1.3.5**, and SDK **57**. Those distinctions are preserved. Native build numbering remains EAS-managed; this is not a newly generated build 41.
@@ -53,7 +53,8 @@ These are implementation decisions, not claims about the missing original source
 - Unreadable photo metadata now stops loading rather than being converted to an empty or filtered collection that Progress would persist over the original. Missing metadata and valid empty collections still work. This preserves damaged records for recovery; it does not repair them automatically.
 - Program replacement asks before discarding an existing workout draft. Metric program loads convert to display units before entering the baseline workout composer.
 - Custom program UI rejects zero starting loads because the recovered saved-record validator requires a positive value, although the recovered constructor accepts zero.
-- TypeScript server checks map Deno's `npm:@supabase/supabase-js` import to the installed package declarations. Deployed server files remain unchanged.
+- TypeScript server checks map Deno's `npm:@supabase/supabase-js` import to the installed package declarations.
+- Account-deletion photo cleanup now drains batches of 100 from offset zero until the listing is empty. Missing listing data, invalid object names, storage failures and repeated undeleted paths stop cleanup. The existing handler preserves the account and reports incomplete deletion on failure. This is a newly authored local fix; no deployed function was changed.
 
 ## Dependency and configuration state
 
@@ -69,6 +70,7 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 
 ## Validation completed
 
+- Latest local backend checkpoint: **230 tests passed, 0 failed**, and mobile/backend TypeScript checks passed. Five new regression tests cover multi-page cleanup (250 synthetic photos), owner isolation, later-page failures, stalled deletion and invalid listings. Four failed against the previous adapter and pass with the fix. See `validation/backend-2026-11-21/`. No live storage requests or deletions were made.
 - Mobile TypeScript: passed.
 - Supabase TypeScript, including restored RevenueCat handler/server: passed.
 - Mobile/backend tests: **221 passed, 0 failed**.
@@ -100,7 +102,7 @@ The recovered build-41 and build-45 IPAs both report SDK `iphoneos26.5` and have
 2. Compare against TestFlight 1.3.5 (41), using the recovered bytecode inventory as the checklist so hidden behavior is not forgotten. Verify every row in `RECOVERY-CHECKLIST.md`.
 3. Verify live Google/email providers and `fitcheckai://auth/callback` allowlisting. Test cold/warm callback links, cancellations, expired links, sign-out and two-account isolation.
 4. Verify RevenueCat's current offering, entitlement `plus`, App Store configuration, sandbox purchase/restore, cancellation, offline access and account changes. No synthetic Plus bypass was added.
-5. Resolve the recovered backend's **Apple-only account-deletion restriction** before claiming Google/email accounts have working deletion. The restored UI still uses the existing Apple reauthentication deletion flow. The recovered photo cleanup lists at most 100 files, so larger account cleanup remains an identified limitation.
+5. Resolve the recovered backend's **Apple-only account-deletion restriction** before claiming Google/email accounts have working deletion. The restored UI still uses the existing Apple reauthentication deletion flow. The recovered deployed photo cleanup lists at most 100 files. The local adapter now fixes this with tested pagination, but the fix has not been deployed; staging/live verification and deployment require separate approval.
 6. Test photo restoration, denied permissions, missing files, interrupted uploads and account changes. The recovered restoration window lists 100 remote objects and displays 12. JSON record exports do not include image bytes. The metadata loader now rejects unreadable records without overwriting them; damaged-data repair remains a separate recovery task.
 7. Test widget first installation, small/medium layout and day rollover. The pinned widget plugin does not declare `ios.initialLayout` in its current option type even though the recovered config contains it; it has been preserved, and first-run widget behavior must be checked natively. Snapshot updates alone do not prove background midnight refresh.
 8. Verify reminder permission denial, daily completion suppression, weekly decision suppression, timezone/DST and sign-out cleanup.

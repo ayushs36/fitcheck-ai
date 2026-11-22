@@ -39,12 +39,29 @@ export function createSupabaseDeletionAdapter(auth: AuthClient, storage: Storage
     async deleteProgressPhotos(id: string) {
       if (!verifiedId || id !== verifiedId) throw new Error("Account was not verified for deletion.");
       const bucket = storage.from("progress-photos");
-      const { data, error } = await bucket.list(id, { limit: 100 });
-      if (error) throw new Error("Progress photo deletion unavailable.");
-      const paths = (data ?? []).map(photo => `${id}/${photo.name}`);
-      if (!paths.length) return;
-      const removed = await bucket.remove(paths);
-      if (removed.error) throw new Error("Progress photo deletion unavailable.");
+      // Recovery fix: drain the first page after each removal. Advancing the
+      // offset would skip files as earlier objects disappear from the listing.
+      const attempted = new Set<string>();
+      while (true) {
+        const { data, error } = await bucket.list(id, {
+          limit: 100, offset: 0, sortBy: { column: "name", order: "asc" },
+        });
+        if (error || !Array.isArray(data)) throw new Error("Progress photo deletion unavailable.");
+        const paths = data.map(photo => {
+          const name = photo?.name;
+          if (typeof name !== "string" || !name.trim() || name === "." || name === ".." || /[/\\]/.test(name)) {
+            throw new Error("Progress photo deletion unavailable.");
+          }
+          return `${id}/${name}`;
+        });
+        if (!paths.length) return;
+        // A successful response must be followed by progress. Stop safely if
+        // objects remain visible instead of looping or reporting completion.
+        if (paths.some(path => attempted.has(path))) throw new Error("Progress photo deletion unavailable.");
+        const removed = await bucket.remove(paths);
+        if (removed.error) throw new Error("Progress photo deletion unavailable.");
+        for (const path of paths) attempted.add(path);
+      }
     },
   };
 }

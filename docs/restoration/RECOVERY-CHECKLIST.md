@@ -23,7 +23,7 @@ Read `STATUS.md` here for the absolute evidence locations, then the recovery REA
 | Reminders | Bundle + native config | Permission denial, selected times/days, changes/cancellation, timezone behavior |
 | Authentication | Apple baseline + universal auth evidence | Apple/Google/email, redirect success/cancel, token persistence, sign-out/account switch |
 | Cloud data | Schema, migrations, baseline sync | Offline writes, outbox replay, conflicts, tombstones, import confirmation, account isolation |
-| Photos | Bucket/policies + backup functions | Durable files, upload/restore, private ownership, delete, >100-file cleanup |
+| Photos | Bucket/policies + backup functions | Durable files, upload/restore, private ownership, delete; >100-file cleanup now covered by local regression tests, still undeployed |
 | Plus purchase | RevenueCat functions + deployed webhook | Existing product/offering, identity matching, purchase/restore, one-time entitlement, failure handling |
 | Free/Plus boundaries | Plus cards + deployed support text | Core features remain available, exact paid boundaries, access refresh after restore/sign-out |
 | Account deletion | Deployed TypeScript + SQL | Recent authentication, Apple revoke, rate limit, storage cleanup, retries, local cleanup |
