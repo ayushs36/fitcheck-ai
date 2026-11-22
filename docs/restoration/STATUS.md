@@ -9,9 +9,9 @@ Updated November 21, 2026. This is reconstructed development source, **not a ver
 - Branch: `codex/restore-build-41`
 - Original checkout: `/Users/ayushsharma/Developer/fitcheck-ai`, still clean at `eb6e18f1507da70389a6a3e1a92d6afe056745ed`.
 - Recovery evidence: `/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-recovery-2026-11-16`. Its README and original recovery ZIP remain unchanged.
-- In this permanent checkout, `origin` points to `https://github.com/ayushs36/fitcheck-ai.git`; `recovery-local` points to the earlier restoration checkout. Do not push to `recovery-local`. The prior checkout still has a local origin and must not be pushed. No restoration branch has been pushed, deployed, submitted, or installed over TestFlight.
+- In this permanent checkout, `origin` points to `https://github.com/ayushs36/fitcheck-ai.git`; `recovery-local` points to the earlier restoration checkout. Do not push to `recovery-local`. The prior checkout still has a local origin and must not be pushed. No restoration branch has been pushed, deployed, submitted, or installed over TestFlight. The user explicitly approved publishing `codex/restore-build-41` to the existing public GitHub repository on November 21. Initial publishing attempts failed because terminal Git had no login and the GitHub connector rejected writes (403). The user then approved official GitHub CLI setup; authentication/publishing verification is pending.
 
-The user approved restoring build 41 in a separate development copy after the recovery audit. Continue that implementation without asking again. Publishing, cloud schema changes, and production releases are outside this checkpoint.
+The user approved restoring build 41 in a separate development copy after the recovery audit. Continue that implementation without asking again. Publishing this recovery branch to the existing repository is now specifically approved. Cloud schema changes, backend deployment and production releases remain outside this checkpoint.
 
 ## Target and provenance
 
