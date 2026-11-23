@@ -1,6 +1,12 @@
-# Native validation — November 19–21, 2026
+# Native validation — November 19–22, 2026
 
 The reconstructed app compiles and runs locally on the iPhone 18 Pro simulator (iOS 27.2, build 24B8117), using Xcode 27.2 (27B52). The small Daily Log widget has also been installed and visibly updated. These results do not establish parity with TestFlight 1.3.5 (41).
+
+## November 22 restore-safety build
+
+The local restore now validates the entire record collection, preserves and verifies a raw pre-restore snapshot, and verifies replacement writes. Failed writes attempt verified rollback; incomplete rollback reports a recovery requirement rather than success. The Settings UI preserves pasted text on failure and explains the export/reset limits. This is newly authored preservation behavior.
+
+All 240 mobile/backend tests and the mobile TypeScript check passed. The isolated native copy received the three changed source files and compiled a signed local-only Release build. `codesign --verify --deep --strict` passed. The preserved product is `products/local-restore-2026-11-22/FitCheckCoach.app`, version 1.3.5 (local build 1). It has not been installed or UI-tested. No simulator data, real account or production service was restored/reset. Evidence is in `validation/local-restore-2026-11-22/`.
 
 ## November 21 checkpoint
 
@@ -81,4 +87,4 @@ The product is `DerivedData/Build/Products/Release-iphonesimulator/FitCheckCoach
 
 If native regeneration is needed, use the validation copy and `expo prebuild --platform ios --no-install --no-clean --skip-dependency-update react,react-native`. For CocoaPods, source `native-toolchain-env.sh` from that copy's root and run `pod install` inside `mobile/ios`. Do not run production EAS build/submit commands for local validation.
 
-Original checkout, recovery evidence, Apple/EAS identifiers and TestFlight remain preserved. No cloud account was created, no real user data was written, and nothing was pushed, deployed or submitted.
+Original checkout, recovery evidence, Apple/EAS identifiers and TestFlight remain preserved. No cloud account was created, no real user data was written, and no native build was deployed or submitted. The reconstructed source branch has separately been published to GitHub with user approval; see STATUS.md.

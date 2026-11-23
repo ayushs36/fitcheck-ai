@@ -54,6 +54,7 @@ These are implementation decisions, not claims about the missing original source
 - Program replacement asks before discarding an existing workout draft. Metric program loads convert to display units before entering the baseline workout composer.
 - Custom program UI rejects zero starting loads because the recovered saved-record validator requires a positive value, although the recovered constructor accepts zero.
 - TypeScript server checks map Deno's `npm:@supabase/supabase-js` import to the installed package declarations.
+- Local record restore now validates every imported record and local profile, rejects duplicate daily-log dates/IDs and workout IDs, and preserves complete valid settings. Before replacement it writes and verifies a distinct raw recovery snapshot. Failed or incomplete writes trigger rollback and verification; failed rollback retains the snapshot and reports incomplete recovery. Overlapping restores are rejected. This is a new safeguard, not recovered TestFlight behavior.
 - Account-deletion photo cleanup now drains batches of 100 from offset zero until the listing is empty. Missing listing data, invalid object names, storage failures and repeated undeleted paths stop cleanup. The existing handler preserves the account and reports incomplete deletion on failure. This is a newly authored local fix; no deployed function was changed.
 
 ## Dependency and configuration state
@@ -69,6 +70,8 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 - No local `.env` was created. Plain `npm start` defaults to local mode. The cloud bundle check passed the public production environment only to the bundling process; it did not launch the app or contact account/billing services.
 
 ## Validation completed
+
+- November 22 restore-safety checkpoint: **240 tests passed, 0 failed**, mobile TypeScript passed, and a signed local-mode iOS Release simulator build compiled and passed code-signature verification. Ten new synthetic tests cover malformed/duplicate records, enhanced settings, snapshot failures, interrupted writes, rollback failures and concurrent restores. The built product is saved but not installed or UI-tested. See `validation/local-restore-2026-11-22/` and NATIVE-VALIDATION.md.
 
 - Latest local backend checkpoint: **230 tests passed, 0 failed**, and mobile/backend TypeScript checks passed. Five new regression tests cover multi-page cleanup (250 synthetic photos), owner isolation, later-page failures, stalled deletion and invalid listings. Four failed against the previous adapter and pass with the fix. See `validation/backend-2026-11-21/`. No live storage requests or deletions were made.
 - Mobile TypeScript: passed.

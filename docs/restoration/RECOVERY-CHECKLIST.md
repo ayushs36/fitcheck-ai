@@ -54,7 +54,13 @@ Evidence: `mobile/src/storage/mobileStorage.ts` (`loadMobileDataBackup`, `restor
 
 Remaining preservation issues before treating export/reset as a recovery mechanism:
 
-- Local pasted-backup parsing checks the envelope but does not validate each record before replacement. The local restore uses multiple key writes without an import rollback snapshot. Test malformed/duplicate records and interrupted writes before relying on this path.
-- Local reset removes logs, workouts, settings, account and Today draft, but leaves the workout draft and photo records/files. Define and test the intended reset scope before changing it; do not exercise reset on real data.
+- Local pasted-backup parsing and the storage entry point now validate records/profile before any write. A verified raw snapshot precedes replacement; errors or incomplete writes trigger rollback and read-back checks. Ten synthetic regression tests pass, including program/cue/reminder preservation. Native restore UI behavior and real historical backup compatibility still need verification.
+- Local reset removes active logs, workouts, settings, account and Today draft, but leaves the workout draft, photo records/files, and the new pre-restore recovery snapshots. Its confirmation and descriptive text now state these limits. A complete data-erasure flow remains separate work; do not exercise reset on real data.
 - Account-mode bulk replacement/reset methods intentionally reject legacy operations. Verify the account-specific controls separately.
 - Do not assume a successful JSON export means drafts or photos can be restored on another device. A future complete backup format needs explicit versioning, validation and ownership rules.
+
+### Pre-restore recovery snapshots
+
+The newly authored local restore helper stores snapshots under `fitcheck-mobile:before-restore:v1:<timestamp>` (with a collision suffix when necessary). Each JSON value contains `version: 1`, `createdAt` and `entries`: the four exact prior storage-key/string-or-null pairs for logs, workouts, settings and the local profile. Original malformed strings are preserved verbatim. Snapshots are verified before replacement, retained after success/failure, and never overwrite earlier snapshots. They are local recovery aids, not off-device backups, and contain personal data.
+
+If rollback fails or the process dies during restore, preserve the whole app container first. Locate these keys through the device's supported data-export/developer recovery mechanism, inspect the intended snapshot and account context, and seek confirmation before applying old data. Do not blindly replay every snapshot or upload them to the public repository. The app does not yet provide snapshot selection/recovery UI, automatically resume interrupted imports, or coordinate every other screen's writes as one transaction. A process crash can leave partial current records despite the preserved snapshot.

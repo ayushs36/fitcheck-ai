@@ -1,4 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { createLocalBackupRestore, type MobileDataBackup } from "./localBackup";
+export type { MobileDataBackup } from "./localBackup";
 import { DailyLog, MobileAccount, TodayLogDraft, UserSettings, WorkoutSession } from "../types/fitness";
 import {
   clearTodayDraft,
@@ -206,14 +208,6 @@ export async function clearMobileAccount(): Promise<void> {
   await AsyncStorage.removeItem(MOBILE_STORAGE_KEYS.account);
 }
 
-export type MobileDataBackup = {
-  exportedAt: string;
-  logs: DailyLog[];
-  workouts: WorkoutSession[];
-  settings: UserSettings | null;
-  account: MobileAccount | null;
-};
-
 export async function loadMobileDataBackup(): Promise<MobileDataBackup> {
   const [logs, workouts, settings, account] = await Promise.all([
     loadDailyLogs(),
@@ -231,14 +225,7 @@ export async function loadMobileDataBackup(): Promise<MobileDataBackup> {
   };
 }
 
-export async function restoreMobileDataBackup(backup: MobileDataBackup): Promise<void> {
-  await AsyncStorage.multiSet([
-    [MOBILE_STORAGE_KEYS.logs, JSON.stringify(backup.logs)],
-    [MOBILE_STORAGE_KEYS.workouts, JSON.stringify(backup.workouts)],
-    [MOBILE_STORAGE_KEYS.settings, JSON.stringify(backup.settings)],
-    [MOBILE_STORAGE_KEYS.account, JSON.stringify(backup.account)],
-  ]);
-}
+export const restoreMobileDataBackup = createLocalBackupRestore(AsyncStorage, MOBILE_STORAGE_KEYS);
 
 export async function clearMobileData(): Promise<void> {
   await AsyncStorage.multiRemove([

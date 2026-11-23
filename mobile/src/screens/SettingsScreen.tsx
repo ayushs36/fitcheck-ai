@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Alert, Pressable, Share, StyleSheet, Text, View } from "react-native";
 import { Card } from "../components/Card";
 import { Screen } from "../components/Screen";
 import { TextField } from "../components/TextField";
 import type { MobileDataBackup } from "../storage/mobileStorage";
+import { LocalRestoreError, parseMobileDataBackup } from "../storage/localBackup";
 import { useMobileStorage } from "../storage/StorageProvider";
 import { colors } from "../theme/colors";
 import { GoalType, MobileAccount, UserSettings } from "../types/fitness";
@@ -57,34 +58,6 @@ function createSnapshot(backup: MobileDataBackup): DataSnapshot {
   };
 }
 
-function parseBackupText(value: string): MobileDataBackup | null {
-  try {
-    const parsedBackup = JSON.parse(value);
-
-    if (
-      !parsedBackup ||
-      !Array.isArray(parsedBackup.logs) ||
-      !Array.isArray(parsedBackup.workouts) ||
-      !("settings" in parsedBackup)
-    ) {
-      return null;
-    }
-
-    return {
-      exportedAt:
-        typeof parsedBackup.exportedAt === "string"
-          ? parsedBackup.exportedAt
-          : new Date().toISOString(),
-      logs: parsedBackup.logs,
-      workouts: parsedBackup.workouts,
-      settings: parsedBackup.settings ?? null,
-      account: parsedBackup.account ?? null,
-    };
-  } catch {
-    return null;
-  }
-}
-
 function isValidEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 }
@@ -103,6 +76,8 @@ export function SettingsScreen({
   });
   const [isLoading, setIsLoading] = useState(true);
   const [restoreText, setRestoreText] = useState("");
+  const restoreInProgress = useRef(false);
+  const [isRestoring, setIsRestoring] = useState(false);
   const [restoreStatus, setRestoreStatus] = useState<string | null>(null);
   const [accountNameDraft, setAccountNameDraft] = useState("");
   const [accountEmailDraft, setAccountEmailDraft] = useState("");
@@ -151,7 +126,7 @@ export function SettingsScreen({
   function confirmReset() {
     Alert.alert(
       "Reset mobile data?",
-      "This clears logs, workouts, and settings stored on this device. This cannot be undone.",
+      "This clears active logs, workouts, settings and the local profile. Photos, unfinished workout drafts and saved recovery copies remain on this device.",
       [
         { text: "Cancel", style: "cancel" },
         {
@@ -168,11 +143,12 @@ export function SettingsScreen({
   }
 
   function confirmRestore() {
-    const parsedBackup = parseBackupText(restoreText);
+    if (restoreInProgress.current) return;
+    const parsedBackup = parseMobileDataBackup(restoreText);
 
     if (!parsedBackup) {
-      setRestoreStatus("Paste a valid FitCheck Coach backup JSON first.");
-      Alert.alert("Invalid backup", "This does not look like a FitCheck Coach backup.");
+      setRestoreStatus("Paste a valid FitCheck Coach backup with no invalid or duplicate records first.");
+      Alert.alert("Invalid backup", "This backup is not valid. Your saved records have not been changed.");
       return;
     }
 
@@ -184,13 +160,29 @@ export function SettingsScreen({
         {
           text: "Restore",
           onPress: async () => {
-            await restoreMobileDataBackup(parsedBackup);
-            await refreshSnapshot();
+            if (restoreInProgress.current) return;
+            restoreInProgress.current = true;
+            setIsRestoring(true);
+            try {
+              await restoreMobileDataBackup(parsedBackup);
+            } catch (error) {
+              const message = error instanceof LocalRestoreError ? error.message : "Restore could not finish. Your backup text has been kept.";
+              setRestoreStatus(message);
+              Alert.alert("Restore not completed", message);
+              restoreInProgress.current = false;
+              setIsRestoring(false);
+              return;
+            }
             setRestoreText("");
             setRestoreStatus("Backup restored on this device.");
-
-            if (!parsedBackup.settings?.hasCompletedOnboarding) {
-              onDataReset?.();
+            try {
+              await refreshSnapshot();
+              if (!parsedBackup.settings?.hasCompletedOnboarding) onDataReset?.();
+            } catch {
+              setRestoreStatus("Backup restored, but the screen could not refresh. Reopen Settings.");
+            } finally {
+              restoreInProgress.current = false;
+              setIsRestoring(false);
             }
           },
         },
@@ -306,6 +298,7 @@ export function SettingsScreen({
         <View style={styles.accountButtonRow}>
           <Pressable
             accessibilityRole="button"
+            disabled={isRestoring}
             onPress={saveAccountProfile}
             style={styles.secondaryButton}
           >
@@ -313,6 +306,7 @@ export function SettingsScreen({
           </Pressable>
           <Pressable
             accessibilityRole="button"
+            disabled={isRestoring}
             onPress={confirmSignOut}
             style={styles.secondaryButton}
           >
@@ -347,9 +341,10 @@ export function SettingsScreen({
           </View>
         </View>
 
-        <Pressable accessibilityRole="button" onPress={exportData} style={styles.primaryButton}>
+        <Pressable accessibilityRole="button" disabled={isRestoring} onPress={exportData} style={styles.primaryButton}>
           <Text style={styles.primaryButtonText}>Export Local Backup</Text>
         </Pressable>
+        <Text style={styles.helperText}>Includes saved records and settings. Unfinished drafts and progress photos are not included.</Text>
       </Card>
 
       <Card>
@@ -357,7 +352,7 @@ export function SettingsScreen({
           <Text style={styles.title}>Restore Backup</Text>
           <Text style={styles.body}>
             Paste a FitCheck Coach backup JSON to restore logs, workouts, and settings on
-            this device.
+            this device. Unfinished drafts and progress photos are not included.
           </Text>
         </View>
 
@@ -372,10 +367,11 @@ export function SettingsScreen({
 
         <Pressable
           accessibilityRole="button"
+          disabled={isRestoring}
           onPress={confirmRestore}
           style={styles.secondaryButton}
         >
-          <Text style={styles.secondaryButtonText}>Restore From Backup</Text>
+          <Text style={styles.secondaryButtonText}>{isRestoring ? "Restoring…" : "Restore From Backup"}</Text>
         </Pressable>
 
         {restoreStatus ? <Text style={styles.restoreStatus}>{restoreStatus}</Text> : null}
@@ -391,10 +387,10 @@ export function SettingsScreen({
       <Card>
         <Text style={styles.title}>Reset App</Text>
         <Text style={styles.body}>
-          Clear local mobile data if you want to restart setup, test onboarding, or remove logs
-          from this device.
+          Restart setup and clear active local records. This does not erase photos, unfinished
+          workout drafts or saved recovery copies.
         </Text>
-        <Pressable accessibilityRole="button" onPress={confirmReset} style={styles.dangerButton}>
+        <Pressable accessibilityRole="button" disabled={isRestoring} onPress={confirmReset} style={styles.dangerButton}>
           <Text style={styles.dangerButtonText}>Reset Local Data</Text>
         </Pressable>
       </Card>
