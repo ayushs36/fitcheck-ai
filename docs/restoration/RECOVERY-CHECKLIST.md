@@ -2,7 +2,7 @@
 
 The original project is `/Users/ayushsharma/Developer/fitcheck-ai`; that preserved baseline remains at `eb6e18f` / 1.1.0. Current development is `/Users/ayushsharma/Developer/fitcheck-coach-restored`, branch `codex/restore-build-41`. Mobile code is in `mobile/`. The parity target is TestFlight **1.3.5 (41)**. Build **1.3.7 (45)** is separate evidence, not an automatically selected replacement.
 
-**Current authorization:** the user subsequently approved implementation in the separate `codex/restore-build-41` checkout. Continue from `STATUS.md`; do not repeat the initial approval request. Preserve the original checkout, Apple/EAS identifiers and recovery evidence. Publishing `codex/restore-build-41` to the existing public GitHub repository was specifically approved on November 21, along with GitHub CLI setup. Backend deployment and replacement of TestFlight remain unauthorized. See STATUS.md for whether publication actually succeeded.
+**Current authorization:** the user subsequently approved implementation in the separate `codex/restore-build-41` checkout. Continue from `STATUS.md`; do not repeat the initial approval request. Preserve the original checkout, Apple/EAS identifiers and recovery evidence. Publishing `codex/restore-build-41` to the existing public GitHub repository was specifically approved on November 21, along with GitHub CLI setup. Backend deployment and replacement of TestFlight remain unauthorized. The source branch is now published and independently verified; see STATUS.md. Raw recovery archives and native products still need a separate private off-Mac backup.
 
 The user also explicitly approved notifications, photo access, and Daily Log widget installation **on the test simulator using synthetic data only**. Permission-denial paths, Settings grants, and small-widget updates have been checked; see `NATIVE-VALIDATION.md` for coverage. This does not authorize real-user cloud writes or purchases.
 
@@ -36,3 +36,25 @@ Read `STATUS.md` here for the absolute evidence locations, then the recovery REA
 > Work in /Users/ayushsharma/Developer/fitcheck-coach-restored. Read AGENTS.md, docs/restoration/STATUS.md, RECOVERY-CHECKLIST.md and NATIVE-VALIDATION.md, plus the recovery README at the evidence path recorded in STATUS.md. Confirm the current branch and latest commit. Continue from the saved evidence; do not repeat account login or downloads already completed. The repository at ~/Developer/fitcheck-ai remains version 1.1.0. TestFlight 1.3.5 (41) is the parity target; 1.3.7 (45) is separate. Distinguish original deployed source, decoded data and reconstructed code. Implementation in the separate restoration checkout is already approved. Read STATUS.md, retain provenance, continue the outstanding checks, and do not deploy or replace the live app. Preserve bundle ID com.ayushs36.fitcheckai and EAS project ID 52e56b43-3cc7-4099-81d2-8635b55fcacd.
 
 The archived IPAs and bytecode capture executable behavior that screenshots cannot show. Remaining unknowns are explicitly tracked above rather than left to memory.
+
+## Source audit of in-app backup/reset — November 22
+
+This describes the reconstructed checkout, not verified TestFlight behavior. No user data was exported, restored or reset during this source review.
+
+| Data | Current JSON record export |
+|---|---|
+| Saved daily logs and workouts | Included by both local and account adapters |
+| Goals/phases/reviews, programs, exercise cues and reminders | Included inside the complete settings object; unknown settings fields are retained |
+| Local profile | Included in local mode; account export deliberately returns a null legacy profile |
+| Unfinished Today/workout drafts | Not included |
+| Progress-photo metadata and image bytes | Not included; private photo backup is a separate workflow |
+| Cloud pending operations, conflicts and tombstones | Not a full workspace backup; account export contains visible fitness records |
+
+Evidence: `mobile/src/storage/mobileStorage.ts` (`loadMobileDataBackup`, `restoreMobileDataBackup`, `clearMobileData`), `mobile/src/cloud/screenStorage.ts`, `mobile/src/cloud/accountData.ts` (`exportRecords`), and `mobile/src/screens/SettingsScreen.tsx` (`parseBackupText`).
+
+Remaining preservation issues before treating export/reset as a recovery mechanism:
+
+- Local pasted-backup parsing checks the envelope but does not validate each record before replacement. The local restore uses multiple key writes without an import rollback snapshot. Test malformed/duplicate records and interrupted writes before relying on this path.
+- Local reset removes logs, workouts, settings, account and Today draft, but leaves the workout draft and photo records/files. Define and test the intended reset scope before changing it; do not exercise reset on real data.
+- Account-mode bulk replacement/reset methods intentionally reject legacy operations. Verify the account-specific controls separately.
+- Do not assume a successful JSON export means drafts or photos can be restored on another device. A future complete backup format needs explicit versioning, validation and ownership rules.

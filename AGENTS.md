@@ -18,4 +18,6 @@ Before making changes, read `docs/restoration/STATUS.md`, `docs/restoration/RECO
 - Keep recovered evidence separate from new fixes. Update the recovery status and relevant validation evidence when behavior or verification changes; state what remains unverified.
 - Relevant checks from `mobile/`: `npm run typecheck`, `npm run test:cloud`, and `npm run typecheck:server` for backend changes. Run checks appropriate to the change; documentation-only edits do not need the full test suite.
 - Plain `npm start` from `mobile/` runs local mode. The signed native QA products and reproduction commands are in NATIVE-VALIDATION.md. No private `.env` has been recovered here.
-- `origin` in this permanent checkout points to GitHub. `recovery-local` points to the preserved prior checkout and is for reference only. No remote backup has been made until a push is explicitly completed and verified. Never push to `recovery-local`.
+- `origin` in this permanent checkout points to GitHub. `recovery-local` points to the preserved prior checkout and is for reference only. The recovery branch was published and independently verified on November 22. Verify subsequent pushes before describing new commits as backed up; raw recovery archives and native products are not part of this source backup. Never push to `recovery-local`.
+
+- Respect the user's instruction to leave their email alone. Do not inspect email apps or mail tabs during recovery work. GitHub authentication is configured; use terminal Git/GitHub CLI for repository operations.

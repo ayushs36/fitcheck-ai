@@ -1,0 +1,10 @@
+{
+  "verified_on": "2026-11-22",
+  "repository": "https://github.com/ayushs36/fitcheck-ai",
+  "branch": "codex/restore-build-41",
+  "commit": "ab1b33b508b268e0974baf5ca71fc62f8722ac65",
+  "tree": "6969fce79c90ca7dd2b22c348b3ba9412ef71cb0",
+  "verification": "Fresh GitHub clone; HEAD and tree match local; git fsck --full passed",
+  "main_commit": "eb6e18f1507da70389a6a3e1a92d6afe056745ed",
+  "native_and_raw_evidence_uploaded": false
+}

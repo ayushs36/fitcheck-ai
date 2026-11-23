@@ -1,6 +1,6 @@
 # FitCheck Coach build 41 restoration checkpoint
 
-Updated November 21, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
+Updated November 22, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
 
 ## Where development now lives
 
@@ -9,7 +9,7 @@ Updated November 21, 2026. This is reconstructed development source, **not a ver
 - Branch: `codex/restore-build-41`
 - Original checkout: `/Users/ayushsharma/Developer/fitcheck-ai`, still clean at `eb6e18f1507da70389a6a3e1a92d6afe056745ed`.
 - Recovery evidence: `/Users/ayushsharma/.codex/visualizations/2026/11/12/01a1ce04-1cac-7281-8e30-9eac6f688672/fitcheck-recovery-2026-11-16`. Its README and original recovery ZIP remain unchanged.
-- In this permanent checkout, `origin` points to `https://github.com/ayushs36/fitcheck-ai.git`; `recovery-local` points to the earlier restoration checkout. Do not push to `recovery-local`. The prior checkout still has a local origin and must not be pushed. No restoration branch has been pushed, deployed, submitted, or installed over TestFlight. The user explicitly approved publishing `codex/restore-build-41` to the existing public GitHub repository on November 21. Initial publishing attempts failed because terminal Git had no login and the GitHub connector rejected writes (403). The user then approved official GitHub CLI setup; authentication/publishing verification is pending.
+- In this permanent checkout, `origin` points to `https://github.com/ayushs36/fitcheck-ai.git`; `recovery-local` points to the earlier restoration checkout. Do not push to `recovery-local`. The prior checkout still has a local origin and must not be pushed. The user-approved recovery branch is now published at [codex/restore-build-41](https://github.com/ayushs36/fitcheck-ai/tree/codex/restore-build-41). A fresh GitHub clone on November 22 matched local commit `ab1b33b508b268e0974baf5ca71fc62f8722ac65` and its complete file tree, and passed `git fsck --full`. This is the verified source checkpoint; follow subsequent commits on the same branch. GitHub `main` remains `eb6e18f`. No TestFlight submission or backend deployment was performed. Raw recovery archives and native QA products are separate local artifacts and have not been backed up off this Mac.
 
 The user approved restoring build 41 in a separate development copy after the recovery audit. Continue that implementation without asking again. Publishing this recovery branch to the existing repository is now specifically approved. Cloud schema changes, backend deployment and production releases remain outside this checkpoint.
 
@@ -87,6 +87,7 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 - A cloud-enabled native simulator build compiled, installed and started a process on the separate empty cloud QA simulator. Its screen could not be verified because Device Hub window access failed. Public Supabase settings reported Apple/Google/email enabled; completed authentication is still unverified.
 - Subsequent inspection of the unsigned cloud build showed the Apple/Google/email sign-in screen and a SecureStore missing-entitlement error. Rebuilding with Xcode simulator signing succeeded and the signed app launched. The signed screen/error resolution remains unverified because Device Hub subsequently timed out. Use signed simulator builds for cloud and widget checks; unsigned launch alone was insufficient validation.
 - Git whitespace checks passed. Original checkout remains clean.
+- GitHub source backup was independently cloned and verified; see `validation/github-backup-2026-11-22.json`. Official GitHub CLI 2.105.0 is installed at `/Users/ayushsharma/.local/bin/gh`, authenticated as `ayushs36`. Its download checksum was verified. Do not print authentication tokens or repeat setup unless authentication actually fails.
 
 These checks verify type safety, selected calculations, error/ownership paths, bundling, and the specific native behaviors listed above. They do not verify every feature, medium-widget rendering/background refresh, StoreKit transactions, notification scheduling/delivery, completed photo import, live authentication, real user sync, or TestFlight parity. No actual purchases, user-photo uploads, account deletions, or production database writes were made during validation.
 
@@ -107,4 +108,4 @@ The recovered build-41 and build-45 IPAs both report SDK `iphoneos26.5` and have
 7. Test widget first installation, small/medium layout and day rollover. The pinned widget plugin does not declare `ios.initialLayout` in its current option type even though the recovered config contains it; it has been preserved, and first-run widget behavior must be checked natively. Snapshot updates alone do not prove background midnight refresh.
 8. Verify reminder permission denial, daily completion suppression, weekly decision suppression, timezone/DST and sign-out cleanup.
 9. Review visual differences, assets and remaining web source before claiming complete reconstruction. Additional functionality may remain in the compiled bundle beyond the reconstructed features listed here.
-10. The permanent development workspace is now established with project startup guidance in AGENTS.md. Back up this branch and the recovery archive off this Mac, then after device parity review plan an explicitly approved development/TestFlight build. Do not deploy or increment remote versions merely to test these sources.
+10. The permanent development workspace and verified GitHub source backup are established. Copy the separate raw recovery archive and native QA products to a user-approved private off-Mac destination. Review the export/reset limits in RECOVERY-CHECKLIST.md. After device parity review, plan an explicitly approved development/TestFlight build. Do not deploy or increment remote versions merely to test these sources.
