@@ -13,7 +13,8 @@
   "build": "1",
   "js_bundle_sha256": "a0f297dad75aa57e064649a7c838784948f6d925464f3d2bdb83dc7ef37f97dc",
   "build_log_sha256": "0435768f87c6f7dda6a8479fb1efaadd6f166a2f7b676b66cca8b04c85ea0b16",
-  "installed": false,
-  "ui_tested": false,
-  "live_data_changed": false
+  "installed": true,
+  "ui_tested": "Partial: startup, saved-record counts, backup descriptions and malformed-JSON rejection",
+  "live_data_changed": false,
+  "successful_restore_ui_tested": false
 }

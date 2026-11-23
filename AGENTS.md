@@ -21,3 +21,5 @@ Before making changes, read `docs/restoration/STATUS.md`, `docs/restoration/RECO
 - `origin` in this permanent checkout points to GitHub. `recovery-local` points to the preserved prior checkout and is for reference only. The recovery branch was published and independently verified on November 22. Verify subsequent pushes before describing new commits as backed up; raw recovery archives and native products are not part of this source backup. Never push to `recovery-local`.
 
 - Respect the user's instruction to leave their email alone. Do not inspect email apps or mail tabs during recovery work. GitHub authentication is configured; use terminal Git/GitHub CLI for repository operations.
+
+- On November 22, the user chose to keep raw recovery archives local for now. Preserve them and do not repeatedly ask to upload them. This does not change the approved GitHub source-branch backup.

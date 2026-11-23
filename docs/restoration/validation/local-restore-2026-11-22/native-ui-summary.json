@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-22",
+  "simulator": "E25A659F-AAE4-4B24-9164-2EDDFC5A8637",
+  "installed": true,
+  "launched": true,
+  "observed_ui": [
+    "Today opened November 22 with November 19 history retained",
+    "Account rendered new export and reset scope descriptions",
+    "Malformed backup text produced Invalid backup alert",
+    "Visible saved-record counts remained 1 log and 1 workout"
+  ],
+  "invalid_input_detail": "Native typing produced smart quotes; this UI check covers malformed JSON, not valid JSON with invalid record fields. That case is covered by automated tests.",
+  "stored_log_count": 1,
+  "stored_workout_count": 1,
+  "log_dates": [
+    "2026-11-19"
+  ],
+  "workout_dates": [
+    "2026-11-19"
+  ],
+  "recovery_snapshot_keys": [],
+  "manifest_sha256": "4e81c67e9cef4605373ecb7262b416cda6e9f2d42670802baa0f2ee7e215648d",
+  "successful_restore_ui_tested": false,
+  "reset_executed": false
+}
