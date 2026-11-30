@@ -6,7 +6,7 @@ The original project is `/Users/ayushsharma/Developer/fitcheck-ai`; that preserv
 
 The user also explicitly approved notifications, photo access, and Daily Log widget installation **on the test simulator using synthetic data only**. Permission-denial paths, Settings grants, and small-widget updates have been checked; see `NATIVE-VALIDATION.md` for coverage. This does not authorize real-user cloud writes or purchases.
 
-Read `STATUS.md` here for the absolute evidence locations, then the recovery README, `build-41/config/`, `backend/`, `web-deployment/recovered-source/`, and `comparison-summary.json` in the preserved recovery directory. Use `feature-functions/index.json` to locate relevant bytecode. Do not describe the original 1.3.5 TypeScript source as recovered.
+Read `STATUS.md` here for the absolute evidence locations, then the recovery README, `build-41/config/`, `backend/`, `web-deployment/recovered-source/`, and `comparison-summary.json` in the preserved recovery directory. Use `build-41/feature-functions/index.json` to locate relevant bytecode. Do not describe the original 1.3.5 TypeScript source as recovered.
 
 ## Areas requiring parity verification
 
@@ -23,7 +23,7 @@ Read `STATUS.md` here for the absolute evidence locations, then the recovery REA
 | Reminders | Bundle + native config | Permission denial, selected times/days, changes/cancellation, timezone behavior |
 | Authentication | Apple baseline + universal auth evidence | Apple/Google/email, redirect success/cancel, token persistence, sign-out/account switch |
 | Cloud data | Schema, migrations, baseline sync | Offline writes, outbox replay, conflicts, tombstones, import confirmation, account isolation |
-| Photos | Bucket/policies + backup functions | Durable files, upload/restore, private ownership, delete; >100-file cleanup now covered by local regression tests, still undeployed |
+| Photos | Bucket/policies + backup functions | Local picker/crop, durable file and restart thumbnail passed November 29; still verify cloud upload/restore, private ownership, delete; >100-file cleanup now covered by local regression tests, still undeployed |
 | Plus purchase | RevenueCat functions + deployed webhook | Existing product/offering, identity matching, purchase/restore, one-time entitlement, failure handling |
 | Free/Plus boundaries | Plus cards + deployed support text | Core features remain available, exact paid boundaries, access refresh after restore/sign-out |
 | Account deletion | Deployed TypeScript + SQL | Recent authentication, Apple revoke, rate limit, storage cleanup, retries, local cleanup |
@@ -54,7 +54,7 @@ Evidence: `mobile/src/storage/mobileStorage.ts` (`loadMobileDataBackup`, `restor
 
 Remaining preservation issues before treating export/reset as a recovery mechanism:
 
-- Local pasted-backup parsing and the storage entry point now validate records/profile before any write. A verified raw snapshot precedes replacement; errors or incomplete writes trigger rollback and read-back checks. Ten synthetic regression tests pass, including program/cue/reminder preservation. Native restore UI behavior and real historical backup compatibility still need verification.
+- Local pasted-backup parsing and the storage entry point now validate records/profile before any write. A verified raw snapshot precedes replacement; errors or incomplete writes trigger rollback and read-back checks. Ten synthetic regression tests pass, including program/cue/reminder preservation. Successful synthetic local restore and restart persistence passed in the native UI on November 29; rollback UI and real historical backup compatibility still need verification.
 - Local reset removes active logs, workouts, settings, account and Today draft, but leaves the workout draft, photo records/files, and the new pre-restore recovery snapshots. Its confirmation and descriptive text now state these limits. A complete data-erasure flow remains separate work; do not exercise reset on real data.
 - Account-mode bulk replacement/reset methods intentionally reject legacy operations. Verify the account-specific controls separately.
 - Do not assume a successful JSON export means drafts or photos can be restored on another device. A future complete backup format needs explicit versioning, validation and ownership rules.

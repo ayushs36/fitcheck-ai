@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-29",
+  "sourceCommit": "805739fb9a533fad1f7bce0df73b216cce9b9b1f",
+  "syntheticDataOnly": true,
+  "uiRestoreSucceeded": true,
+  "checks": {
+    "logs_matches_fixture": true,
+    "workouts_matches_fixture": true,
+    "settings_matches_fixture": true,
+    "account_matches_fixture": true,
+    "one_recovery_snapshot": true,
+    "snapshot_matches_prior_raw_values": true,
+    "photo_metadata_unchanged": true,
+    "no_original_keys_removed": true,
+    "training_draft_absent_before_and_after": true
+  },
+  "counts": {
+    "logs": 2,
+    "workouts": 1
+  },
+  "snapshotKey": "fitcheck-mobile:before-restore:v1:1796015967140",
+  "fixtureSha256": "a06d89c96456884c332cc50e3ecc0c70e9ef3a2d8669bf03515c62fdcc7257f6",
+  "relaunchUiVerified": true,
+  "limits": [
+    "Synthetic local-mode restore only; does not establish historical backup compatibility or TestFlight parity.",
+    "Today draft can change on normal date startup; not treated as exact pre-launch equality."
+  ]
+}

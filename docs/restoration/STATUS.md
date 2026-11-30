@@ -1,6 +1,6 @@
 # FitCheck Coach build 41 restoration checkpoint
 
-Updated November 22, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
+Updated November 29, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
 
 ## Where development now lives
 
@@ -71,7 +71,9 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 
 ## Validation completed
 
-- November 22 restore-safety checkpoint: **240 tests passed, 0 failed**, mobile TypeScript passed, and a signed local-mode iOS Release simulator build compiled and passed code-signature verification. Ten new synthetic tests cover malformed/duplicate records, enhanced settings, snapshot failures, interrupted writes, rollback failures and concurrent restores. The product was subsequently installed on the existing synthetic QA simulator. Today and Account rendered, the prior log/workout remained available, and malformed JSON was visibly rejected before replacement. A complete successful restore has not been UI-tested. See `validation/local-restore-2026-11-22/` and NATIVE-VALIDATION.md.
+- November 29 simulator checks: successful local backup restore was confirmed in the UI and storage, including an exact raw pre-restore snapshot and persistence after restart. A synthetic app-icon progress photo completed native picker/crop selection, was saved under Documents, and rendered after restart. No application code changed. Evidence: `validation/native-2026-11-29/`. These results do not verify cloud photo backup or complete TestFlight parity.
+
+- November 22 restore-safety checkpoint: **240 tests passed, 0 failed**, mobile TypeScript passed, and a signed local-mode iOS Release simulator build compiled and passed code-signature verification. Ten new synthetic tests cover malformed/duplicate records, enhanced settings, snapshot failures, interrupted writes, rollback failures and concurrent restores. The product was subsequently installed on the existing synthetic QA simulator. Today and Account rendered, the prior log/workout remained available, and malformed JSON was visibly rejected before replacement. A complete successful synthetic restore was subsequently UI-tested on November 29. See `validation/local-restore-2026-11-22/` and NATIVE-VALIDATION.md.
 
 - Latest local backend checkpoint: **230 tests passed, 0 failed**, and mobile/backend TypeScript checks passed. Five new regression tests cover multi-page cleanup (250 synthetic photos), owner isolation, later-page failures, stalled deletion and invalid listings. Four failed against the previous adapter and pass with the fix. See `validation/backend-2026-11-21/`. No live storage requests or deletions were made.
 - Mobile TypeScript: passed.
@@ -92,7 +94,7 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 - Git whitespace checks passed. Original checkout remains clean.
 - GitHub source backup was independently cloned and verified; see `validation/github-backup-2026-11-22.json`. Official GitHub CLI 2.105.0 is installed at `/Users/ayushsharma/.local/bin/gh`, authenticated as `ayushs36`. Its download checksum was verified. Do not print authentication tokens or repeat setup unless authentication actually fails.
 
-These checks verify type safety, selected calculations, error/ownership paths, bundling, and the specific native behaviors listed above. They do not verify every feature, medium-widget rendering/background refresh, StoreKit transactions, notification scheduling/delivery, completed photo import, live authentication, real user sync, or TestFlight parity. No actual purchases, user-photo uploads, account deletions, or production database writes were made during validation.
+These checks verify type safety, selected calculations, error/ownership paths, bundling, and the specific native behaviors listed above. They do not verify every feature, medium-widget rendering/background refresh, StoreKit transactions, notification scheduling/delivery, cloud photo backup, live authentication, real user sync, or TestFlight parity. No actual purchases, user-photo uploads, account deletions, or production database writes were made during validation.
 
 ## New-Mac native compatibility fix
 
