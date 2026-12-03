@@ -53,7 +53,7 @@ These are implementation decisions, not claims about the missing original source
 - Explicit PKCE auth configuration because the recovered Google/email functions exchange authorization codes; the baseline SDK default is implicit flow.
 - Billing operations serialized and bound to an active account. Late customer results are rejected after sign-out/account switching.
 - Photo remote paths and identity checked against the current account; restored file names include the owner. Photos larger than the recovered bucket's 8 MiB limit are rejected before upload.
-- Native notification updates serialized; account closure clears schedules and the widget count.
+- Native notification updates serialized; account closure clears schedules and the widget count. Failed cancellation batches now wait for all native operations to settle, preventing a late old cancellation from erasing a newer reminder.
 - Unreadable photo metadata now stops loading rather than being converted to an empty or filtered collection that Progress would persist over the original. Missing metadata and valid empty collections still work. This preserves damaged records for recovery; it does not repair them automatically.
 - Program replacement asks before discarding an existing workout draft. Metric program loads convert to display units before entering the baseline workout composer.
 - Custom program UI rejects zero starting loads because the recovered saved-record validator requires a positive value, although the recovered constructor accepts zero.
@@ -74,6 +74,8 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 - No local `.env` was created. Plain `npm start` defaults to local mode. The cloud bundle check passed the public production environment only to the bundling process; it did not launch the app or contact account/billing services.
 
 ## Validation completed
+
+- December 2 reminder queue fix: **247 tests passed, 0 failed**, and mobile TypeScript passed. Seven new adapter tests exercise native trigger mapping, permission handling, conditional suppression, account cleanup and overlapping operations. A reproduced cancellation-failure race is fixed by waiting for every native cancellation to settle before advancing the queue. This is newly authored code; existing simulator products have not been rebuilt with it. Device delivery and timezone/DST checks remain pending. See `validation/reminders-2026-12-02/`.
 
 - December 2: signed cloud startup now visibly renders Apple/Google/email controls without the earlier keychain error; installed files match the preserved product. No login was attempted. November 29 native daily-reminder scheduling (20:00) and cancellation are recorded; actual delivery remains untested. Medium widget, tap-to-open and midnight refresh remain unverified. See `validation/native-2026-12-02/`.
 

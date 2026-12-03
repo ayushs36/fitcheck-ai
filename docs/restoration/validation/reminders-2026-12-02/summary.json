@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-02",
+  "change": "Wait for all native cancellation operations to settle before advancing the reminder queue, even when one rejects.",
+  "provenance": "New reconstruction safeguard; not recovered original TestFlight code.",
+  "regressionBeforeFix": {
+    "adapterTestsPassed": 6,
+    "adapterTestsFailed": 1,
+    "failure": "Retry began two more cancellations before the prior weekly cancellation finished (4 calls observed; expected 2)."
+  },
+  "afterFix": {
+    "adapterTestsPassed": 7,
+    "fullSuitePassed": 247,
+    "fullSuiteFailed": 0,
+    "mobileTypecheckPassed": true
+  },
+  "testBoundary": "Actual TypeScript adapter transpiled with installed TypeScript and isolated in a VM; only expo-notifications is replaced with a deterministic fake. Real reminder planning utilities are used.",
+  "covered": [
+    "native trigger mapping",
+    "completed daily log and reviewed week suppression",
+    "permission denial",
+    "explicit permission request",
+    "latest preference wins",
+    "cleanup during in-flight scheduling",
+    "retry after partial scheduling failure",
+    "retry after partial cancellation failure"
+  ],
+  "nativeBuildUpdated": false,
+  "deviceNotificationDeliveryVerified": false,
+  "limits": [
+    "Does not prove iOS delivery, timezone/DST behavior, or complete TestFlight parity.",
+    "A cancellation that never settles still holds the queue; no unsafe timeout was added."
+  ]
+}

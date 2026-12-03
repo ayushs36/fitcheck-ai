@@ -2,6 +2,14 @@
 
 The reconstructed app compiles and runs locally on the iPhone 18 Pro simulator (iOS 27.2, build 24B8117), using Xcode 27.2 (27B52). The small Daily Log widget has also been installed and visibly updated. These results do not establish parity with TestFlight 1.3.5 (41).
 
+## December 2 reminder adapter regression
+
+After the native observations below, a deterministic test of the actual reminder adapter reproduced an error-path race: one rejected cancellation caused `Promise.all` to reject while the other cancellation was still running. A retry could then schedule a new reminder before the earlier cancellation finished, allowing that old operation to erase the new request. The adapter now waits for all cancellations to settle and then reports a failure. The queue stays usable for later retries.
+
+Six of seven new adapter tests passed before the fix; the cancellation-race regression failed. All seven pass after the fix, the full suite passes **247 tests**, and mobile TypeScript passes. The tests replace only the Expo notification boundary and exercise the real adapter and planning utilities. They also cover native trigger mapping, completed/reviewed suppression, permission denial, preference changes, in-flight account cleanup and scheduling failure recovery.
+
+Evidence: `validation/reminders-2026-12-02/`. This is a new reconstruction safeguard, not recovered build-41 source. The signed QA products described below do not yet contain this source change. No device delivery, timezone/DST, new native build or production deployment was performed for this fix. If a native cancellation never settles, the queue still waits; no timeout that could permit overlapping operations was introduced.
+
 ## December 2 cloud startup and recorded reminder checks
 
 The signed cloud QA app was launched on the existing empty cloud simulator and its screen was verified through accessibility and a screenshot. Apple, Google and email-link controls rendered, and the earlier SecureStore/keychain error was absent. All 161 installed files matched the preserved November 21 signed product, including its JavaScript bundle. No credentials were entered, sign-in link requested, or account created. This verifies signed startup only; credential persistence and completed authentication/sync remain pending.

@@ -13,7 +13,13 @@ export function updateReminderSchedule(preferences: ReminderSettings, dailyIncom
   const token = ++revision;
   const run = queue.then(async () => {
     if (token !== revision) return;
-    await Promise.all([DAILY_REMINDER_ID, WEEKLY_REMINDER_ID].map(id => Notifications.cancelScheduledNotificationAsync(id)));
+    // Even a failed batch must finish every native cancellation before the queue advances.
+    // Otherwise a late cancellation can erase a reminder scheduled by the next update.
+    const cancellations = await Promise.allSettled(
+      [DAILY_REMINDER_ID, WEEKLY_REMINDER_ID].map(async id => Notifications.cancelScheduledNotificationAsync(id)),
+    );
+    const failedCancellation = cancellations.find(result => result.status === "rejected");
+    if (failedCancellation?.status === "rejected") throw failedCancellation.reason;
     if (token !== revision || !(await Notifications.getPermissionsAsync()).granted) return;
     for (const request of reminderRequests(preferences, dailyIncomplete, weeklyReady)) {
       if (token !== revision) return;

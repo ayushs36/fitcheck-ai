@@ -20,7 +20,7 @@ Read `STATUS.md` here for the absolute evidence locations, then the recovery REA
 | Lifting tools | Selected disassembly | Unit rounding, empty/invalid input, bar weight, plate availability, warm-up deduplication |
 | Progress/CSV | Bundle functions and literals | Estimated 1RM, rep/volume records, comparable sets, CSV escaping/ordering |
 | Daily completion | Four-field function + widget JavaScript | Completion updates, day rollover, deep link, small/medium widget layout |
-| Reminders | Bundle + native config | Permission denial and native daily 20:00 scheduling/cancellation passed; still verify delivery, weekly-ready and daily-completion conditions, timezone/DST and account cleanup |
+| Reminders | Bundle + native config | Permission denial and native daily 20:00 scheduling/cancellation passed; adapter tests also cover conditions, cleanup and concurrency; still verify device delivery, weekly-ready/daily-completion integration, timezone/DST and account cleanup |
 | Authentication | Apple baseline + universal auth evidence | Signed startup screen passed December 2 without prior keychain error; still verify Apple/Google/email login, redirect success/cancel, token persistence, sign-out/account switch |
 | Cloud data | Schema, migrations, baseline sync | Offline writes, outbox replay, conflicts, tombstones, import confirmation, account isolation |
 | Photos | Bucket/policies + backup functions | Local picker/crop, durable file and restart thumbnail passed November 29; still verify cloud upload/restore, private ownership, delete; >100-file cleanup now covered by local regression tests, still undeployed |
