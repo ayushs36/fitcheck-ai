@@ -2,6 +2,10 @@
 
 Updated December 2, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
 
+## Preservation checkpoint — December 2
+
+The original build-41/build-45 IPA hashes and ZIP integrity passed, and extracted JavaScript bundles match the IPAs. All 454 recovery files were copied and hash-verified under `/Users/ayushsharma/Developer/fitcheck-recovery-backups/evidence-2026-12-02/`, outside Codex working folders. Originals remain preserved. Time Machine has no configured destination; raw evidence remains local by user choice. See [BACKUP-AND-RECOVERY.md](BACKUP-AND-RECOVERY.md) for the new verified source-checkpoint command and restoration procedure, and [BUILD-CONTENTS.md](BUILD-CONTENTS.md) for the exact recovered contents and limits. Five synthetic backup-tool tests pass; no app behavior changed.
+
 ## Where development now lives
 
 - Permanent development checkout: `/Users/ayushsharma/Developer/fitcheck-coach-restored`

@@ -23,3 +23,5 @@ Before making changes, read `docs/restoration/STATUS.md`, `docs/restoration/RECO
 - Respect the user's instruction to leave their email alone. Do not inspect email apps or mail tabs during recovery work. GitHub authentication is configured; use terminal Git/GitHub CLI for repository operations.
 
 - On November 22, the user chose to keep raw recovery archives local for now. Preserve them and do not repeatedly ask to upload them. This does not change the approved GitHub source-branch backup.
+
+- Preservation workflow: after each authorized development session, review and commit intended source, push the approved recovery branch, verify the remote, and run `python3 docs/restoration/tools/backup_checkpoint.py --check-origin` from the repository root. Report dirty/unpushed failures rather than claiming backup success. Never auto-stage secrets or raw evidence. See docs/restoration/BACKUP-AND-RECOVERY.md and BUILD-CONTENTS.md. This is not a background backup service.

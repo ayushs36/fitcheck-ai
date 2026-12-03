@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-12-03T05:35:42.711787+00:00",
+  "originalArchiveSha256": "a7ac3584434b3e1cbb5d13658b5aebb3ebae73b96509a59caf4477fdebb4ef51",
+  "builds": [
+    {
+      "build": "41",
+      "version": "1.3.5",
+      "bundleIdentifier": "com.ayushs36.fitcheckai",
+      "buildNumber": "41",
+      "ipaSha256": "8c5228303bff24ac5164472e54e24f986031d8551c46546019f9ef52816f5d13",
+      "bundleSha256": "a09a05d32d900dea1354c7ff3dd4ca7a553d7331dd85b1c70b0cec2bca089156",
+      "ipaIntegrity": true,
+      "extractedBundleMatches": true,
+      "indexedFunctions": 16170,
+      "selectedFunctionExcerpts": 60
+    },
+    {
+      "build": "45",
+      "version": "1.3.7",
+      "bundleIdentifier": "com.ayushs36.fitcheckai",
+      "buildNumber": "45",
+      "ipaSha256": "305cd33e33c39f47b6a0ad53daf56b80557fe3a64f41127481a510ada3a3322c",
+      "bundleSha256": "ca21d7f141d7042b7db90d8ae33c32f2fbd8fed2919a7435b3fdc0b50ba9b29e",
+      "ipaIntegrity": true,
+      "extractedBundleMatches": true,
+      "indexedFunctions": 16278,
+      "selectedFunctionExcerpts": 68
+    }
+  ],
+  "evidenceFileCount": 454,
+  "allCopiedFilesHashMatch": true,
+  "dateLocal": "2026-12-02",
+  "timeMachineDestinationConfigured": false,
+  "rawEvidenceOffMacBackup": false,
+  "sourceBackupToolTestsPassed": 5
+}
