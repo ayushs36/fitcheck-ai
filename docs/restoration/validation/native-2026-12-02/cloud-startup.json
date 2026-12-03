@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-02",
+  "simulator": "FitCheck Cloud QA",
+  "bundleIdentifier": "com.ayushs36.fitcheckai",
+  "preservedProduct": "products/cloud-photo-guard-installable-2026-11-21/FitCheckCoach.app",
+  "installedFilesMatchPreservedProduct": true,
+  "fileCount": 161,
+  "bundleSha256": "75b5c0f42a72736c79759d4fa8a59c4becb68181da53785d7921b303fedc1341",
+  "observedControls": [
+    "Sign in with Apple",
+    "Continue with Google",
+    "Email address",
+    "Email me a sign-in link"
+  ],
+  "previousKeychainErrorVisible": false,
+  "credentialsEntered": false,
+  "authenticationCompleted": false,
+  "syncTested": false,
+  "limitation": "Startup UI observation only; absence of the previous error does not verify credential storage after login."
+}

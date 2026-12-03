@@ -1,6 +1,16 @@
-# Native validation — November 19–29, 2026
+# Native validation — November 19–December 2, 2026
 
 The reconstructed app compiles and runs locally on the iPhone 18 Pro simulator (iOS 27.2, build 24B8117), using Xcode 27.2 (27B52). The small Daily Log widget has also been installed and visibly updated. These results do not establish parity with TestFlight 1.3.5 (41).
+
+## December 2 cloud startup and recorded reminder checks
+
+The signed cloud QA app was launched on the existing empty cloud simulator and its screen was verified through accessibility and a screenshot. Apple, Google and email-link controls rendered, and the earlier SecureStore/keychain error was absent. All 161 installed files matched the preserved November 21 signed product, including its JavaScript bundle. No credentials were entered, sign-in link requested, or account created. This verifies signed startup only; credential persistence and completed authentication/sync remain pending.
+
+The November 29 reminder check is now recorded in the repository: Enable reminders created one native repeating calendar request named `fitcheck-daily-log`, at hour 20/minute 0, with the expected title/body. No weekly request was present for the insufficient-data profile. Turn off reminders returned the UI to Enable reminders and left the native pending-request collection empty. These were read-only inspections of the synthetic simulator's notification archive after UI actions. Actual delivery, weekly-ready scheduling, completion suppression, timezone/DST and account cleanup remain unverified. Reminders were left disabled.
+
+The small widget rendered 0/4 and its gallery listed two sizes. Tap-to-open and changing to the medium layout did not produce a verified result amid intermittent Device Hub input failures; neither is marked passed. Source inspection shows that `dailyLogWidgetNative.ts` only calls `updateSnapshot`, which the pinned Expo implementation turns into one entry at the current time. There is no future midnight reset entry. This establishes a missing scheduled reset in this reconstruction, not an observed rollover failure or a claim about TestFlight. Unattended rollover remains a priority check; no widget behavior was changed.
+
+Evidence is in `validation/native-2026-12-02/`; reminder JSON records retain their November 29 observation date. No source/dependency changes or production deployment occurred. Existing test results remain unchanged; no full suite was rerun for these documentation-only updates.
 
 ## November 29 successful restore and photo import
 

@@ -1,6 +1,6 @@
 # FitCheck Coach build 41 restoration checkpoint
 
-Updated November 29, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
+Updated December 2, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
 
 ## Where development now lives
 
@@ -71,6 +71,8 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 
 ## Validation completed
 
+- December 2: signed cloud startup now visibly renders Apple/Google/email controls without the earlier keychain error; installed files match the preserved product. No login was attempted. November 29 native daily-reminder scheduling (20:00) and cancellation are recorded; actual delivery remains untested. Medium widget, tap-to-open and midnight refresh remain unverified. See `validation/native-2026-12-02/`.
+
 - November 29 simulator checks: successful local backup restore was confirmed in the UI and storage, including an exact raw pre-restore snapshot and persistence after restart. A synthetic app-icon progress photo completed native picker/crop selection, was saved under Documents, and rendered after restart. No application code changed. Evidence: `validation/native-2026-11-29/`. These results do not verify cloud photo backup or complete TestFlight parity.
 
 - November 22 restore-safety checkpoint: **240 tests passed, 0 failed**, mobile TypeScript passed, and a signed local-mode iOS Release simulator build compiled and passed code-signature verification. Ten new synthetic tests cover malformed/duplicate records, enhanced settings, snapshot failures, interrupted writes, rollback failures and concurrent restores. The product was subsequently installed on the existing synthetic QA simulator. Today and Account rendered, the prior log/workout remained available, and malformed JSON was visibly rejected before replacement. A complete successful synthetic restore was subsequently UI-tested on November 29. See `validation/local-restore-2026-11-22/` and NATIVE-VALIDATION.md.
@@ -90,11 +92,11 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 - The Expo scene plugin reproduces the tested native files and leaves them unchanged on repeat generation.
 - Native functional checks passed daily-log/workout saving, persistence across reinstall, new-date opening, and permission-denial handling. The small widget installed and visibly updated from 0/4 to 1/4 using a real shared app-group container after Xcode simulator signing. Notification/photo permissions were granted only on the synthetic test simulator. See `NATIVE-VALIDATION.md` and `validation/native-2026-11-20/` for exact coverage and pending checks.
 - A cloud-enabled native simulator build compiled, installed and started a process on the separate empty cloud QA simulator. Its screen could not be verified because Device Hub window access failed. Public Supabase settings reported Apple/Google/email enabled; completed authentication is still unverified.
-- Subsequent inspection of the unsigned cloud build showed the Apple/Google/email sign-in screen and a SecureStore missing-entitlement error. Rebuilding with Xcode simulator signing succeeded and the signed app launched. The signed screen/error resolution remains unverified because Device Hub subsequently timed out. Use signed simulator builds for cloud and widget checks; unsigned launch alone was insufficient validation.
+- Subsequent inspection of the unsigned cloud build showed the Apple/Google/email sign-in screen and a SecureStore missing-entitlement error. Rebuilding with Xcode simulator signing succeeded and the signed app launched. The signed screen/error resolution was initially unverified because Device Hub timed out; the December 2 check above now confirms startup without the visible error. Use signed simulator builds for cloud and widget checks; unsigned launch alone was insufficient validation.
 - Git whitespace checks passed. Original checkout remains clean.
 - GitHub source backup was independently cloned and verified; see `validation/github-backup-2026-11-22.json`. Official GitHub CLI 2.105.0 is installed at `/Users/ayushsharma/.local/bin/gh`, authenticated as `ayushs36`. Its download checksum was verified. Do not print authentication tokens or repeat setup unless authentication actually fails.
 
-These checks verify type safety, selected calculations, error/ownership paths, bundling, and the specific native behaviors listed above. They do not verify every feature, medium-widget rendering/background refresh, StoreKit transactions, notification scheduling/delivery, cloud photo backup, live authentication, real user sync, or TestFlight parity. No actual purchases, user-photo uploads, account deletions, or production database writes were made during validation.
+These checks verify type safety, selected calculations, error/ownership paths, bundling, and the specific native behaviors listed above. They do not verify every feature, medium-widget rendering/background refresh, StoreKit transactions, notification delivery and remaining schedule conditions, cloud photo backup, live authentication, real user sync, or TestFlight parity. No actual purchases, user-photo uploads, account deletions, or production database writes were made during validation.
 
 ## New-Mac native compatibility fix
 

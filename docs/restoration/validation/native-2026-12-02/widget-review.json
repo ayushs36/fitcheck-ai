@@ -1,0 +1,14 @@
+{
+  "reviewDate": "2026-12-02",
+  "uiObservationDate": "2026-11-29",
+  "smallWidgetRendered": true,
+  "smallWidgetDisplayed": "0/4",
+  "galleryListedTwoSizes": true,
+  "mediumWidgetVerified": false,
+  "tapToOpenVerified": false,
+  "midnightRefreshVerified": false,
+  "controlLimitation": "Device Hub input intermittently failed or left the UI unchanged. No medium widget was confirmed added.",
+  "sourceFinding": "dailyLogWidgetNative uses updateSnapshot; pinned expo-widgets creates one entry at Date.now(), with no future midnight entry.",
+  "inference": "A stale previous-day count is a risk when the app is not reopened; unattended rollover has not been observed.",
+  "behaviorChanged": false
+}

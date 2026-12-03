@@ -1,0 +1,14 @@
+[
+  {
+    "AppNotificationIdentifier": "fitcheck-daily-log",
+    "AppNotificationTitle": "FitCheck Coach",
+    "AppNotificationMessage": "Your daily log is still waiting when you're ready.",
+    "TriggerDateComponents": {
+      "NS.repeatedDay": false,
+      "NS.minute": 0,
+      "NS.leapMonth": 0,
+      "NS.hour": 20
+    },
+    "TriggerRepeats": true
+  }
+]
