@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-04",
+  "comparedSourceCommit": "3dd94aea69372c3a0cd6bf1f10d18d3ccbfb7bc2",
+  "freshInstructionDecodeMatched": true,
+  "freshDecodeSha256": "a9c965b5380496df8220240ee83fb267df22a2fe1e4982c44462ad3577e0a5fb",
+  "archiveEntries": 163,
+  "archiveFiles": 109,
+  "embeddedSourceMapCount": 0,
+  "recoveredPalette": {
+    "background": "#F7F9FB",
+    "surface": "#FFFFFF",
+    "surfaceMuted": "#F0F5F7",
+    "text": "#11263A",
+    "textMuted": "#61758A",
+    "border": "#D8E3EA",
+    "primary": "#007E89",
+    "primarySoft": "#E2F4F4",
+    "success": "#087D6E",
+    "warning": "#9A6300",
+    "danger": "#B42318"
+  },
+  "foregroundNotificationBehavior": {
+    "shouldPlaySound": false,
+    "shouldSetBadge": false,
+    "shouldShowBanner": true,
+    "shouldShowList": true
+  },
+  "evidenceFunctions": {
+    "standardDeletion": [
+      6558,
+      9043,
+      11358,
+      15987
+    ],
+    "foregroundNotification": [
+      5689,
+      8634,
+      11127
+    ],
+    "workoutSummaryAndHighlight": [
+      6455,
+      6466
+    ],
+    "goalPreview": [
+      5678
+    ],
+    "trainingPreview": [
+      6467
+    ],
+    "customExerciseReordering": [
+      11319
+    ]
+  },
+  "noAppBehaviorChangedByThisAudit": true,
+  "fullBehavioralParityVerified": false
+}

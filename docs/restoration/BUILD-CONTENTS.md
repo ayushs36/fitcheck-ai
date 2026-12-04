@@ -24,3 +24,7 @@ Build 45 independently has 16,278 indexed functions and 68 selected excerpts. Di
 The IPA does not supply the original complete TypeScript project, comments, exact historical transitive dependency lockfile or old-Mac Codex chats. A working reconstruction exists in the permanent development repository, with known limitations in STATUS.md and RECOVERY-CHECKLIST.md. Do not label it the recovered original source.
 
 For a missing behavior, start with the build-41 string/function index, inspect the full disassembly and related closures, map the evidence to the current implementation, then create focused tests and compare with TestFlight. Keep any newly authored fixes distinct from decoded behavior. Preserve unknowns instead of inventing missing features. Full disassembly and static data mean this investigation does not depend only on screenshots or memory.
+
+## Expanded executable navigation — December 4
+
+See [BUILD41-COVERAGE.md](BUILD41-COVERAGE.md) for the new 93-module / 1,595-function app selection, including anonymous and generated functions, and seven directly supported reconstruction gaps. All 16,170 functions were freshly decoded and validated against the preserved bundle. This supplements the original 60 selected excerpts; it is not a completeness or semantic-parity certificate.

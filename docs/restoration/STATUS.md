@@ -1,6 +1,10 @@
 # FitCheck Coach build 41 restoration checkpoint
 
-Updated December 3, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
+Updated December 4, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
+
+## Build coverage audit — December 4
+
+Read [BUILD41-COVERAGE.md](BUILD41-COVERAGE.md) before further reconstruction. A fresh decode validates all 16,170 functions; a reviewed map now indexes 93 app module factories and their 1,595 associated functions, including anonymous callbacks/generators/classes. This is structural coverage, not semantic parity. Seven confirmed gaps include provider-specific non-Apple deletion, foreground notification handling, workout summary/highlight, free goal preview, training preview, custom-plan exercise reordering and exact colors. The recovered deployed backend still independently requires Apple authentication. No app behavior or live service changed during this audit. All other functions remain preserved; additional unidentified behavior is not ruled out.
 
 ## Preservation checkpoint — December 2
 

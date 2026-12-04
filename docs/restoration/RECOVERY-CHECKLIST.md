@@ -8,6 +8,10 @@ The user also explicitly approved notifications, photo access, and Daily Log wid
 
 Read `STATUS.md` here for the absolute evidence locations, then the recovery README, `build-41/config/`, `backend/`, `web-deployment/recovered-source/`, and `comparison-summary.json` in the preserved recovery directory. Use `build-41/feature-functions/index.json` to locate relevant bytecode. Do not describe the original 1.3.5 TypeScript source as recovered.
 
+## Newly confirmed gaps — December 4
+
+[BUILD41-COVERAGE.md](BUILD41-COVERAGE.md) and its 93-module index expand the earlier selected excerpts. Address its seven supported gaps before claiming parity: provider-specific deletion, foreground notification handling, workout summary/highlight, free goal roadmap preview, Plus training preview, custom-program exercise reorder, and the original palette. The report maps evidence IDs to source and separates client gaps from the undeployed/backend limitations. A corresponding file or function name is not proof of equivalent behavior.
+
 ## Areas requiring parity verification
 
 | Area | Saved evidence | Verification before declaring restored |

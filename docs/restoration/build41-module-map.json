@@ -1,0 +1,756 @@
+[
+  {
+    "factoryFunctionId": 579,
+    "area": "App entry",
+    "sourcePaths": [
+      "mobile/App.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 580,
+    "area": "Bottom navigation",
+    "sourcePaths": [
+      "mobile/src/components/BottomTabs.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 656,
+    "area": "Color palette",
+    "sourcePaths": [
+      "mobile/src/theme/colors.ts"
+    ],
+    "assessment": "Confirmed gap: nine palette values differ"
+  },
+  {
+    "factoryFunctionId": 657,
+    "area": "Local account",
+    "sourcePaths": [
+      "mobile/src/screens/AccountScreen.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 658,
+    "area": "Card primitive",
+    "sourcePaths": [
+      "mobile/src/components/Card.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 659,
+    "area": "Screen primitive",
+    "sourcePaths": [
+      "mobile/src/components/Screen.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 660,
+    "area": "Text input",
+    "sourcePaths": [
+      "mobile/src/components/TextField.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 661,
+    "area": "Storage context",
+    "sourcePaths": [
+      "mobile/src/storage/StorageProvider.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 662,
+    "area": "Local records and backup",
+    "sourcePaths": [
+      "mobile/src/storage/mobileStorage.ts",
+      "mobile/src/storage/localBackup.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 669,
+    "area": "Today draft",
+    "sourcePaths": [
+      "mobile/src/storage/todayDraft.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 670,
+    "area": "Workout draft storage",
+    "sourcePaths": [
+      "mobile/src/storage/trainingDraft.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 671,
+    "area": "Photo metadata",
+    "sourcePaths": [
+      "mobile/src/storage/progressPhotos.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 672,
+    "area": "Goals screen",
+    "sourcePaths": [
+      "mobile/src/screens/GoalsScreen.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 673,
+    "area": "Disclosure",
+    "sourcePaths": [
+      "mobile/src/components/Disclosure.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 674,
+    "area": "Goal phase history",
+    "sourcePaths": [
+      "mobile/src/components/GoalPhaseHistory.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 675,
+    "area": "Goal phase rules",
+    "sourcePaths": [
+      "mobile/src/utils/goalPhases.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 676,
+    "area": "Calendar helpers",
+    "sourcePaths": [
+      "mobile/src/utils/date.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 677,
+    "area": "Weight units",
+    "sourcePaths": [
+      "mobile/src/utils/units.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 678,
+    "area": "Segmented controls",
+    "sourcePaths": [
+      "mobile/src/components/SegmentedControl.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 679,
+    "area": "Daily log conversion",
+    "sourcePaths": [
+      "mobile/src/utils/logDraft.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 680,
+    "area": "Protein targets",
+    "sourcePaths": [
+      "mobile/src/utils/proteinTargets.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 681,
+    "area": "Onboarding",
+    "sourcePaths": [
+      "mobile/src/screens/OnboardingScreen.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 682,
+    "area": "Progress screen",
+    "sourcePaths": [
+      "mobile/src/screens/ProgressScreen.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 683,
+    "area": "Progress charts",
+    "sourcePaths": [
+      "mobile/src/components/ProgressChartsCard.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 684,
+    "area": "Trend series",
+    "sourcePaths": [
+      "mobile/src/utils/trendSeries.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 685,
+    "area": "Weight trends",
+    "sourcePaths": [
+      "mobile/src/utils/weightTrend.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 686,
+    "area": "Log editor",
+    "sourcePaths": [
+      "mobile/src/components/LogEditorCard.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 687,
+    "area": "Workout name input",
+    "sourcePaths": [
+      "mobile/src/components/WorkoutNameField.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 688,
+    "area": "Past workout suggestions",
+    "sourcePaths": [
+      "mobile/src/utils/workoutSuggestions.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 689,
+    "area": "Selection menu",
+    "sourcePaths": [
+      "mobile/src/components/SelectMenu.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 690,
+    "area": "Progress dashboard",
+    "sourcePaths": [
+      "mobile/src/components/ProgressDashboardCard.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 691,
+    "area": "Information buttons",
+    "sourcePaths": [
+      "mobile/src/components/InfoButton.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 692,
+    "area": "Weekly review interface",
+    "sourcePaths": [
+      "mobile/src/components/WeeklyReviewCard.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 693,
+    "area": "Weekly review rules",
+    "sourcePaths": [
+      "mobile/src/utils/weeklyReview.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 694,
+    "area": "Local progress photos",
+    "sourcePaths": [
+      "mobile/src/components/ProgressPhotosCard.tsx",
+      "mobile/src/storage/progressPhotoFiles.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 706,
+    "area": "Cloud photo storage",
+    "sourcePaths": [
+      "mobile/src/cloud/progressPhotoBackup.ts",
+      "mobile/src/cloud/PhotoBackupProvider.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 707,
+    "area": "Supabase client lifecycle",
+    "sourcePaths": [
+      "mobile/src/cloud/client.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 753,
+    "area": "Cloud configuration",
+    "sourcePaths": [
+      "mobile/src/cloud/config.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 754,
+    "area": "Log history interface",
+    "sourcePaths": [
+      "mobile/src/components/LogHistory.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 755,
+    "area": "Log history grouping",
+    "sourcePaths": [
+      "mobile/src/utils/logHistory.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 756,
+    "area": "Recent logs",
+    "sourcePaths": [
+      "mobile/src/components/RecentLogsList.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 757,
+    "area": "Coaching and progress insights",
+    "sourcePaths": [
+      "mobile/src/utils/progressInsights.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 758,
+    "area": "Plus goal roadmap and free preview",
+    "sourcePaths": [
+      "mobile/src/components/PlusGoalRoadmapCard.tsx",
+      "mobile/src/screens/ProgressScreen.tsx"
+    ],
+    "assessment": "Partial: paid roadmap exists; free preview missing"
+  },
+  {
+    "factoryFunctionId": 759,
+    "area": "Local account settings and backup",
+    "sourcePaths": [
+      "mobile/src/screens/SettingsScreen.tsx",
+      "mobile/src/storage/localBackup.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 760,
+    "area": "Reminders and widget controls",
+    "sourcePaths": [
+      "mobile/src/components/RemindersAndWidgetCard.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 761,
+    "area": "Native notifications",
+    "sourcePaths": [
+      "mobile/src/notifications/remindersNative.ts",
+      "mobile/src/utils/reminders.ts"
+    ],
+    "assessment": "Partial: scheduling exists; foreground notification handler missing"
+  },
+  {
+    "factoryFunctionId": 821,
+    "area": "Today screen",
+    "sourcePaths": [
+      "mobile/src/screens/TodayScreen.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 822,
+    "area": "Daily coach brief",
+    "sourcePaths": [
+      "mobile/src/components/DailyCoachBriefCard.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 823,
+    "area": "Daily completion interface",
+    "sourcePaths": [
+      "mobile/src/components/DailyCompletionCard.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 824,
+    "area": "Daily completion rules",
+    "sourcePaths": [
+      "mobile/src/utils/dailyCompletion.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 825,
+    "area": "Widget updater",
+    "sourcePaths": [
+      "mobile/src/widgets/dailyLogWidgetNative.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 826,
+    "area": "Embedded widget",
+    "sourcePaths": [
+      "mobile/src/widgets/DailyLogWidget.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 934,
+    "area": "Training plans and exact template data",
+    "sourcePaths": [
+      "mobile/src/utils/trainingPrograms.ts",
+      "mobile/src/utils/programTemplates.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 935,
+    "area": "Training screen and save highlight",
+    "sourcePaths": [
+      "mobile/src/screens/TrainingScreen.tsx"
+    ],
+    "assessment": "Partial: core training exists; completion highlight and sheet differ"
+  },
+  {
+    "factoryFunctionId": 936,
+    "area": "Training analytics interface",
+    "sourcePaths": [
+      "mobile/src/components/TrainingAnalyticsCard.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 937,
+    "area": "Progression interface",
+    "sourcePaths": [
+      "mobile/src/components/ExerciseProgression.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 938,
+    "area": "Exercise progression rules",
+    "sourcePaths": [
+      "mobile/src/utils/exerciseProgression.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 939,
+    "area": "Exercise cues",
+    "sourcePaths": [
+      "mobile/src/utils/exerciseCues.ts",
+      "mobile/src/components/ExerciseCueEditor.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 940,
+    "area": "Exercise alternatives",
+    "sourcePaths": [
+      "mobile/src/utils/exerciseAlternatives.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 941,
+    "area": "Workout summary sheet",
+    "sourcePaths": [
+      "mobile/src/screens/TrainingScreen.tsx"
+    ],
+    "assessment": "Missing summary sheet: current screen shows a basic alert"
+  },
+  {
+    "factoryFunctionId": 942,
+    "area": "Plus training preview",
+    "sourcePaths": [
+      "mobile/src/screens/TrainingScreen.tsx"
+    ],
+    "assessment": "Partial: generic Plus card replaces recovered sample preview"
+  },
+  {
+    "factoryFunctionId": 943,
+    "area": "Training program editor",
+    "sourcePaths": [
+      "mobile/src/components/TrainingProgramsCard.tsx"
+    ],
+    "assessment": "Partial: custom editor lacks exercise reordering; presentation differs"
+  },
+  {
+    "factoryFunctionId": 944,
+    "area": "Training progress interface",
+    "sourcePaths": [
+      "mobile/src/components/TrainingProgressCard.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 945,
+    "area": "Training progress calculations",
+    "sourcePaths": [
+      "mobile/src/utils/trainingProgress.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 946,
+    "area": "Training CSV export",
+    "sourcePaths": [
+      "mobile/src/utils/trainingExport.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 947,
+    "area": "Lifting tools interface",
+    "sourcePaths": [
+      "mobile/src/components/PlusLiftingToolsCard.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 948,
+    "area": "Warm-up and plate calculations",
+    "sourcePaths": [
+      "mobile/src/utils/liftingTools.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 949,
+    "area": "Workout record conversion",
+    "sourcePaths": [
+      "mobile/src/utils/workoutDraft.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 950,
+    "area": "Cloud root and account transitions",
+    "sourcePaths": [
+      "mobile/src/cloud/CloudRoot.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 957,
+    "area": "Apple authentication",
+    "sourcePaths": [
+      "mobile/src/cloud/appleAuth.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 965,
+    "area": "Apple sign-in flow",
+    "sourcePaths": [
+      "mobile/src/cloud/appleSignInFlow.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 966,
+    "area": "Apple and standard account deletion",
+    "sourcePaths": [
+      "mobile/src/cloud/accountDeletionFlow.ts"
+    ],
+    "assessment": "Partial: standard non-Apple deletion flow missing"
+  },
+  {
+    "factoryFunctionId": 967,
+    "area": "Verified deletion request",
+    "sourcePaths": [
+      "mobile/src/cloud/accountDeletionRemote.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 968,
+    "area": "Deletion recovery",
+    "sourcePaths": [
+      "mobile/src/cloud/deletionRecovery.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 969,
+    "area": "Legacy account import",
+    "sourcePaths": [
+      "mobile/src/storage/accountStorage.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 970,
+    "area": "Record validation",
+    "sourcePaths": [
+      "mobile/src/storage/validateRecords.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 971,
+    "area": "Account workspace and pending edits",
+    "sourcePaths": [
+      "mobile/src/cloud/workspace.ts",
+      "mobile/src/cloud/outbox.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 972,
+    "area": "Cloud record store",
+    "sourcePaths": [
+      "mobile/src/cloud/recordStore.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 973,
+    "area": "Conflict reconciliation",
+    "sourcePaths": [
+      "mobile/src/cloud/reconcile.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 974,
+    "area": "RevenueCat Plus billing",
+    "sourcePaths": [
+      "mobile/src/billing/plusBilling.ts",
+      "mobile/src/billing/PlusProvider.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 1003,
+    "area": "Account session and provider",
+    "sourcePaths": [
+      "mobile/src/cloud/session.ts"
+    ],
+    "assessment": "Partial: recovered provider field missing from session result"
+  },
+  {
+    "factoryFunctionId": 1004,
+    "area": "Account record API",
+    "sourcePaths": [
+      "mobile/src/cloud/accountData.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 1005,
+    "area": "Cloud sync",
+    "sourcePaths": [
+      "mobile/src/cloud/sync.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 1006,
+    "area": "Account setup and legacy import",
+    "sourcePaths": [
+      "mobile/src/cloud/prepareWorkspace.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 1007,
+    "area": "Signed-in screen container",
+    "sourcePaths": [
+      "mobile/src/cloud/CloudWorkspace.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 1008,
+    "area": "Account screen storage adapter",
+    "sourcePaths": [
+      "mobile/src/cloud/screenStorage.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 1009,
+    "area": "Cloud account and deletion selection",
+    "sourcePaths": [
+      "mobile/src/cloud/CloudAccountScreen.tsx"
+    ],
+    "assessment": "Partial: provider-specific deletion dispatch missing"
+  },
+  {
+    "factoryFunctionId": 1010,
+    "area": "Conflict record descriptions",
+    "sourcePaths": [
+      "mobile/src/cloud/recordDescription.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 1011,
+    "area": "Plus membership interface",
+    "sourcePaths": [
+      "mobile/src/components/PlusMembershipCard.tsx"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 1012,
+    "area": "Native offline access marker",
+    "sourcePaths": [
+      "mobile/src/cloud/offlineAccessNative.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 1013,
+    "area": "Offline access policy",
+    "sourcePaths": [
+      "mobile/src/cloud/offlineAccess.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 1014,
+    "area": "Google and email authentication",
+    "sourcePaths": [
+      "mobile/src/cloud/universalAuth.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  },
+  {
+    "factoryFunctionId": 1018,
+    "area": "Authentication redirect parsing",
+    "sourcePaths": [
+      "mobile/src/cloud/authRedirect.ts"
+    ],
+    "assessment": "Corresponding source located; semantic parity not established"
+  }
+]
