@@ -1,0 +1,75 @@
+✖ rebinds a surviving private photo after the app container moves without copying bytes (25.076167ms)
+✖ retains the owner-prefixed filename and remote metadata after relocation (4.401708ms)
+✔ does not substitute another owner or an unprefixed file when the expected file is missing (3.072041ms)
+✔ retains missing photo records and ignores directories at the candidate path (2.631125ms)
+✔ does not rebind network, temporary, nested or traversal URIs to an unrelated private file (3.880542ms)
+✔ readable temporary files still migrate into durable storage (2.738ms)
+✖ copying an older readable private file preserves its owner filename (3.403583ms)
+✔ current private references stay unchanged and unavailable document storage retains metadata (2.329458ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 5
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 238.550542
+
+✖ failing tests:
+
+test at mobile/tests/progressPhotoFiles.test.mjs:26:1
+✖ rebinds a surviving private photo after the app container moves without copying bytes (25.076167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'file:///old-container/Documents/fitcheck-progress-photos/photo-123-abc.png'
+  - 'file:///new-container/Documents/fitcheck-progress-photos/photo-123-abc.png'
+
+      at TestContext.<anonymous> (file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/tests/progressPhotoFiles.test.mjs:30:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'file:///old-container/Documents/fitcheck-progress-photos/photo-123-abc.png',
+    expected: 'file:///new-container/Documents/fitcheck-progress-photos/photo-123-abc.png',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at mobile/tests/progressPhotoFiles.test.mjs:34:1
+✖ retains the owner-prefixed filename and remote metadata after relocation (4.401708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'file:///old-container/Documents/fitcheck-progress-photos/owner-a-photo-123-abc.png'
+  - 'file:///new-container/Documents/fitcheck-progress-photos/owner-a-photo-123-abc.png'
+
+      at TestContext.<anonymous> (file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/tests/progressPhotoFiles.test.mjs:39:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'file:///old-container/Documents/fitcheck-progress-photos/owner-a-photo-123-abc.png',
+    expected: 'file:///new-container/Documents/fitcheck-progress-photos/owner-a-photo-123-abc.png',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at mobile/tests/progressPhotoFiles.test.mjs:70:1
+✖ copying an older readable private file preserves its owner filename (3.403583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'file:///new-container/Documents/fitcheck-progress-photos/photo-123-abc.png'
+  - 'file:///new-container/Documents/fitcheck-progress-photos/owner-a-photo-123-abc.png'
+
+      at TestContext.<anonymous> (file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/tests/progressPhotoFiles.test.mjs:73:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'file:///new-container/Documents/fitcheck-progress-photos/photo-123-abc.png',
+    expected: 'file:///new-container/Documents/fitcheck-progress-photos/owner-a-photo-123-abc.png',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -15,11 +15,21 @@ export async function createPersistentPhoto(uri: string): Promise<ProgressPhoto>
   return { id, uri: destination, createdAt: new Date().toISOString() };
 }
 export async function migrateProgressPhoto(photo: ProgressPhoto): Promise<ProgressPhoto> {
-  if (photo.uri.startsWith(`${FileSystem.documentDirectory}fitcheck-progress-photos/`)) return photo;
-  if (!photo.uri || !/^[a-zA-Z0-9_-]+$/.test(photo.id)) return photo;
+  if (!FileSystem.documentDirectory || !photo.uri || !/^[a-zA-Z0-9_-]+$/.test(photo.id)) return photo;
+  const directory = `${FileSystem.documentDirectory}fitcheck-progress-photos/`;
+  if (photo.uri.startsWith(directory)) return photo;
+  // iOS can relocate Documents when installing an update. Keep the exact
+  // private filename, including any cloud-owner prefix, rather than guessing
+  // from the photo ID or copying a file that already survived the move.
+  const privateFilename = photo.uri.match(/^file:\/\/\/.*\/fitcheck-progress-photos\/([a-zA-Z0-9_-]+\.[a-zA-Z0-9]{2,5})$/)?.[1];
+  const destination = `${directory}${privateFilename ?? `${photo.id}.${extension(photo.uri)}`}`;
+  if (privateFilename) {
+    const relocated = await FileSystem.getInfoAsync(destination);
+    if (relocated.exists && !relocated.isDirectory) return { ...photo, uri: destination };
+  }
   const info = await FileSystem.getInfoAsync(photo.uri);
-  if (!info.exists) return photo;
-  const destination = `${await progressPhotoDirectory()}${photo.id}.${extension(photo.uri)}`;
+  if (!info.exists || info.isDirectory) return photo;
+  await progressPhotoDirectory();
   await FileSystem.copyAsync({ from: photo.uri, to: destination });
   return { ...photo, uri: destination };
 }

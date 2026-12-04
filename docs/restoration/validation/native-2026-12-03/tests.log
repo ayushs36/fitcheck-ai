@@ -1,0 +1,435 @@
+
+> fitcheck-ai-mobile@1.3.3 test:cloud
+> node --experimental-strip-types --test tests/*.test.mjs
+
+(node:31417) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/workspace.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ daily save, edit and delete use a single pending record (5.318209ms)
+✔ bodyweight and form-focused workouts retain all set details (0.597292ms)
+✔ settings persist and invalid records do not change existing data (0.400125ms)
+✔ closed account rejects old callbacks and reads without changing records (0.284708ms)
+✔ queued writes are canceled if session closes before they begin (0.085916ms)
+✔ an old screen draft cannot overwrite a newer synchronized record (0.350708ms)
+✔ equivalent record key ordering does not create a false stale-draft error (0.235667ms)
+✔ an old deletion confirmation cannot remove a changed log (0.249542ms)
+✔ an old workout confirmation cannot remove a changed session (0.26925ms)
+✔ goal saves preserve newer settings and fresh onboarding cannot replace them (5.929708ms)
+(node:31418) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/supabase/functions/delete-account/handler.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ verified deletion revokes Apple first and returns no credentials (44.546917ms)
+✔ photo cleanup failure preserves the account and reports incomplete deletion (2.74ms)
+✔ unauthenticated requests cannot call deletion services (0.249791ms)
+✔ client cannot choose the user to delete (0.235834ms)
+✔ confirmation and a fresh Apple authorization code are mandatory (0.581042ms)
+✔ mismatched Apple identity cannot revoke or delete (0.648917ms)
+✔ revocation failure preserves account and sanitizes error output (0.83475ms)
+✔ database deletion failure cannot report success (0.392958ms)
+✔ oversized bodies and non-POST requests are rejected (0.309583ms)
+✔ rate-limited deletion never exchanges Apple tokens or deletes records (0.604459ms)
+✔ unavailable deletion limiter fails closed (0.625958ms)
+(node:31419) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/accountDeletionFlow.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ deletion requires confirmation before authentication or network requests (0.751667ms)
+✔ fresh Apple confirmation verifies account before and after prompt (0.1865ms)
+✔ cancelled Apple prompt does not call deletion endpoint (0.081ms)
+✔ account switching while Apple prompt is open blocks deletion (0.154417ms)
+✔ missing code and mismatched state cannot reach deletion endpoint (0.112333ms)
+✔ only explicit server deletion success is accepted (0.766042ms)
+✔ lost deletion response is uncertain, not reported as successful or rolled back (0.10125ms)
+(node:31420) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/accountDeletionRemote.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ deletion invocation explicitly uses the remotely verified caller token (5.671916ms)
+✔ stale token and account switch block the function request (0.524125ms)
+✔ unverified identity cannot invoke deletion (0.18ms)
+✔ function failures cannot leak server error details or report success (0.335083ms)
+(node:31421) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/workspace.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ retirement clears only the confirmed account active workspace (5.481834ms)
+✔ unconfirmed or foreign deletion receipts do not change cached data (0.231875ms)
+✔ queued writes from another workspace instance cannot resurrect a retired account (0.273708ms)
+✔ retirement is retryable and failed persistence cannot report cleanup success (0.129458ms)
+(node:31422) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/storage/accountStorage.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ account keys are isolated and reject local/unverified identifiers (6.562167ms)
+✔ consent is required without writing anything (0.471125ms)
+✔ backup precedes import and missing metrics stay missing (10.709458ms)
+✔ existing account data is never overwritten (0.306ms)
+✔ invalid JSON stops import before any write (0.208541ms)
+✔ backup failure prevents destination write (0.205542ms)
+✔ concurrent imports cannot overwrite one another (0.263375ms)
+✔ interrupted import preserves backup and permits identical retry (0.355458ms)
+✔ legacy source cannot be imported into another account (0.947541ms)
+✔ separate helper instances serialize imports on the same storage adapter (0.464542ms)
+✔ destination failure keeps ownership reserved and original data untouched (0.204417ms)
+(node:31423) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/config.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only mobile project and publishable keys are accepted (1.49025ms)
+✔ Apple gets hashed nonce while Supabase gets original nonce (7.530541ms)
+✔ canceling Apple dialog does not contact Supabase (0.222542ms)
+✔ mismatched state and missing tokens stop authentication (0.26525ms)
+✔ server authentication errors are not treated as success (0.30575ms)
+✔ incomplete sessions are rejected (0.167417ms)
+(node:31424) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/supabase/functions/delete-account/apple.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Apple code exchange verifies identity and signs a short-lived server secret (29.6265ms)
+✔ wrong audience, issuer, expired and old identity tokens are rejected (34.052375ms)
+✔ revocation uses refresh token and does not follow redirects (0.608083ms)
+✔ Apple HTTP failures cannot be reported as successful revocation (3.757208ms)
+✔ server configuration cannot target another app or team (0.134958ms)
+(node:31425) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/trainingPrograms.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all five decoded templates instantiate valid independent account settings (23.360333ms)
+✔ saving and switching programs preserve other settings and leave one active (0.833125ms)
+✔ program limits allow editing at capacity but reject an additional program (1.069708ms)
+✔ custom days retain bodyweight targets and use distinct weekdays (0.303916ms)
+✔ upcoming day includes today and wraps Sunday to the following week (0.143166ms)
+✔ extended settings survive a backup JSON round trip and reject corrupt account data (0.3695ms)
+✔ exercise alternatives normalize names and fall back to the muscle group (0.119958ms)
+✔ cue updates are immutable and replacing an existing cue works at capacity (0.148417ms)
+✔ daily completion counts explicit zero and ignores blank fields (0.092875ms)
+✔ warmups respect bar minimum, round to available increments, deduplicate, and exclude working load (0.127958ms)
+✔ plates are per side and distinguish exact from unavailable target loads (0.137042ms)
+✔ CSV preserves quoted notes, sorts dates, and omits bodyweight load (12.913833ms)
+✔ mobile migration enforces ownership, revisions, and deletion rules in Postgres (2397.970375ms)
+✔ database deletion limiter enforces budget, isolation, expiry, and private access (2266.114791ms)
+(node:31428) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/deletionRecovery.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ interrupted cleanup resumes from durable receipt without another cloud deletion (1.19025ms)
+✔ failed sign-out retains receipt and retries without touching original logs (0.20475ms)
+✔ failed journal write does not start cache cleanup (0.091042ms)
+✔ corrupt journal fails closed instead of clearing unrelated storage (0.081958ms)
+✔ concurrent recovery instances serialize account cleanup receipts (0.193125ms)
+✔ deletion preflight verifies storage without clearing records or claiming success (0.144042ms)
+✔ pending recovery blocks a new deletion preflight (0.31875ms)
+(node:31429) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/recordStore.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ downloads filter owner and kind and preserve deletion markers (1.368334ms)
+✔ full pages return a cursor and next page uses keyset filtering (0.296125ms)
+✔ account change during download discards the result (0.220708ms)
+✔ foreign, duplicate, wrong-kind and malformed rows reject the whole page (0.258916ms)
+✔ network failures do not return an empty successful download (0.08775ms)
+(node:31430) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/storage/localBackup.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ malformed backups and duplicate records cannot change stored data (5.125292ms)
+✔ legacy exports and complete enhanced settings survive parsing and restore (0.587625ms)
+✔ verified raw recovery copy precedes replacement and leaves drafts/photos intact (0.242666ms)
+✔ snapshot write or verification failure prevents any destination writes (0.295375ms)
+✔ partial write failure rolls back original bytes and missing keys (0.242792ms)
+✔ silently incomplete replacement is detected and rolled back (0.460125ms)
+✔ failed rollback keeps recovery copy and never reports success (0.185375ms)
+✔ separate helper instances refuse overlapping restores (1.066625ms)
+✔ repeated restores retain each earlier recovery snapshot (1.249667ms)
+✔ incoming backup is captured before asynchronous storage work (0.608834ms)
+(node:31431) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/date.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Today follows local midnight rather than UTC midnight (2.402916ms)
+✔ local calendar dates remain correct through daylight saving changes (0.892834ms)
+(node:31432) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/logHistory.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ history groups by month and year, newest first, without changing records (60.666666ms)
+(node:31433) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/offlineAccess.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only a matching previously verified account receives offline permission (1.663708ms)
+✔ rejected credentials and service errors never unlock offline access (0.174167ms)
+✔ offline permission expires and does not survive clock rollback (0.151375ms)
+✔ revocation prevents reopening and corrupt grants fail closed (1.207208ms)
+(node:31434) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/outbox.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ offline edits survive queue recreation and stay account-scoped (0.711375ms)
+✔ acknowledgement removes only the uploaded version (0.290125ms)
+✔ deletions remain queued until successful upload (0.143875ms)
+✔ corrupt queue is not treated as empty (0.197959ms)
+✔ concurrent edits coalesce without losing the latest payload (0.454917ms)
+✔ changing the base revision requires explicit conflict resolution (0.162375ms)
+(node:31435) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/billing/plusBilling.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Plus access comes only from the active entitlement and unavailable builds never configure purchases (0.904167ms)
+✔ account switching identifies the new user before purchase or restore (0.286834ms)
+✔ sign-out invalidates an in-flight customer result and waits to log out safely (0.127ms)
+✔ purchase failures leave the queue usable for a later restore (0.718083ms)
+(node:31436) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/prepareWorkspace.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ keeping records separate never imports legacy values (9.330167ms)
+✔ explicit import creates backed-up pending records and refuses replacement (5.704292ms)
+✔ invalid import choice does not initialize an empty workspace (0.110291ms)
+(node:31437) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/trainingPrograms.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ scorecard matches both weekday and day name and counts each date only once (15.342042ms)
+✔ calendar windows include the first day and exclude tomorrow across a DST boundary (0.197958ms)
+✔ progression uses the latest matching workout, ignores warmups and form work, and keeps original history order (16.786083ms)
+✔ same-date progression uses createdAt, and the rep ceiling advances load (0.30275ms)
+✔ bodyweight guidance and missing comparable sets retain the build-41 branches (4.747792ms)
+(node:31438) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/progressInsights.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ weekly averages use the latest seven calendar days and do not depend on import ordering (40.298708ms)
+✔ saving a day with omitted metrics does not change any metric average (0.553792ms)
+✔ user targets are optional and FitCheck does not invent protein or goal pace targets (0.950542ms)
+✔ a protein target is scored only after the user saves one (0.81925ms)
+✔ complete local-day logs report 7/7 coverage and a seven-day streak (0.266667ms)
+✔ training volume compares matching workout types rather than adjacent unrelated sessions (1.608083ms)
+(node:31439) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/progressPhotoBackup.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ photo paths reject cross-account prefixes and path traversal (1.518292ms)
+✔ upload uses private account path, preserves immutable uploads, and stores the remote reference (0.532875ms)
+✔ identity changes and closed sessions cannot upload or remove another account photo (0.260416ms)
+✔ remote restore downloads with a short-lived URL, preserves local photos, and scopes filenames by owner (14.267334ms)
+✔ oversized photos and failed remote deletes preserve local metadata (2.294959ms)
+✔ rebinds a surviving private photo after the app container moves without copying bytes (171.948625ms)
+✔ retains the owner-prefixed filename and remote metadata after relocation (10.730834ms)
+✔ does not substitute another owner or an unprefixed file when the expected file is missing (8.13525ms)
+✔ retains missing photo records and ignores directories at the candidate path (9.015917ms)
+✔ does not rebind network, temporary, nested or traversal URIs to an unrelated private file (6.535625ms)
+✔ readable temporary files still migrate into durable storage (14.385791ms)
+✔ copying an older readable private file preserves its owner filename (2.438291ms)
+✔ current private references stay unchanged and unavailable document storage retains metadata (11.424ms)
+(node:31441) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/storage/progressPhotos.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ missing photo metadata and an explicitly empty collection load normally (0.641916ms)
+✔ valid local and remote-only photo references survive a load/save cycle (0.174291ms)
+✔ unreadable or partly invalid metadata cannot become a replacement empty/partial collection (1.689333ms)
+✔ storage read failures propagate instead of authorizing an empty replacement (0.138583ms)
+(node:31442) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/reconcile.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ remote changes do not overwrite pending local edits (2.63275ms)
+✔ same-base download is not a conflict (0.161708ms)
+✔ tombstones replace synced cache but cannot overwrite offline edits (0.095833ms)
+✔ stale downloads and incomplete pages never erase newer cached data (0.329875ms)
+✔ wrong-owner and malformed downloads reject the entire plan (0.193125ms)
+✔ duplicate cloud rows require investigation instead of silent overwrite (0.317584ms)
+(node:31443) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/recordDescription.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ conflict descriptions distinguish missing values from real zeros (2.466542ms)
+✔ deleted records are clearly labeled (0.181959ms)
+(node:31444) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/recordStore.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ uploads explicitly filter by owner, record and expected revision (3.059708ms)
+✔ account switching stops upload before database access (1.147333ms)
+✔ stale updates and duplicate inserts require conflict resolution (0.331959ms)
+✔ invalid payload cannot be uploaded (0.125334ms)
+✔ network errors propagate without acknowledging pending data (0.110958ms)
+(node:31445) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/reminders.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ native adapter maps daily and weekly triggers and suppresses completed/reviewed work (85.642083ms)
+✔ permission denial clears previous schedules and does not request permission implicitly (55.250917ms)
+✔ explicit permission request prompts only when needed and respects denial (7.031417ms)
+✔ a newer preference wins while an earlier permission check is pending (3.513791ms)
+✔ account cleanup waits for an in-flight schedule then removes it (5.031958ms)
+✔ scheduling failure propagates but a later retry replaces partial state (9.390959ms)
+✔ a rejected cancellation cannot let another still-running cancellation erase a newer schedule (8.124708ms)
+(node:31446) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/reminders.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ reminders default off, stop for a completed daily log, and require a ready weekly review (0.648125ms)
+✔ goal dates survive phase creation and edits without changing the initial target (4.038167ms)
+✔ an explicit target date takes precedence, including when a weekly pace has not been chosen (0.9355ms)
+(node:31447) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/supabase/functions/revenuecat-webhook/handler.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ recovered webhook rejects unauthorized and malformed events without entitlement writes (32.215167ms)
+✔ recovered webhook passes event identity and time to the entitlement RPC and handles cancellation (2.968875ms)
+✔ backend failure remains retryable without exposing service details (2.789584ms)
+(node:31448) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/screenStorage.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ screen save queues sync only after a successful local save (2.523ms)
+✔ bulk reset, legacy profile edits and replacement imports fail closed (0.370583ms)
+✔ account backup exports coherent records without a legacy account profile (0.767333ms)
+(node:31449) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/session.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ opening verifies identity without importing or uploading any data (1.160209ms)
+✔ missing identity cannot open account storage (0.234708ms)
+✔ account changing during startup closes the partially opened session (0.100375ms)
+✔ sign-out event closes storage and notifies UI once (0.227417ms)
+✔ switching identities invalidates the old session (0.265958ms)
+✔ same-account token refresh does not close the workspace (0.177292ms)
+✔ failed sign-out still locks account data without deleting it (1.690542ms)
+✔ cancelled or failed deletion retains active records and session (0.922875ms)
+✔ confirmed deletion retires workspace and signs out only its owner (1.112667ms)
+✔ successful deletion does not sign out a newly active different account (0.652917ms)
+✔ deletion cleanup failure reports cloud deletion truthfully and locks records (0.410959ms)
+✔ duplicate deletion and manual sign-out are blocked during confirmation (0.148875ms)
+✔ offline reopening requires secure permission, matching cached session, and existing workspace (0.364084ms)
+✔ offline permission never creates a new empty workspace (0.075083ms)
+✔ failed offline permission cleanup still attempts Supabase sign-out (0.154375ms)
+✔ startup preserves logs and denies access when expired token cannot refresh offline (0.13075ms)
+✔ startup preserves logs and denies access when cached session belongs to another account (0.093ms)
+✔ startup preserves logs and denies access when cached session is missing (1.258917ms)
+✔ startup preserves logs and denies access when server rejects revoked credentials (0.267333ms)
+✔ startup preserves logs and denies access when server denies account access (0.166042ms)
+(node:31450) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/supabase/functions/delete-account/supabase.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ deletion uses server-verified Apple identity and hard deletes only verified caller (2.912709ms)
+✔ deletion cannot target an unverified or different account (0.15875ms)
+✔ missing, ambiguous, foreign, or anonymous Apple identity fails closed (0.187375ms)
+✔ failed reauthentication clears previous deletion authorization (0.100916ms)
+✔ Supabase service errors stay generic and cannot report deletion success (0.198208ms)
+✔ photo deletion drains more than one page without skipping records or touching another account (0.8335ms)
+✔ photo deletion requires the verified owner before any storage request (0.137083ms)
+✔ later photo-list and remove failures stop cleanup with a generic error (0.315042ms)
+✔ repeated undeleted objects cannot cause an endless cleanup loop or false success (0.107792ms)
+✔ invalid object names or missing listing data fail before deletion (0.245625ms)
+(node:31451) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/workspace.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ one sync pass downloads each kind and atomically acknowledges uploads (2.104583ms)
+✔ offline failures retain pending data for a later explicit retry (0.631417ms)
+✔ concurrent requests share one in-flight sync (0.221333ms)
+✔ closing session during a download prevents any local receipt (0.124375ms)
+✔ revision conflicts fetch both versions without forced overwrite (0.359167ms)
+✔ nonadvancing pagination fails instead of looping forever (0.118584ms)
+(node:31452) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/storage/todayDraft.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ today drafts are restored only for their matching date (0.784542ms)
+✔ newer draft writes cannot be overwritten by earlier queued writes (0.12575ms)
+✔ clearing a saved log draft removes it (0.099916ms)
+(node:31453) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/storage/trainingDraft.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ unfinished workouts remain scoped to their storage key and can be cleared (1.145042ms)
+(node:31454) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/trainingProgress.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ training volume counts comparable working sets, not reps or tonnage (0.947291ms)
+✔ rolling windows include today, exclude future dates, and count unique dates (2.670875ms)
+✔ normalized exercise records choose highest score and the newest date on a tie (8.629291ms)
+(node:31455) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/workspace.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ a new device restores a partial log without inventing missing nutrition (7.666834ms)
+✔ two-device offline conflict preserves both edits and explicit resolution syncs back (1.487083ms)
+✔ server success followed by lost response keeps pending edit and recovers without overwrite (0.708291ms)
+✔ remote deletion cannot silently erase a second device offline edit (10.940917ms)
+(node:31456) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/authRedirect.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ only the registered callback scheme, host, and path supply authorization codes (0.722583ms)
+✔ email normalization and redirect are compatible with the recovered build (0.554542ms)
+✔ unrelated links never call the auth service; exchange errors remain sanitized (0.160584ms)
+✔ Google cancellation returns without exchanging a code (0.121167ms)
+✔ Google success exchanges only the registered callback code (0.836375ms)
+(node:31457) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/goalPhases.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ goal phases retain a completed phase snapshot while a new phase owns its start day (1.867208ms)
+✔ weekly review skips blank metrics and follows up only after a full week (0.454959ms)
+✔ exercise progression separates weighted working sets from bodyweight and warm-up work (0.439333ms)
+✔ v1.1 settings extensions validate without invalidating older settings (2.9505ms)
+(node:31458) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/storage/validateRecords.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ partial logs allow missing metrics and genuine zero values (2.914583ms)
+✔ malformed records, invalid dates and invalid numeric values are rejected (0.552375ms)
+✔ duplicate daily dates cannot silently overwrite one another (0.314792ms)
+✔ bodyweight and form-focused sets validate without weights (0.329667ms)
+✔ working-set markers and measurements accept only valid values (1.410042ms)
+✔ workout durations are optional positive whole seconds (0.085584ms)
+✔ goal settings require a valid unit system and goal (0.205708ms)
+(node:31459) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/weightTrend.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ weight windows use recent calendar days and blanks do not count as zero (2.846458ms)
+✔ saving a blank weight leaves the seven-day average unchanged (0.12375ms)
+✔ weekly pace compares the latest seven calendar days with the previous seven (0.11725ms)
+✔ weekly pace needs at least three weigh-ins in each calendar week (0.077042ms)
+✔ chart averages use each metric's latest seven calendar days and skip missing values (0.136291ms)
+✔ weekly loss pace is the difference between valid weekly means (1.279667ms)
+(node:31460) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/workoutSuggestions.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ new accounts have no preset workout or exercise suggestions (5.324875ms)
+✔ workout suggestions use saved daily logs and sessions, trim and deduplicate names (7.409708ms)
+✔ exercise suggestions are scoped to the workout and include older history (0.138041ms)
+✔ deleting the final saved occurrence removes the suggestion without a separate bank (0.093042ms)
+(node:31461) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/cloud/workspace.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ previously imported web records remain editable after transfer tools are removed (11.302166ms)
+✔ one persisted document preserves local edits and pending upload across restart (0.185417ms)
+✔ failed save leaves prior document and pending edits intact (0.357042ms)
+✔ corrupt storage fails closed without writing an empty replacement (0.108709ms)
+✔ upload acknowledgement keeps an edit made while upload was in flight (0.311083ms)
+✔ conflicts persist across pages and require explicit version choice (1.868417ms)
+✔ choosing remote deletion removes visible data only after explicit resolution (0.3685ms)
+✔ separate instances serialize edits to different records (0.127875ms)
+✔ foreign-account downloads never alter saved data (0.160083ms)
+✔ verified import transfers all available fields atomically and retains backups (0.440292ms)
+✔ import refuses missing or changed backups (0.11775ms)
+ℹ tests 255
+ℹ suites 0
+ℹ pass 255
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2732.254958

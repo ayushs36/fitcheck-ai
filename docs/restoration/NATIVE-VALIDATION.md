@@ -1,6 +1,16 @@
-# Native validation — November 19–December 2, 2026
+# Native validation — November 19–December 3, 2026
 
 The reconstructed app compiles and runs locally on the iPhone 18 Pro simulator (iOS 27.2, build 24B8117), using Xcode 27.2 (27B52). The small Daily Log widget has also been installed and visibly updated. These results do not establish parity with TestFlight 1.3.5 (41).
+
+## December 3 native reminder and photo preservation checks
+
+The signed local Release build at `products/local-reminders-2026-12-03/FitCheckCoach.app` compiled and passed code-signature verification. Its source matched commit `0ad0ed0`. The earlier December 2 build attempt was interrupted and is not counted as a successful build. On the existing synthetic simulator, Enable reminders produced one repeating native calendar request, `fitcheck-daily-log`, at hour 20 / minute 0. Turn off reminders removed it; preferences remain off. Weekly readiness was absent in this fixture, and actual delivery remains untested.
+
+Installing the reminder product changed the iOS data-container path. All seven stored values and the photo bytes survived unchanged, but the progress-photo URI still referenced the missing old container. The UI showed a blank thumbnail. A new migration now checks the current private directory for the exact saved filename before trying to read the old URI. It retains owner-prefixed filenames rather than guessing from the photo ID, and does not replace missing records or infer files from remote/temporary URLs. This fixes a demonstrated reconstruction issue; it is not a claim about original TestFlight behavior.
+
+Eight tests exercise the actual file adapter with a mocked Expo filesystem boundary. Three failed before the fix; all eight pass afterward. The complete suite passes **255 tests**, and mobile TypeScript passes. A second signed Release product at `products/local-photo-relocation-2026-12-03/FitCheckCoach.app` compiled, passed signature verification, installed and visibly restored the existing synthetic app-icon photo without re-import. The same thumbnail rendered after termination and relaunch. Its SHA-256 remained `01a500b670a45d0360058c515e9808d73b24a1a00cb6439d1d91f93f778db3d9`. Only the photo metadata storage value changed; the other six raw stored values stayed identical. Photo ID/date were preserved, and its URI now points into the current container. Two saved logs and one workout remain stored.
+
+Before each install, complete synthetic data-container snapshots were retained in the native copy under `snapshots/before-reminder-install-2026-12-03/` and `snapshots/before-photo-relocation-install-2026-12-03/`. Native build logs/products stay local. Public verification summaries and synthetic regression logs are under `validation/native-2026-12-03/`. Device Hub screenshots were inspected in the chat; no additional screenshot files were exported. The newest product includes both fixes, remains local-only version **1.3.5 (1)**, and does not change EAS build numbering or TestFlight. Physical-device updates, real account photos and cloud restoration remain unverified.
 
 ## December 2 reminder adapter regression
 
@@ -8,7 +18,7 @@ After the native observations below, a deterministic test of the actual reminder
 
 Six of seven new adapter tests passed before the fix; the cancellation-race regression failed. All seven pass after the fix, the full suite passes **247 tests**, and mobile TypeScript passes. The tests replace only the Expo notification boundary and exercise the real adapter and planning utilities. They also cover native trigger mapping, completed/reviewed suppression, permission denial, preference changes, in-flight account cleanup and scheduling failure recovery.
 
-Evidence: `validation/reminders-2026-12-02/`. This is a new reconstruction safeguard, not recovered build-41 source. The signed QA products described below do not yet contain this source change. No device delivery, timezone/DST, new native build or production deployment was performed for this fix. If a native cancellation never settles, the queue still waits; no timeout that could permit overlapping operations was introduced.
+Evidence: `validation/reminders-2026-12-02/`. This is a new reconstruction safeguard, not recovered build-41 source. The December 3 local QA products now contain this source change; the older cloud QA product does not. Device delivery and timezone/DST remain unverified. No production deployment was performed. If a native cancellation never settles, the queue still waits; no timeout that could permit overlapping operations was introduced.
 
 ## December 2 cloud startup and recorded reminder checks
 

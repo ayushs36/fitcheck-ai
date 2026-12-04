@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-03",
+  "testsPassed": 255,
+  "testsFailed": 0,
+  "mobileTypecheckExitCode": 0,
+  "targetedTests": 8,
+  "targetedFailuresBeforeFix": 3,
+  "photoThumbnailRenderedAfterRestart": true,
+  "photoBytesPreserved": true,
+  "reminderDaily2000ScheduledAndCancelled": true,
+  "remindersLeftOff": true,
+  "mode": "Synthetic simulator only, local mode",
+  "noProductionChanges": true,
+  "notVerified": [
+    "Complete TestFlight parity",
+    "Physical device behavior",
+    "Cloud photo upload/restore",
+    "Notification delivery, DST and timezone changes"
+  ]
+}

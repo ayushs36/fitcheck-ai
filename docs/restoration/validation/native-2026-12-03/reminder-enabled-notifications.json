@@ -1,0 +1,13 @@
+[
+  {
+    "AppNotificationIdentifier": "fitcheck-daily-log",
+    "TriggerDateComponents": {
+      "NS.repeatedDay": false,
+      "NS.minute": 0,
+      "NS.leapMonth": 0,
+      "NS.hour": 20
+    },
+    "TriggerRepeats": true,
+    "UNNotificationTriggerType": "Calendar"
+  }
+]

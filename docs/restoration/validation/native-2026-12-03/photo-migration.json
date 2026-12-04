@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-03",
+  "blankThumbnailReproducedBeforeFix": true,
+  "thumbnailVisiblyRestoredAfterFix": true,
+  "changedStorageKeys": [
+    "fitcheck-mobile:progress-photos:v1"
+  ],
+  "allOtherSixStorageValuesUnchanged": true,
+  "photoIdDateAndRemoteMetadataUnchanged": true,
+  "photoNowReferencesCurrentContainer": true,
+  "photoSha256": "01a500b670a45d0360058c515e9808d73b24a1a00cb6439d1d91f93f778db3d9",
+  "photoCount": 1
+}

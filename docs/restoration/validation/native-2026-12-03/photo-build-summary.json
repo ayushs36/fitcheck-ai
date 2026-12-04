@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-03",
+  "baseCommit": "0ad0ed0d7a27a081fcb36843c82aad9b95cc8802",
+  "additionalSource": "mobile/src/storage/progressPhotoFiles.ts",
+  "photoSourceSha256": "c7d5cd05f67894d70d7a31b40e803a0bf25c4f6d2865e3d2bd1689083c104729",
+  "nativeBuildSucceeded": true,
+  "signatureVerificationPassed": true,
+  "product": "products/local-photo-relocation-2026-12-03/FitCheckCoach.app",
+  "bundleSha256": "96e7339e0464994ef2228a9d1da9fc5c7fbe964ff4aa4d89df754b744e625199",
+  "buildLogSha256": "c235d868652cea8ff7d93dedf1c2831a8fcb887f3da4c79b1823805a31f4512b"
+}

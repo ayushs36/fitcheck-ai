@@ -1,6 +1,6 @@
 # FitCheck Coach build 41 restoration checkpoint
 
-Updated December 2, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
+Updated December 3, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
 
 ## Preservation checkpoint — December 2
 
@@ -75,7 +75,9 @@ The previous temporary node_modules symlink has been removed. This copy has inde
 
 ## Validation completed
 
-- December 2 reminder queue fix: **247 tests passed, 0 failed**, and mobile TypeScript passed. Seven new adapter tests exercise native trigger mapping, permission handling, conditional suppression, account cleanup and overlapping operations. A reproduced cancellation-failure race is fixed by waiting for every native cancellation to settle before advancing the queue. This is newly authored code; existing simulator products have not been rebuilt with it. Device delivery and timezone/DST checks remain pending. See `validation/reminders-2026-12-02/`.
+- December 3: **255 tests passed, 0 failed**, and mobile TypeScript passed. A signed local-mode Release simulator build now contains the reminder cancellation safeguard; daily 20:00 scheduling and cancellation passed again. Installing that build exposed a stale absolute progress-photo URI after iOS moved the app container. The new photo migration rebinds an existing private file by its exact filename, preserving cloud-owner prefixes and image bytes. Three of eight targeted regressions failed before the fix; all eight now pass. A second signed build restored the original synthetic thumbnail, including after restart. Only photo metadata changed; the other six stored values and image hash remained identical. This is a newly authored recovery safeguard, not recovered historical behavior. Evidence: `validation/native-2026-12-03/`.
+
+- December 2 reminder queue fix: **247 tests passed, 0 failed**, and mobile TypeScript passed. Seven new adapter tests exercise native trigger mapping, permission handling, conditional suppression, account cleanup and overlapping operations. A reproduced cancellation-failure race is fixed by waiting for every native cancellation to settle before advancing the queue. This is newly authored code; the December 3 signed simulator products below now include it. Device delivery and timezone/DST checks remain pending. See `validation/reminders-2026-12-02/`.
 
 - December 2: signed cloud startup now visibly renders Apple/Google/email controls without the earlier keychain error; installed files match the preserved product. No login was attempted. November 29 native daily-reminder scheduling (20:00) and cancellation are recorded; actual delivery remains untested. Medium widget, tap-to-open and midnight refresh remain unverified. See `validation/native-2026-12-02/`.
 

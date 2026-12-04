@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-03",
+  "sourceCommit": "0ad0ed0d7a27a081fcb36843c82aad9b95cc8802",
+  "nativeBuildSucceeded": true,
+  "signatureVerificationPassed": true,
+  "buildMode": "Release, local-only, simulator active architecture",
+  "bundleIdentifier": "com.ayushs36.fitcheckai",
+  "version": "1.3.5",
+  "localBuild": "1",
+  "product": "products/local-reminders-2026-12-03/FitCheckCoach.app",
+  "bundleSha256": "6f59e62a7311de78b8d3e62a24f0d55aa0c32d3c78fd6d165761e08a7b8475ce",
+  "buildLogSha256": "8056465551f8978f9d7fab1b44cc38d19c43f17384f6cbf642d2d477917ad3c5",
+  "allMobileSourceFilesMatchPermanentCheckout": true
+}
