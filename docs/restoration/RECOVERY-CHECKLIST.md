@@ -12,6 +12,8 @@ Read `STATUS.md` here for the absolute evidence locations, then the recovery REA
 
 [BUILD41-COVERAGE.md](BUILD41-COVERAGE.md) and its 93-module index expand the earlier selected excerpts. The initial seven supported gaps were: provider-specific deletion, foreground notification handling, workout summary/highlight, free goal roadmap preview, Plus training preview, custom-program exercise reorder, and the original palette. Six have since been addressed in local source; native checks verified the previews, summary and palette. Provider-specific deletion is still unresolved; paid reorder UI, cloud navigation, actual notification delivery and exact layout parity remain unverified. The report maps evidence IDs to source and separates client gaps from the undeployed/backend limitations. A corresponding file or function name is not proof of equivalent behavior.
 
+For provider-aware deletion, start with [ACCOUNT-DELETION-CONTRACT.md](ACCOUNT-DELETION-CONTRACT.md). Its ten offline observations establish the recovered client/backend mismatch and linked-identity case; they do not verify historical or current live deletion.
+
 ## Areas requiring parity verification
 
 | Area | Saved evidence | Verification before declaring restored |

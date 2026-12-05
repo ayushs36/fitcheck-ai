@@ -12,6 +12,8 @@ The recovered highlight compares the **maximum reps × load of an eligible set**
 
 Remaining limits: layouts are reconstructed, not pixel-matched; paid custom-plan reordering has not been UI-tested, and paid account navigation has not been exercised. No Plus bypass was added. Foreground notification presentation is unit-verified, not delivery-tested. **Provider-specific deletion remains unresolved** because the recovered client and deployed server contracts disagree; no deletion or backend deployment occurred. Starter-plan browsing presentation and the wider module-by-module parity review also remain open.
 
+The follow-up [account deletion contract audit](ACCOUNT-DELETION-CONTRACT.md) reproduces the backend mismatch offline, including linked identities, and records the recovered generic account-email fallback. This makes the remaining provider-aware gap concrete without changing or weakening the server contract.
+
 ## What is now indexed
 
 The preserved IPA contains 163 ZIP entries, including 109 files, the app executable/resources, exact Hermes bundle and the `com.ayushs36.fitcheckai.ExpoWidgetsTarget` extension. No `.map` source-map file is embedded. Complete archive and extracted resource inventories remain private with the original evidence; see BUILD-CONTENTS.md.
