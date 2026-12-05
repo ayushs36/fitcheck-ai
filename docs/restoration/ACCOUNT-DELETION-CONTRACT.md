@@ -2,6 +2,14 @@
 
 Audited December 4, 2026 against reconstructed source `b3517bd` and preserved backend files recovered November 16. This is a source and offline contract audit, not a live deletion test or proof of the backend deployed when TestFlight 1.3.5 (41) shipped.
 
+## Client restoration follow-up — December 5
+
+The provider field, standard flow and dispatch are now reconstructed from the IDs below. Account uses the recovered heading `Your account` (function 6753, object at bytecode offset 2281492) and email fallback `Signed-in account`. The native dispatcher also applies the existing writable cleanup-journal safeguard to the standard path; that preflight is a reconstruction safeguard, not a claim about the original standard flow.
+
+**275 tests passed**, including 13 new tests covering confirmation, identity changes, strict server confirmation, provider provenance, native dispatch and journal failure, and three integrations joining the actual client flow/session/remote adapter to the recovered handler and adapter with synthetic services. Rejected Google-only, email-only and Google-primary/Apple-linked requests preserve records and pending edits, keep the session active and never sign out or invoke server mutations. Mobile TypeScript and cloud iOS Hermes export passed. No native build was installed and no real account was accessed. Evidence: `validation/account-provider-2026-12-05/`.
+
+The backend is unchanged: these additions restore the evidenced client behavior but do not make non-Apple deletion work against the recovered server. The old offline probe remains valid. Provider information is taken from verified app metadata, never editable user metadata; an offline-opened session has no assumed provider. The original primary-provider dispatch is not a complete linked-identity server policy. That policy and live validation remain open.
+
 ## Confirmed mobile behavior in the archived build
 
 | Evidence | Recovered behavior |
@@ -36,9 +44,9 @@ node --experimental-strip-types docs/restoration/tools/check_deletion_contract.m
 
 To compare preserved files as well, add `--reference-dir` followed by the private evidence `backend/delete-account` directory recorded in STATUS.md. The probe prints JSON and writes no app or server data. It intentionally asserts the currently observed limitations; revise the expectations if a separately reviewed contract changes.
 
-## Current reconstruction and completion requirements
+## State at a776c87 and remaining server requirements
 
-The client still lacks the standard flow/provider field and always invokes Apple confirmation. Restoring only the missing client branch would route Google/email requests into the proven backend rejection. Changing only the server to accept a client-supplied provider or account ID would also be incorrect; the authenticated server identity must determine the target and applicable credential requirements.
+At audit commit a776c87, the client lacked the standard flow/provider field and always invoked Apple confirmation. The December 5 follow-up restores these client parts. Restoring only the missing client branch would route Google/email requests into the proven backend rejection. Changing only the server to accept a client-supplied provider or account ID would also be incorrect; the authenticated server identity must determine the target and applicable credential requirements.
 
 Before implementing a complete provider-aware flow:
 
@@ -47,4 +55,4 @@ Before implementing a complete provider-aware flow:
 3. Add synthetic integration tests for supported providers, linked/ambiguous identities, account switching, missing confirmation, service failures and retained device data. Reconstruct provider-aware labels and the supported client dispatch without implying the live backend has changed.
 4. Review the concrete backend/client patch before requesting deployment approval. Current recovery authorization covers local implementation, not production deployment or deletion of a real account. Live validation needs a specifically approved disposable test account and the reviewed backend.
 
-No app source, backend implementation, user account or production service changed during this contract audit. The 262-test/native-build checkpoint remains `b3517bd`; this offline probe is additional evidence, not a new app build.
+No app source, backend implementation, user account or production service changed during the December 4 contract audit. The 262-test/native-build checkpoint remains `b3517bd`; this offline probe is additional evidence, not a new app build.

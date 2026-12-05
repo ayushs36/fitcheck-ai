@@ -12,7 +12,7 @@ import type {createOfflineAccess} from "./offlineAccess.ts";
 export async function openAccountSession(client: SupabaseClient, storage: KeyValueStorage, offlineAccess?: ReturnType<typeof createOfflineAccess>) {
   const { data: identity, error } = await client.auth.getUser();
   let offline = false;
-  let user: {id: string; email?: string} | null = identity.user;
+  let user: {id: string; email?: string; app_metadata?: {provider?: string}} | null = identity.user;
   if (error) {
     const cached = offlineAccess ? await client.auth.getSession() : null;
     const allowed = cached && !cached.error ? await offlineAccess?.allowedAccount(error, cached.data.session?.user.id ?? null) : null;
@@ -69,6 +69,8 @@ export async function openAccountSession(client: SupabaseClient, storage: KeyVal
   return {
     userId: user.id,
     email: user.email ?? null,
+    // Build 41 function 13060. Never infer the provider from editable user metadata.
+    provider: user.app_metadata?.provider ?? null,
     get isOffline() { return offline; },
     data,
     close,

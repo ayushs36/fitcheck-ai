@@ -2,6 +2,12 @@
 
 Updated December 4, 2026. Target: TestFlight **1.3.5 (41)**. Source compared: recovery commit `3dd94ae`. This report inventories executable evidence and identifies differences; it does not certify complete reconstruction or live-service behavior.
 
+## Account follow-up — December 5
+
+The initial seventh gap's client pieces are now restored: verified provider metadata, standard deletion flow, provider dispatch and generic account labels. **275 tests**, mobile TypeScript and cloud iOS export pass. Synthetic rejection paths preserve records and pending edits. The backend contract mismatch is unresolved, so this is not a completed non-Apple deletion feature. See ACCOUNT-DELETION-CONTRACT.md for exact provenance and validation.
+
+Further renderer inspection found a confirmed placement difference: function 6753 constructs `RemindersAndWidgetCard` at offsets 2282021–2282047 inside Account, passing `settings` and `onSaved`. In the current source, TodayScreen renders the available reminder controls and CloudAccountScreen does not. The controls are implemented, but original navigation and layout are not reproduced. This finding is additional to the initial seven; the full semantic review remains open. No native UI verification is claimed for the December 5 changes.
+
 ## Implementation follow-up — December 4
 
 Six of the seven supported source gaps identified below have now been addressed in the reconstruction: the exact palette, foreground notification handler, workout-completion sheet/highlight, both Plus previews, and custom-program exercise reordering. The findings below describe comparison commit `3dd94ae`; keep that historical evidence rather than confusing it with the latest source.
@@ -29,7 +35,7 @@ The reviewed first-party selection contains **93 module factories and 1,595 asso
 
 The earlier 60 selected function excerpts remain useful, but they were never the complete app. This audit found features outside that selection. Identical function names or a mapped source file do not establish matching implementation.
 
-## Coverage by area
+## Coverage by area at comparison commit 3dd94ae
 
 | Area | Build evidence and corresponding source | Current state |
 |---|---|---|

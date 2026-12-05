@@ -24,7 +24,7 @@ export function createAccountDeletionRemote(client: Client, expectedUserId: stri
       await verifiedToken();
       return expectedUserId;
     },
-    async deleteRemote(body: {confirmed: true; authorizationCode: string}): Promise<unknown> {
+    async deleteRemote(body: {confirmed: true; authorizationCode?: string}): Promise<unknown> {
       const token = await verifiedToken();
       const {data, error} = await client.functions.invoke("delete-account", {
         body, headers: {Authorization: `Bearer ${token}`},

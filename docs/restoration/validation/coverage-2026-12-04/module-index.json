@@ -4,7 +4,7 @@
   "inputHashes": {
     "functions": "f19e1a2dc403aff4e592ef1caf2fde1b157f414285916a1865add477e800e73e",
     "instructions": "a9c965b5380496df8220240ee83fb267df22a2fe1e4982c44462ad3577e0a5fb",
-    "moduleMap": "683f36b318f8bd4eed0b3b7318ba36db62a561004a3a803e142433661721fe27"
+    "moduleMap": "27409e3aef02eca7f7ec0aad9976982254a10912e9319a237b05a6dfd5835b41"
   },
   "totalIndexedFunctions": 16170,
   "reachableFromGlobalDefinitions": 16170,
@@ -9959,7 +9959,7 @@
       "sourcePaths": [
         "mobile/src/cloud/accountDeletionFlow.ts"
       ],
-      "assessment": "Partial: standard non-Apple deletion flow missing",
+      "assessment": "Apple and standard flows restored; strict server confirmation tested; server contract remains incompatible with standard request",
       "functionCount": 10,
       "anonymousOrGeneratedCount": 7,
       "directStringIds": [
@@ -10054,7 +10054,7 @@
       "sourcePaths": [
         "mobile/src/cloud/accountDeletionRemote.ts"
       ],
-      "assessment": "Corresponding source located; semantic parity not established",
+      "assessment": "Both request shapes supported with verified-token and account-switch checks; synthetic rejection preserves records",
       "functionCount": 11,
       "anonymousOrGeneratedCount": 7,
       "directStringIds": [
@@ -11542,7 +11542,7 @@
       "sourcePaths": [
         "mobile/src/cloud/session.ts"
       ],
-      "assessment": "Partial: recovered provider field missing from session result",
+      "assessment": "Verified provider field restored; unknown offline provider is null; live auth remains unverified",
       "functionCount": 31,
       "anonymousOrGeneratedCount": 19,
       "directStringIds": [
@@ -13000,9 +13000,10 @@
       "factoryFunctionId": 1009,
       "area": "Cloud account and deletion selection",
       "sourcePaths": [
-        "mobile/src/cloud/CloudAccountScreen.tsx"
+        "mobile/src/cloud/CloudAccountScreen.tsx",
+        "mobile/src/cloud/accountDeletion.ts"
       ],
-      "assessment": "Partial: provider-specific deletion dispatch missing",
+      "assessment": "Provider dispatch and generic labels restored; reminders placement differs from recovered Account screen",
       "functionCount": 32,
       "anonymousOrGeneratedCount": 19,
       "directStringIds": [

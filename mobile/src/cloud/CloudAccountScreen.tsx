@@ -6,7 +6,7 @@ import type { AccountSession } from "./session";
 import type { MobileStorage } from "../storage/StorageProvider";
 import type { SyncConflict } from "./reconcile";
 import { describeRecord } from "./recordDescription";
-import { confirmAppleAccountDeletion } from "./appleAuth";
+import { confirmAccountDeletion } from "./accountDeletion";
 import { PlusMembershipCard } from "../components/PlusMembershipCard";
 
 const SUPPORT_URL = "https://fitcheck-ai-psi.vercel.app/mobile-support";
@@ -45,8 +45,8 @@ export function CloudAccountScreen({session, storage, conflicts, error, status, 
   }
   return <Screen title="Account">
     <View style={styles.section}>
-      <Text style={styles.title}>Signed in with Apple</Text>
-      <Text selectable style={styles.body}>{session.email ?? "Apple-linked account"}</Text>
+      <Text style={styles.title}>Your account</Text>
+      <Text selectable style={styles.body}>{session.email ?? "Signed-in account"}</Text>
       <Text style={styles.body}>{status}</Text>
       {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
       <Pressable accessibilityRole="button" disabled={working} style={styles.button} onPress={onSync}><Text style={styles.link}>Sync now</Text></Pressable>
@@ -87,7 +87,7 @@ export function CloudAccountScreen({session, storage, conflicts, error, status, 
         {text: "Cancel", style: "cancel"},
         {text: "Delete account", style: "destructive", onPress: () => void perform(async () => {
           try {
-            const result = await session.deleteAccount(userId => confirmAppleAccountDeletion(userId, true));
+            const result = await session.deleteAccount(userId => confirmAccountDeletion(userId, session.provider, true));
             if (result === "deleted") {
               Alert.alert("Account deleted", "Your cloud account and active device cache were deleted. Original device logs and saved backups were not changed.");
             }

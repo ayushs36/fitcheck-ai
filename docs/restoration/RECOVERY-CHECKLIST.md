@@ -14,6 +14,8 @@ Read `STATUS.md` here for the absolute evidence locations, then the recovery REA
 
 For provider-aware deletion, start with [ACCOUNT-DELETION-CONTRACT.md](ACCOUNT-DELETION-CONTRACT.md). Its ten offline observations establish the recovered client/backend mismatch and linked-identity case; they do not verify historical or current live deletion.
 
+December 5: the missing provider-aware client flow/labels are restored and synthetic rejection preserves account records (275 tests; mobile TypeScript and cloud iOS export passed). The server contract is still unresolved. Native Account review is pending. Another confirmed UI gap is reminder-control placement: archived build 41 puts the card on Account; reconstructed source puts it on Today. Compare settings loading/saving and scheduling before relocating it.
+
 ## Areas requiring parity verification
 
 | Area | Saved evidence | Verification before declaring restored |

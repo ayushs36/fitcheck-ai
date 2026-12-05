@@ -141,6 +141,7 @@ test('offline reopening requires secure permission, matching cached session, and
   state.client.auth.getSession=async()=>({data:{session:{user:{id:owner}}},error:null});
   const offline=await openAccountSession(state.client,state.storage,access);
   assert.equal(offline.isOffline,true);
+  assert.equal(offline.provider,null);
   assert.equal((await offline.data.loadUserSettings()).defaultGoal,'cut');
   await offline.signOut();
   await assert.rejects(openAccountSession(state.client,state.storage,access));
@@ -191,3 +192,13 @@ for (const scenario of [
     assert.deepEqual([...state.values],before);
   });
 }
+
+test('provider comes from verified app metadata rather than editable user metadata',async()=>{
+  for(const provider of ['apple','google','email',undefined]) {
+    const state=setup();
+    state.client.auth.getUser=async()=>({data:{user:{id:owner,app_metadata:provider?{provider}:{},user_metadata:{provider:'apple'}}},error:null});
+    const session=await openAccountSession(state.client,state.storage);
+    assert.equal(session.provider,provider??null);
+    session.close();
+  }
+});

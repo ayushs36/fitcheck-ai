@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-05",
+  "testsPassed": 275,
+  "testsFailed": 0,
+  "mobileTypecheckPassed": true,
+  "cloudIosHermesExportPassed": true,
+  "exportedModules": 953,
+  "bundleSha256": "21aaccecba296eced9f3faf9246e7d232de14f14ddb299d5439d30b4cd0b8925",
+  "sourceHashes": {
+    "mobile/src/cloud/accountDeletion.ts": "81e2b1b27910ad7565f9abd978621e52f6b1f572451201cf60b6bd49ce969549",
+    "mobile/src/cloud/accountDeletionFlow.ts": "4a9bb6da2f640b765efd8962cb77b6529187a463bd0aee33f9dc3860a2d0904a",
+    "mobile/src/cloud/accountDeletionRemote.ts": "0009e492e99543b72fb3dfca27114dcdd66edbbac1bc94ab07471195e5096667",
+    "mobile/src/cloud/session.ts": "9d7f2b6a9a62e1afb998fde41a9ec11ca33fb714a5e2ec36c275b78b82301798",
+    "mobile/src/cloud/CloudAccountScreen.tsx": "3bdef389428fede6a51f95277a7fb4f06e6df9e7a50c83bbca7e4241e54c6403"
+  },
+  "recoveredFunctionIds": [
+    6558,
+    9043,
+    11358,
+    15987,
+    13060,
+    6753
+  ],
+  "newSafeguard": "Standard deletion verifies writable cleanup journal, matching the existing Apple path.",
+  "backendChanged": false,
+  "networkAccountRequestsMade": false,
+  "nativeRebuiltOrInstalled": false,
+  "remaining": [
+    "Non-Apple request and recovered backend contract mismatch",
+    "Live authentication/deletion and linked-provider policy",
+    "Native Account screen and complete UI parity",
+    "Reminder controls appear on Today instead of Account"
+  ]
+}

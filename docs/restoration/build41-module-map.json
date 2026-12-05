@@ -584,7 +584,7 @@
     "sourcePaths": [
       "mobile/src/cloud/accountDeletionFlow.ts"
     ],
-    "assessment": "Partial: standard non-Apple deletion flow missing"
+    "assessment": "Apple and standard flows restored; strict server confirmation tested; server contract remains incompatible with standard request"
   },
   {
     "factoryFunctionId": 967,
@@ -592,7 +592,7 @@
     "sourcePaths": [
       "mobile/src/cloud/accountDeletionRemote.ts"
     ],
-    "assessment": "Corresponding source located; semantic parity not established"
+    "assessment": "Both request shapes supported with verified-token and account-switch checks; synthetic rejection preserves records"
   },
   {
     "factoryFunctionId": 968,
@@ -658,7 +658,7 @@
     "sourcePaths": [
       "mobile/src/cloud/session.ts"
     ],
-    "assessment": "Partial: recovered provider field missing from session result"
+    "assessment": "Verified provider field restored; unknown offline provider is null; live auth remains unverified"
   },
   {
     "factoryFunctionId": 1004,
@@ -704,9 +704,10 @@
     "factoryFunctionId": 1009,
     "area": "Cloud account and deletion selection",
     "sourcePaths": [
-      "mobile/src/cloud/CloudAccountScreen.tsx"
+      "mobile/src/cloud/CloudAccountScreen.tsx",
+      "mobile/src/cloud/accountDeletion.ts"
     ],
-    "assessment": "Partial: provider-specific deletion dispatch missing"
+    "assessment": "Provider dispatch and generic labels restored; reminders placement differs from recovered Account screen"
   },
   {
     "factoryFunctionId": 1010,

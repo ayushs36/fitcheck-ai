@@ -44,3 +44,25 @@ export async function runAccountDeletion(
   }
   return "deleted";
 }
+
+// Build 41 functions 6558 / 9043 / 11358. The remote adapter re-verifies
+// identity immediately before invoking the endpoint; only explicit success
+// permits the session's existing local cleanup. No Apple prompt is requested.
+export async function runStandardAccountDeletion(
+  expectedUserId: string,
+  confirmed: boolean,
+  dependencies: {
+    verifyAccount: () => Promise<string | null>;
+    deleteRemote: (body: {confirmed: true}) => Promise<unknown>;
+  },
+): Promise<"deleted"> {
+  if (!confirmed || !expectedUserId) throw new Error("Confirm account deletion before continuing.");
+  if (await dependencies.verifyAccount() !== expectedUserId) {
+    throw new Error("Your signed-in account changed. Reopen Account and try again.");
+  }
+  const result = await dependencies.deleteRemote({confirmed: true});
+  if (!result || typeof result !== "object" || !("deleted" in result) || result.deleted !== true) {
+    throw new Error("The server did not confirm account deletion. Device records were retained.");
+  }
+  return "deleted";
+}
