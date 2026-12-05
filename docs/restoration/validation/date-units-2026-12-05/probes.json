@@ -1,0 +1,264 @@
+{
+  "scope": "Host Node probes of unchanged TypeScript. Recovered Hermes functions were reviewed statically, not executed here. Locale/native runtime and whole-app DST behavior remain unverified.",
+  "checks": [
+    {
+      "name": "metric label",
+      "expected": "kg",
+      "passed": true
+    },
+    {
+      "name": "imperial label",
+      "expected": "lb",
+      "passed": true
+    },
+    {
+      "name": "unknown unit fallback",
+      "expected": "lb",
+      "passed": true
+    },
+    {
+      "name": "parse rejects \"\"",
+      "expected": "undefined",
+      "passed": true
+    },
+    {
+      "name": "parse rejects \"   \"",
+      "expected": "undefined",
+      "passed": true
+    },
+    {
+      "name": "parse rejects \"Infinity\"",
+      "expected": "undefined",
+      "passed": true
+    },
+    {
+      "name": "parse rejects \"NaN\"",
+      "expected": "undefined",
+      "passed": true
+    },
+    {
+      "name": "parse rejects \"70kg\"",
+      "expected": "undefined",
+      "passed": true
+    },
+    {
+      "name": "parse rejects \"1,5\"",
+      "expected": "undefined",
+      "passed": true
+    },
+    {
+      "name": "metric 70 kg",
+      "expected": 154.3,
+      "passed": true
+    },
+    {
+      "name": "imperial whitespace",
+      "expected": 180.3,
+      "passed": true
+    },
+    {
+      "name": "zero accepted",
+      "expected": 0,
+      "passed": true
+    },
+    {
+      "name": "negative accepted by helper",
+      "expected": -1,
+      "passed": true
+    },
+    {
+      "name": "exponent accepted by Number",
+      "expected": 100,
+      "passed": true
+    },
+    {
+      "name": "hex accepted by Number",
+      "expected": 16,
+      "passed": true
+    },
+    {
+      "name": "round preserves negative zero",
+      "expected": "-0",
+      "passed": true
+    },
+    {
+      "name": "no intermediate conversion rounding",
+      "expected": 1,
+      "passed": true
+    },
+    {
+      "name": "format rejects undefined",
+      "expected": "",
+      "passed": true
+    },
+    {
+      "name": "format rejects NaN",
+      "expected": "",
+      "passed": true
+    },
+    {
+      "name": "format rejects Infinity",
+      "expected": "",
+      "passed": true
+    },
+    {
+      "name": "format rejects 180",
+      "expected": "",
+      "passed": true
+    },
+    {
+      "name": "format metric",
+      "expected": "70",
+      "passed": true
+    },
+    {
+      "name": "format imperial",
+      "expected": "180.3",
+      "passed": true
+    },
+    {
+      "name": "format zero",
+      "expected": "0",
+      "passed": true
+    },
+    {
+      "name": "UTC 2026-01-01T00:30:00Z",
+      "expected": "2026-01-01",
+      "passed": true
+    },
+    {
+      "name": "UTC 2026-03-08T07:30:00Z",
+      "expected": "2026-03-08",
+      "passed": true
+    },
+    {
+      "name": "UTC 2026-03-08T08:30:00Z",
+      "expected": "2026-03-08",
+      "passed": true
+    },
+    {
+      "name": "UTC 2026-11-01T06:30:00Z",
+      "expected": "2026-11-01",
+      "passed": true
+    },
+    {
+      "name": "UTC 2026-11-01T07:30:00Z",
+      "expected": "2026-11-01",
+      "passed": true
+    },
+    {
+      "name": "UTC leap day formatting",
+      "expected": "Feb 29, 2024",
+      "passed": true
+    },
+    {
+      "name": "America/Chicago 2026-01-01T00:30:00Z",
+      "expected": "2025-12-31",
+      "passed": true
+    },
+    {
+      "name": "America/Chicago 2026-03-08T07:30:00Z",
+      "expected": "2026-03-08",
+      "passed": true
+    },
+    {
+      "name": "America/Chicago 2026-03-08T08:30:00Z",
+      "expected": "2026-03-08",
+      "passed": true
+    },
+    {
+      "name": "America/Chicago 2026-11-01T06:30:00Z",
+      "expected": "2026-11-01",
+      "passed": true
+    },
+    {
+      "name": "America/Chicago 2026-11-01T07:30:00Z",
+      "expected": "2026-11-01",
+      "passed": true
+    },
+    {
+      "name": "America/Chicago leap day formatting",
+      "expected": "Feb 29, 2024",
+      "passed": true
+    },
+    {
+      "name": "Asia/Tokyo 2026-01-01T00:30:00Z",
+      "expected": "2026-01-01",
+      "passed": true
+    },
+    {
+      "name": "Asia/Tokyo 2026-03-08T07:30:00Z",
+      "expected": "2026-03-08",
+      "passed": true
+    },
+    {
+      "name": "Asia/Tokyo 2026-03-08T08:30:00Z",
+      "expected": "2026-03-08",
+      "passed": true
+    },
+    {
+      "name": "Asia/Tokyo 2026-11-01T06:30:00Z",
+      "expected": "2026-11-01",
+      "passed": true
+    },
+    {
+      "name": "Asia/Tokyo 2026-11-01T07:30:00Z",
+      "expected": "2026-11-01",
+      "passed": true
+    },
+    {
+      "name": "Asia/Tokyo leap day formatting",
+      "expected": "Feb 29, 2024",
+      "passed": true
+    },
+    {
+      "name": "Pacific/Honolulu 2026-01-01T00:30:00Z",
+      "expected": "2025-12-31",
+      "passed": true
+    },
+    {
+      "name": "Pacific/Honolulu 2026-03-08T07:30:00Z",
+      "expected": "2026-03-07",
+      "passed": true
+    },
+    {
+      "name": "Pacific/Honolulu 2026-03-08T08:30:00Z",
+      "expected": "2026-03-07",
+      "passed": true
+    },
+    {
+      "name": "Pacific/Honolulu 2026-11-01T06:30:00Z",
+      "expected": "2026-10-31",
+      "passed": true
+    },
+    {
+      "name": "Pacific/Honolulu 2026-11-01T07:30:00Z",
+      "expected": "2026-10-31",
+      "passed": true
+    },
+    {
+      "name": "Pacific/Honolulu leap day formatting",
+      "expected": "Feb 29, 2024",
+      "passed": true
+    }
+  ],
+  "date": "2026-12-05",
+  "sourceCommit": "af97fd3fb91e473abd4f1b4bbb026c82be2a0a40",
+  "factoryFunctionIds": [
+    676,
+    677
+  ],
+  "reviewedFunctionIds": [
+    4623,
+    4624,
+    4625,
+    4626,
+    4627,
+    4628
+  ],
+  "instructionsSha256": "a9c965b5380496df8220240ee83fb267df22a2fe1e4982c44462ad3577e0a5fb",
+  "sourceHashes": {
+    "mobile/src/utils/date.ts": "4c601658f07d001770bc4e88485f354f2dee15eaf0c22622b4ad11406d3b67b2",
+    "mobile/src/utils/units.ts": "0adae110998a54edaf58b5485b4812c10d618c1a245347e1f207727ce02890a4"
+  }
+}

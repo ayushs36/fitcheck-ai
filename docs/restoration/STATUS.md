@@ -2,6 +2,10 @@
 
 Updated December 5, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
 
+## Calendar and unit comparison — December 5
+
+[DATE-UNIT-COMPARISON.md](DATE-UNIT-COMPARISON.md) records a static comparison of all six helpers in build-41 factories 676/677. No discrepancy was found; 48 targeted host-runtime assertions passed. Application source is unchanged. This does not verify whole-app timezone behavior or notification delivery.
+
 ## Local contract fix, reminders and web comparison — December 5
 
 See [RECOVERY-READINESS.md](RECOVERY-READINESS.md) for the current completion matrix and required service/device access. **286 tests**, mobile/backend TypeScript and the Next production build passed. Google/email deletion is now supported in the local backend; linked Apple identities still require code verification/revocation, and the client selects its prompt using freshly verified identities. This is new undeployed behavior. Reminder controls now live on Account/Settings with fresh-settings merging and unmount guards. Native UI verified enable/restart/disable; a repeating 20:00 native request was observed then removed. Small/medium widgets render, and widget touch reopens the app's prior screen. The signed local product preserved every prior stored value/photo at install; source hashes match all 106 mobile files.
