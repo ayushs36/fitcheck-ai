@@ -1,0 +1,45 @@
+(node:37569) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/src/utils/reminders.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ native adapter maps daily and weekly triggers and suppresses completed/reviewed work (33.522625ms)
+✔ permission denial clears previous schedules and does not request permission implicitly (7.410583ms)
+✔ explicit permission request prompts only when needed and respects denial (3.2345ms)
+✔ a newer preference wins while an earlier permission check is pending (3.299583ms)
+✔ account cleanup waits for an in-flight schedule then removes it (7.860917ms)
+✔ scheduling failure propagates but a later retry replaces partial state (4.265625ms)
+✔ a rejected cancellation cannot let another still-running cancellation erase a newer schedule (3.857959ms)
+✖ registers the recovered foreground banner/list handler without prompting or scheduling (2.741ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 314.891125
+
+✖ failing tests:
+
+test at mobile/tests/remindersNative.test.mjs:107:1
+✖ registers the recovered foreground banner/list handler without prompting or scheduling (2.741ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'undefined'
+  - 'function'
+
+      at TestContext.<anonymous> (file:///Users/ayushsharma/Developer/fitcheck-coach-restored/mobile/tests/remindersNative.test.mjs:109:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'undefined',
+    expected: 'function',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

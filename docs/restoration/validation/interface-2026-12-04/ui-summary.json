@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-04",
+  "nativeUiVerified": [
+    "Goal roadmap free preview",
+    "Training Plus preview",
+    "Recovered teal palette renders",
+    "Existing progress photo renders after update",
+    "New workout summary modal and Done dismissal",
+    "Improvement highlight for 9 x 135 versus prior 8 x 135"
+  ],
+  "syntheticWorkoutAdded": {
+    "id": "workout-1796442304173-stie4g",
+    "date": "2026-12-04",
+    "type": "Recovery QA Workout",
+    "exercises": [
+      {
+        "id": "exercise-1796442212835-gtfjsc",
+        "name": "Bench press",
+        "sets": [
+          {
+            "id": "set-1796442212836-m9be0r",
+            "reps": 9,
+            "weightLbs": 135,
+            "isBodyweight": false,
+            "formFocus": false,
+            "isWarmup": false
+          }
+        ]
+      }
+    ],
+    "durationSeconds": 30,
+    "createdAt": "2026-12-05T03:45:04.173Z",
+    "updatedAt": "2026-12-05T03:45:04.173Z"
+  },
+  "originalWorkoutRetained": true,
+  "originalDailyLogsUnchanged": true,
+  "photoBytesUnchanged": true,
+  "photoSha256": "01a500b670a45d0360058c515e9808d73b24a1a00cb6439d1d91f93f778db3d9",
+  "summaryDisplayed": {
+    "title": "Workout saved",
+    "duration": "Less than 1 min",
+    "exercises": 1,
+    "workingSets": 1,
+    "highlight": "Bench press improved on comparable working-set output."
+  },
+  "stillNotVerified": [
+    "Custom program reordering UI requires Plus access; no entitlement bypass added",
+    "Cloud Plus navigation and paid boundary integration",
+    "Foreground notification delivery on device",
+    "Exact original layout parity"
+  ]
+}

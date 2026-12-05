@@ -82,6 +82,17 @@ function CustomProgramBuilder({ program, unitSystem, busy, onSave, onClose }: { 
   function updateExercise(day: number, index: number, patch: Partial<ExerciseInput>) {
     setDays(rows => rows.map((row, d) => d !== day ? row : { ...row, exercises: row.exercises.map((ex, e) => e === index ? { ...ex, ...patch } : ex) }));
   }
+  function moveExercise(day: number, index: number, direction: -1 | 1) {
+    if (busy) return;
+    setDays(rows => rows.map((row, d) => {
+      if (d !== day) return row;
+      const destination = index + direction;
+      if (destination < 0 || destination >= row.exercises.length) return row;
+      const exercises = [...row.exercises];
+      [exercises[index], exercises[destination]] = [exercises[destination], exercises[index]];
+      return { ...row, exercises };
+    }));
+  }
   function submit() {
     try {
       const input = days.map(day => ({ ...day, exercises: day.exercises.map(ex => {
@@ -108,6 +119,10 @@ function CustomProgramBuilder({ program, unitSystem, busy, onSave, onClose }: { 
           <TextField key={key} label={label} keyboardType="number-pad" value={ex[key]} onChangeText={value => updateExercise(d, e, { [key]: value })} />)}
         <View style={styles.row}><Text style={styles.body}>Bodyweight</Text><Switch accessibilityLabel="Bodyweight exercise" value={ex.isBodyweight} onValueChange={isBodyweight => updateExercise(d, e, { isBodyweight })} /></View>
         {!ex.isBodyweight && <TextField label={`Starting load (${getWeightUnitLabel(unitSystem)})`} keyboardType="decimal-pad" value={ex.load} onChangeText={load => updateExercise(d, e, { load })} />}
+        <View style={styles.row}>
+          <Action label="Move up" disabled={busy || e === 0} onPress={() => moveExercise(d, e, -1)} />
+          <Action label="Move down" disabled={busy || e === day.exercises.length - 1} onPress={() => moveExercise(d, e, 1)} />
+        </View>
         {day.exercises.length > 1 && <Action label="Remove exercise" onPress={() => updateDay(d, { exercises: day.exercises.filter((_, i) => i !== e) })} />}
       </Disclosure>)}
       {day.exercises.length < 20 && <Action label="Add exercise" onPress={() => updateDay(d, { exercises: [...day.exercises, blankExercise()] })} />}

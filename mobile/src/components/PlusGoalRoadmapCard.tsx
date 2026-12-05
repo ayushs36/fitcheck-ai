@@ -1,4 +1,4 @@
-import { StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Card } from "./Card";
 import { Disclosure } from "./Disclosure";
 import { colors } from "../theme/colors";
@@ -21,3 +21,26 @@ export function PlusGoalRoadmapCard({ insights, unitSystem }: { insights: Progre
   </Card>;
 }
 const styles = StyleSheet.create({ title: { color: colors.text, fontSize: 20, fontWeight: "700" }, status: { color: colors.primary, fontSize: 16, fontWeight: "600" }, body: { color: colors.textMuted, fontSize: 14, lineHeight: 21 } });
+
+// Build 41 function 5678. The free preview does not unlock paid roadmap details.
+export function PlusGoalRoadmapPreview({ insights, unitSystem, onPress }: {
+  insights: ProgressInsights; unitSystem: UnitSystem; onPress?: () => void;
+}) {
+  const timeline = insights.goalTimeline;
+  const weight = (value?: number) => value === undefined ? "Set a goal" : `${formatWeightFromLbs(value, unitSystem)} ${getWeightUnitLabel(unitSystem)}`;
+  const change = insights.weightTrend.weeklyChange;
+  const pace = change === undefined ? "Add weigh-ins" : `${change > 0 ? "+" : ""}${weight(change)} / week`;
+  return <Card>
+    <Text style={styles.status}>FITCHECK COACH PLUS</Text><Text style={styles.title}>Goal roadmap</Text>
+    <Text style={styles.body}>Start with your current signal. Plus turns it into a clearer route to your target.</Text>
+    <View style={{ gap: 6 }}>
+      <Text style={styles.body}>Current trend: {weight(timeline.latestWeightLbs)}</Text>
+      <Text style={styles.body}>Remaining: {weight(timeline.poundsRemaining)}</Text>
+      <Text style={styles.body}>Weekly pace: {pace}</Text>
+    </View>
+    <Text style={styles.body}>Unlock planned dates, trend projections, and next-step guidance.</Text>
+    {onPress && <Pressable accessibilityRole="button" accessibilityLabel="View FitCheck Coach Plus goal roadmap" onPress={onPress} style={{ minHeight: 44, justifyContent: "center" }}>
+      <Text style={styles.status}>View Plus ›</Text>
+    </Pressable>}
+  </Card>;
+}

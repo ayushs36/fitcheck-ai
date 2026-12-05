@@ -2,6 +2,17 @@ import * as Notifications from "expo-notifications";
 import type { ReminderSettings } from "../types/fitness";
 import { DAILY_REMINDER_ID, WEEKLY_REMINDER_ID, defaultReminderPreferences, reminderRequests } from "../utils/reminders";
 
+// Recovered build 41 factory 761 / handler 11127. Permission and scheduling
+// remain explicit; this only defines presentation when a notification arrives.
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+    shouldShowBanner: true,
+    shouldShowList: true,
+  }),
+});
+
 export async function requestReminderPermission() {
   const current = await Notifications.getPermissionsAsync();
   return current.granted || (await Notifications.requestPermissionsAsync()).granted;

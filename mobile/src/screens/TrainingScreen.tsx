@@ -9,6 +9,9 @@ import {
   Text,
   View,
 } from "react-native";
+import { WorkoutSummarySheet, type WorkoutSummary } from "../components/WorkoutSummarySheet";
+import { PlusTrainingPreviewCard } from "../components/PlusTrainingPreviewCard";
+import { getWorkoutHighlight, workoutWorkingSetCount } from "../utils/workoutSummary";
 import { Card } from "../components/Card";
 import { Screen } from "../components/Screen";
 import { TextField } from "../components/TextField";
@@ -171,6 +174,7 @@ export function TrainingScreen({ active = true, onOpenPlus }: { active?: boolean
   const [editingSession, setEditingSession] = useState<WorkoutSession | null>(
     null,
   );
+  const [workoutSummary, setWorkoutSummary] = useState<WorkoutSummary | null>(null);
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
   const [isComposerOpen, setIsComposerOpen] = useState(true);
   const [activeExerciseId, setActiveExerciseId] = useState<string | null>(null);
@@ -681,14 +685,13 @@ export function TrainingScreen({ active = true, onOpenPlus }: { active?: boolean
     endRestTimer();
     void clearTrainingWorkoutDraft();
     returnToTrainingStart();
-    Alert.alert(
-      editingSession ? "Workout updated" : "Workout saved",
-      editingSession
-        ? "Your saved workout was updated."
-        : `Your workout was saved. Duration: ${formatWorkoutDuration(
-            workoutDurationSeconds ?? 0,
-          )}.`,
-    );
+    setWorkoutSummary({
+      title: editingSession ? "Workout updated" : "Workout saved",
+      duration: formatWorkoutDuration(workoutSession.durationSeconds ?? 0),
+      exercises: workoutSession.exercises.length,
+      workingSets: workoutWorkingSetCount(workoutSession),
+      highlight: getWorkoutHighlight(workoutSession, recentSessions.filter(session => session.id !== workoutSession.id)),
+    });
   }
 
   function deleteWorkout(session: WorkoutSession) {
@@ -763,12 +766,9 @@ export function TrainingScreen({ active = true, onOpenPlus }: { active?: boolean
 
   return (
     <Screen title="Training" scrollRef={scrollRef}>
+      <WorkoutSummarySheet summary={workoutSummary} onClose={() => setWorkoutSummary(null)} />
       {plus.hasPlus && settings ? <TrainingProgramsCard settings={settings} sessions={recentSessions} todayKey={todayKey}
-        onSave={persistSettings} onStart={startProgramWorkout} /> : <Card>
-        <Text style={styles.title}>Training with Plus</Text>
-        <Text style={styles.body}>Structured programs, lifting tools, and CSV export are available with FitCheck Coach Plus. Your workout logging and history stay free.</Text>
-        {onOpenPlus && <Pressable accessibilityRole="button" style={styles.secondaryButton} onPress={onOpenPlus}><Text style={styles.secondaryButtonText}>Open Plus in Account</Text></Pressable>}
-      </Card>}
+        onSave={persistSettings} onStart={startProgramWorkout} /> : <PlusTrainingPreviewCard onPress={onOpenPlus} />}
       <View
         pointerEvents={saving ? "none" : "auto"}
         onLayout={(event) => {

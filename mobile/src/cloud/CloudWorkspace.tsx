@@ -102,7 +102,7 @@ export function CloudWorkspace({session}: {session: AccountSession}) {
     const activeContent = tab === "settings"
       ? <CloudAccountScreen session={session} storage={storage} conflicts={conflicts} error={error} status={status} onSync={requestSync} onResolve={resolve} />
       : tab === "progress"
-        ? <ProgressScreen />
+        ? <ProgressScreen onOpenPlus={() => setTab("settings")} />
         : tab === "goals"
           ? <GoalsScreen />
           : tab === "today"

@@ -1,6 +1,14 @@
-# Native validation — November 19–December 3, 2026
+# Native validation — November 19–December 4, 2026
 
 The reconstructed app compiles and runs locally on the iPhone 18 Pro simulator (iOS 27.2, build 24B8117), using Xcode 27.2 (27B52). The small Daily Log widget has also been installed and visibly updated. These results do not establish parity with TestFlight 1.3.5 (41).
+
+## December 4 recovered interface verification
+
+The signed local Release product `products/local-build41-interface-2026-12-04/FitCheckCoach.app` compiled with the unchanged app/widget IDs and local version 1.3.5 (1). Before installation, the complete synthetic data container was copied to `snapshots/before-build41-interface-install-2026-12-04/`. Installation was interrupted at the tool-session level; subsequent inspection confirmed that the installed bundle matched the new product and all seven storage values/photo bytes matched the snapshot before launch. It was then launched for UI verification. No simulator reset was performed.
+
+Observed through Device Hub accessibility/screenshots: restored teal palette, free goal-roadmap preview, training sample-plan preview, and the existing synthetic photo rendering after another container relocation. A second synthetic `Recovery QA Workout` was saved on December 4 with Bench press, 9 reps at 135 lb. The new completion modal showed one exercise, one working set, duration less than one minute, and “Bench press improved on comparable working-set output.” Done returned to Training, which showed two saved workouts and the 9-rep versus 8-rep comparison. Storage inspection confirmed the original workout and daily logs were retained, and photo bytes kept their prior SHA-256.
+
+The full suite passes **262 tests**, mobile TypeScript passes, and code-signature verification passed. Six tests exercise recovered highlight/count rules; a seventh new test verifies foreground notification-handler flags. UI layouts are reconstructed. No actual foreground notification was delivered, and no paid-access bypass was introduced to test custom-plan reorder controls. Cloud membership navigation, custom-plan reorder UI, physical devices and complete TestFlight parity remain pending. Public synthetic evidence and build/source hashes are in `validation/interface-2026-12-04/`; screenshots were inspected in the chat without exporting new screenshot files. The older cloud QA product remains unchanged.
 
 ## December 3 native reminder and photo preservation checks
 

@@ -4,7 +4,7 @@
   "inputHashes": {
     "functions": "f19e1a2dc403aff4e592ef1caf2fde1b157f414285916a1865add477e800e73e",
     "instructions": "a9c965b5380496df8220240ee83fb267df22a2fe1e4982c44462ad3577e0a5fb",
-    "moduleMap": "5641d4ededbca6088bd82a770a62856d4cab20f58b1fa8701a1143a468a5b98a"
+    "moduleMap": "683f36b318f8bd4eed0b3b7318ba36db62a561004a3a803e142433661721fe27"
   },
   "totalIndexedFunctions": 16170,
   "reachableFromGlobalDefinitions": 16170,
@@ -107,7 +107,7 @@
       "sourcePaths": [
         "mobile/src/theme/colors.ts"
       ],
-      "assessment": "Confirmed gap: nine palette values differ",
+      "assessment": "Exact decoded palette restored; general visual parity unverified",
       "functionCount": 2,
       "anonymousOrGeneratedCount": 1,
       "directStringIds": [
@@ -4974,7 +4974,7 @@
         "mobile/src/components/PlusGoalRoadmapCard.tsx",
         "mobile/src/screens/ProgressScreen.tsx"
       ],
-      "assessment": "Partial: paid roadmap exists; free preview missing",
+      "assessment": "Paid roadmap plus reconstructed free preview present; cloud membership action unverified",
       "functionCount": 5,
       "anonymousOrGeneratedCount": 1,
       "directStringIds": [
@@ -5441,7 +5441,7 @@
         "mobile/src/notifications/remindersNative.ts",
         "mobile/src/utils/reminders.ts"
       ],
-      "assessment": "Partial: scheduling exists; foreground notification handler missing",
+      "assessment": "Recovered foreground handler restored with regression; actual delivery unverified",
       "functionCount": 15,
       "anonymousOrGeneratedCount": 10,
       "directStringIds": [
@@ -6468,9 +6468,10 @@
       "factoryFunctionId": 935,
       "area": "Training screen and save highlight",
       "sourcePaths": [
-        "mobile/src/screens/TrainingScreen.tsx"
+        "mobile/src/screens/TrainingScreen.tsx",
+        "mobile/src/utils/workoutSummary.ts"
       ],
-      "assessment": "Partial: core training exists; completion highlight and sheet differ",
+      "assessment": "Summary/highlight restored and synthetic save UI verified; complete training parity unverified",
       "functionCount": 144,
       "anonymousOrGeneratedCount": 95,
       "directStringIds": [
@@ -8110,9 +8111,10 @@
       "factoryFunctionId": 941,
       "area": "Workout summary sheet",
       "sourcePaths": [
+        "mobile/src/components/WorkoutSummarySheet.tsx",
         "mobile/src/screens/TrainingScreen.tsx"
       ],
-      "assessment": "Missing summary sheet: current screen shows a basic alert",
+      "assessment": "Reconstructed summary sheet verified on synthetic save; exact layout unverified",
       "functionCount": 2,
       "anonymousOrGeneratedCount": 1,
       "directStringIds": [
@@ -8140,9 +8142,10 @@
       "factoryFunctionId": 942,
       "area": "Plus training preview",
       "sourcePaths": [
+        "mobile/src/components/PlusTrainingPreviewCard.tsx",
         "mobile/src/screens/TrainingScreen.tsx"
       ],
-      "assessment": "Partial: generic Plus card replaces recovered sample preview",
+      "assessment": "Reconstructed recovered preview content verified in local UI; cloud action unverified",
       "functionCount": 2,
       "anonymousOrGeneratedCount": 1,
       "directStringIds": [
@@ -8171,7 +8174,7 @@
       "sourcePaths": [
         "mobile/src/components/TrainingProgramsCard.tsx"
       ],
-      "assessment": "Partial: custom editor lacks exercise reordering; presentation differs",
+      "assessment": "Exercise reorder controls added; paid UI and starter-plan presentation remain unverified",
       "functionCount": 69,
       "anonymousOrGeneratedCount": 35,
       "directStringIds": [

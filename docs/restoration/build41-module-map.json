@@ -21,7 +21,7 @@
     "sourcePaths": [
       "mobile/src/theme/colors.ts"
     ],
-    "assessment": "Confirmed gap: nine palette values differ"
+    "assessment": "Exact decoded palette restored; general visual parity unverified"
   },
   {
     "factoryFunctionId": 657,
@@ -345,7 +345,7 @@
       "mobile/src/components/PlusGoalRoadmapCard.tsx",
       "mobile/src/screens/ProgressScreen.tsx"
     ],
-    "assessment": "Partial: paid roadmap exists; free preview missing"
+    "assessment": "Paid roadmap plus reconstructed free preview present; cloud membership action unverified"
   },
   {
     "factoryFunctionId": 759,
@@ -371,7 +371,7 @@
       "mobile/src/notifications/remindersNative.ts",
       "mobile/src/utils/reminders.ts"
     ],
-    "assessment": "Partial: scheduling exists; foreground notification handler missing"
+    "assessment": "Recovered foreground handler restored with regression; actual delivery unverified"
   },
   {
     "factoryFunctionId": 821,
@@ -434,9 +434,10 @@
     "factoryFunctionId": 935,
     "area": "Training screen and save highlight",
     "sourcePaths": [
-      "mobile/src/screens/TrainingScreen.tsx"
+      "mobile/src/screens/TrainingScreen.tsx",
+      "mobile/src/utils/workoutSummary.ts"
     ],
-    "assessment": "Partial: core training exists; completion highlight and sheet differ"
+    "assessment": "Summary/highlight restored and synthetic save UI verified; complete training parity unverified"
   },
   {
     "factoryFunctionId": 936,
@@ -483,17 +484,19 @@
     "factoryFunctionId": 941,
     "area": "Workout summary sheet",
     "sourcePaths": [
+      "mobile/src/components/WorkoutSummarySheet.tsx",
       "mobile/src/screens/TrainingScreen.tsx"
     ],
-    "assessment": "Missing summary sheet: current screen shows a basic alert"
+    "assessment": "Reconstructed summary sheet verified on synthetic save; exact layout unverified"
   },
   {
     "factoryFunctionId": 942,
     "area": "Plus training preview",
     "sourcePaths": [
+      "mobile/src/components/PlusTrainingPreviewCard.tsx",
       "mobile/src/screens/TrainingScreen.tsx"
     ],
-    "assessment": "Partial: generic Plus card replaces recovered sample preview"
+    "assessment": "Reconstructed recovered preview content verified in local UI; cloud action unverified"
   },
   {
     "factoryFunctionId": 943,
@@ -501,7 +504,7 @@
     "sourcePaths": [
       "mobile/src/components/TrainingProgramsCard.tsx"
     ],
-    "assessment": "Partial: custom editor lacks exercise reordering; presentation differs"
+    "assessment": "Exercise reorder controls added; paid UI and starter-plan presentation remain unverified"
   },
   {
     "factoryFunctionId": 944,

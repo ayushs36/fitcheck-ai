@@ -10,7 +10,7 @@ Read `STATUS.md` here for the absolute evidence locations, then the recovery REA
 
 ## Newly confirmed gaps — December 4
 
-[BUILD41-COVERAGE.md](BUILD41-COVERAGE.md) and its 93-module index expand the earlier selected excerpts. Address its seven supported gaps before claiming parity: provider-specific deletion, foreground notification handling, workout summary/highlight, free goal roadmap preview, Plus training preview, custom-program exercise reorder, and the original palette. The report maps evidence IDs to source and separates client gaps from the undeployed/backend limitations. A corresponding file or function name is not proof of equivalent behavior.
+[BUILD41-COVERAGE.md](BUILD41-COVERAGE.md) and its 93-module index expand the earlier selected excerpts. The initial seven supported gaps were: provider-specific deletion, foreground notification handling, workout summary/highlight, free goal roadmap preview, Plus training preview, custom-program exercise reorder, and the original palette. Six have since been addressed in local source; native checks verified the previews, summary and palette. Provider-specific deletion is still unresolved; paid reorder UI, cloud navigation, actual notification delivery and exact layout parity remain unverified. The report maps evidence IDs to source and separates client gaps from the undeployed/backend limitations. A corresponding file or function name is not proof of equivalent behavior.
 
 ## Areas requiring parity verification
 

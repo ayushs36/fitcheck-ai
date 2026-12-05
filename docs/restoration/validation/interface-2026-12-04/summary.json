@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-04",
+  "testsPassed": 262,
+  "testsFailed": 0,
+  "mobileTypecheckPassed": true,
+  "nativeSignedBuildPassed": true,
+  "foregroundHandlerRegressionFailedBeforeFix": true,
+  "nativeUiSummary": "ui-summary.json",
+  "noProductionChanges": true,
+  "noDependencyOrIdentityChanges": true
+}

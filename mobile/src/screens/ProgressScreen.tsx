@@ -6,7 +6,7 @@ import { LogEditorCard } from "../components/LogEditorCard";
 import { ProgressDashboardCard } from "../components/ProgressDashboardCard";
 import { WeeklyReviewCard } from "../components/WeeklyReviewCard";
 import { ProgressPhotosCard } from "../components/ProgressPhotosCard";
-import { PlusGoalRoadmapCard } from "../components/PlusGoalRoadmapCard";
+import { PlusGoalRoadmapCard, PlusGoalRoadmapPreview } from "../components/PlusGoalRoadmapCard";
 import { usePlus } from "../billing/PlusProvider";
 import { LogHistory } from "../components/LogHistory";
 import { Screen } from "../components/Screen";
@@ -20,7 +20,7 @@ import { calculateProgressInsights } from "../utils/progressInsights";
 import { activePhase, logsForActivePhase } from "../utils/goalPhases";
 import { getWeightUnitLabel } from "../utils/units";
 
-export function ProgressScreen() {
+export function ProgressScreen({ onOpenPlus }: { onOpenPlus?: () => void } = {}) {
   const plus = usePlus();
   const { deleteDailyLogByDate, loadDailyLogsDescending, loadUserSettings, upsertDailyLog } = useMobileStorage();
   const [logs, setLogs] = useState<DailyLog[]>([]);
@@ -147,7 +147,8 @@ export function ProgressScreen() {
       ) : null}
       {view === "overview" && <>
         <ProgressDashboardCard insights={insights} unitSystem={unitSystem} />
-        {plus.hasPlus && <PlusGoalRoadmapCard insights={insights} unitSystem={unitSystem} />}
+        {plus.hasPlus ? <PlusGoalRoadmapCard insights={insights} unitSystem={unitSystem} />
+          : <PlusGoalRoadmapPreview insights={insights} unitSystem={unitSystem} onPress={onOpenPlus} />}
         {!isLoading && <WeeklyReviewCard logs={logs} settings={settings} onSaved={setSettings} />}
         <ProgressPhotosCard />
       </>}

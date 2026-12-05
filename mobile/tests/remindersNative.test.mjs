@@ -16,6 +16,7 @@ function deferred(){let resolve;const promise=new Promise(r=>{resolve=r;});retur
 function setup(){
   const pending=new Map();const calls=[];
   const sdk={
+    setNotificationHandler:handler=>{sdk.handler=handler;},
     SchedulableTriggerInputTypes:{DAILY:'native-daily',WEEKLY:'native-weekly'},
     getPermissionsAsync:async()=>({granted:true}),
     requestPermissionsAsync:async()=>({granted:true}),
@@ -100,4 +101,14 @@ test('a rejected cancellation cannot let another still-running cancellation eras
   release.resolve();await Promise.all([rejected,retry]);
   assert.equal(cancellationsBeforeRelease,2,'retry must wait for every earlier native cancellation to settle');
   assert.deepEqual([...pending.keys()],[daily,weekly]);
+});
+
+// Build 41 function 11127: foreground reminders show silently, without a badge.
+test('registers the recovered foreground banner/list handler without prompting or scheduling',async()=>{
+  const {sdk,pending,calls}=setup();
+  assert.equal(typeof sdk.handler?.handleNotification,'function');
+  assert.deepEqual(JSON.parse(JSON.stringify(await sdk.handler.handleNotification())),{
+    shouldPlaySound:false,shouldSetBadge:false,shouldShowBanner:true,shouldShowList:true,
+  });
+  assert.equal(pending.size,0);assert.equal(calls.length,0);
 });

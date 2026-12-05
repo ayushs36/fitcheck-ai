@@ -7,7 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 # FitCheck Coach recovery and development
 
-Before making changes, read `docs/restoration/STATUS.md`, `docs/restoration/RECOVERY-CHECKLIST.md`, and `docs/restoration/NATIVE-VALIDATION.md`. Confirm the working directory, current branch, latest commit, and relevant outstanding checks.
+Before making changes, read `docs/restoration/STATUS.md`, `docs/restoration/RECOVERY-CHECKLIST.md`, `docs/restoration/NATIVE-VALIDATION.md`, and `docs/restoration/BUILD41-COVERAGE.md`. Confirm the working directory, current branch, latest commit, and relevant outstanding checks.
 
 - The permanent development checkout is `/Users/ayushsharma/Developer/fitcheck-coach-restored`, branch `codex/restore-build-41`. Work on the latest commit; do not reset to a checkpoint mentioned in an older chat.
 - `/Users/ayushsharma/Developer/fitcheck-ai` is the preserved older GitHub baseline. The earlier restoration checkout in the Codex visualizations directory is also preserved. Do not develop in both copies or overwrite either baseline.

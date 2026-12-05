@@ -2,6 +2,16 @@
 
 Updated December 4, 2026. Target: TestFlight **1.3.5 (41)**. Source compared: recovery commit `3dd94ae`. This report inventories executable evidence and identifies differences; it does not certify complete reconstruction or live-service behavior.
 
+## Implementation follow-up — December 4
+
+Six of the seven supported source gaps identified below have now been addressed in the reconstruction: the exact palette, foreground notification handler, workout-completion sheet/highlight, both Plus previews, and custom-program exercise reordering. The findings below describe comparison commit `3dd94ae`; keep that historical evidence rather than confusing it with the latest source.
+
+The full suite now passes **262 tests** and mobile TypeScript passes. A signed local-only simulator build compiled and installed with all seven prior storage values and photo bytes unchanged. Native UI checks verified both free previews, the teal palette, the retained photo, and a successful workout-summary modal/dismissal with one exercise, one working set and the expected 9×135 versus 8×135 improvement highlight. The original workout and daily logs remain preserved. See `validation/interface-2026-12-04/`.
+
+The recovered highlight compares the **maximum reps × load of an eligible set**, not summed volume; it filters warm-up, bodyweight and form-focus sets, matches workout type exactly and exercise name after trim/lowercase, and uses the first matching historical exercise. Summary working-set counts exclude warm-ups only. Six dedicated tests cover these distinctions. The notification handler's exact four presentation flags are covered by an additional regression that failed before the restoration.
+
+Remaining limits: layouts are reconstructed, not pixel-matched; paid custom-plan reordering has not been UI-tested, and paid account navigation has not been exercised. No Plus bypass was added. Foreground notification presentation is unit-verified, not delivery-tested. **Provider-specific deletion remains unresolved** because the recovered client and deployed server contracts disagree; no deletion or backend deployment occurred. Starter-plan browsing presentation and the wider module-by-module parity review also remain open.
+
 ## What is now indexed
 
 The preserved IPA contains 163 ZIP entries, including 109 files, the app executable/resources, exact Hermes bundle and the `com.ayushs36.fitcheckai.ExpoWidgetsTarget` extension. No `.map` source-map file is embedded. Complete archive and extracted resource inventories remain private with the original evidence; see BUILD-CONTENTS.md.
