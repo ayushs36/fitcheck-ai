@@ -21,12 +21,21 @@ export function createSupabaseDeletionAdapter(auth: AuthClient, storage: Storage
       }
       const user = data.user;
       if (!user || user.is_anonymous) return null;
-      const identities = user.identities?.filter(identity => identity.provider === "apple") ?? [];
-      if (identities.length !== 1) return null;
-      const identity = identities[0];
-      const subject = identity.identity_data?.sub;
-      if (identity.user_id !== user.id || typeof subject !== "string" || !subject.trim()) return null;
-      // Never derive Apple's subject from client-editable user_metadata or email.
+      // New recovery fix: support verified Google/email accounts while keeping
+      // Apple revocation mandatory whenever an Apple identity is linked.
+      const identities = user.identities;
+      if (!Array.isArray(identities) || identities.length === 0
+        || identities.some(identity => identity.user_id !== user.id
+          || !["apple", "google", "email"].includes(identity.provider))) return null;
+      const appleIdentities = identities.filter(identity => identity.provider === "apple");
+      if (appleIdentities.length > 1) return null;
+      let subject: string | null = null;
+      if (appleIdentities.length) {
+        const value = appleIdentities[0].identity_data?.sub;
+        if (typeof value !== "string" || !value.trim()) return null;
+        subject = value;
+      }
+      // Never derive identity or Apple's subject from editable metadata/email.
       verifiedId = user.id;
       return { id: user.id, appleSubject: subject };
     },

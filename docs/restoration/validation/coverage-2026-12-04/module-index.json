@@ -4,7 +4,7 @@
   "inputHashes": {
     "functions": "f19e1a2dc403aff4e592ef1caf2fde1b157f414285916a1865add477e800e73e",
     "instructions": "a9c965b5380496df8220240ee83fb267df22a2fe1e4982c44462ad3577e0a5fb",
-    "moduleMap": "27409e3aef02eca7f7ec0aad9976982254a10912e9319a237b05a6dfd5835b41"
+    "moduleMap": "78006851dc44115b0ba4924cbe92e16b52668ea15e879f923f664f9712233ce1"
   },
   "totalIndexedFunctions": 16170,
   "reachableFromGlobalDefinitions": 16170,
@@ -5334,9 +5334,11 @@
       "factoryFunctionId": 760,
       "area": "Reminders and widget controls",
       "sourcePaths": [
-        "mobile/src/components/RemindersAndWidgetCard.tsx"
+        "mobile/src/components/RemindersAndWidgetCard.tsx",
+        "mobile/src/components/AccountRemindersSection.tsx",
+        "mobile/src/utils/accountReminderSettings.ts"
       ],
-      "assessment": "Corresponding source located; semantic parity not established",
+      "assessment": "Controls on Account/Settings; persistence/cancellation verified in local simulator; fresh settings merge is new safeguard",
       "functionCount": 11,
       "anonymousOrGeneratedCount": 5,
       "directStringIds": [
@@ -6034,7 +6036,7 @@
       "sourcePaths": [
         "mobile/src/widgets/DailyLogWidget.tsx"
       ],
-      "assessment": "Corresponding source located; semantic parity not established",
+      "assessment": "Small and medium rendering verified; touch reopens app prior screen; midnight/device parity pending",
       "functionCount": 2,
       "anonymousOrGeneratedCount": 1,
       "directStringIds": [
@@ -10054,7 +10056,7 @@
       "sourcePaths": [
         "mobile/src/cloud/accountDeletionRemote.ts"
       ],
-      "assessment": "Both request shapes supported with verified-token and account-switch checks; synthetic rejection preserves records",
+      "assessment": "Verified remote identity now also determines linked-Apple prompt; new safeguard, synthetic tests pass",
       "functionCount": 11,
       "anonymousOrGeneratedCount": 7,
       "directStringIds": [
@@ -13003,7 +13005,7 @@
         "mobile/src/cloud/CloudAccountScreen.tsx",
         "mobile/src/cloud/accountDeletion.ts"
       ],
-      "assessment": "Provider dispatch and generic labels restored; reminders placement differs from recovered Account screen",
+      "assessment": "Generic labels/provider-aware deletion and Account reminder controls restored; signed cloud UI still pending",
       "functionCount": 32,
       "anonymousOrGeneratedCount": 19,
       "directStringIds": [

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05",
+  "uiVerified": [
+    "Reminders rendered on Account/Settings",
+    "No reminder card on Today",
+    "Enable reminders persisted after simulator restart",
+    "Turn off reminders restored Enable control",
+    "Small widget displayed 0/4",
+    "Widget touch reopened previously active Account screen",
+    "Medium widget rendered Today\u2019s check-in, 0/4, 4 items left to log"
+  ],
+  "enabledNativeSchedule": {
+    "identifier": "fitcheck-daily-log",
+    "type": "Calendar",
+    "hour": 20,
+    "minute": 0,
+    "repeats": true
+  },
+  "pendingFitCheckIdentifiersAfterDisable": [],
+  "finalPreferences": {
+    "dailyLogEnabled": false,
+    "weeklyReviewEnabled": false,
+    "dailyReminderHour": 20,
+    "permissionAskedAt": "2026-12-05T17:40:53.357Z"
+  },
+  "remaining": [
+    "Actual delivery and foreground presentation",
+    "Unattended midnight and timezone/DST behavior",
+    "Physical TestFlight comparison",
+    "Cloud account UI validation"
+  ],
+  "liveAccountUsed": false
+}

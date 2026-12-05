@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-05",
+  "signedCloudBuildInstalled": true,
+  "sourceHashesMatched": 106,
+  "googleSignInInitiated": true,
+  "lastObservedState": "Busy sign-in controls; no browser consent or successful sign-in observed.",
+  "credentialsEntered": false,
+  "liveSyncVerified": false,
+  "accountDeleted": false,
+  "backendDeployed": false,
+  "diagnosticLimit": "Simulator log diagnostic was not executed: automatic approval review could not complete because of a usage limit."
+}

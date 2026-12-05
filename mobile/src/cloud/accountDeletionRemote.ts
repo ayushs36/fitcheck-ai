@@ -17,15 +17,21 @@ export function createAccountDeletionRemote(client: Client, expectedUserId: stri
       || current.data.session.access_token !== token) {
       throw new Error("Your session changed. Please try again.");
     }
-    return token;
+    return {token, user: verified.data.user};
   }
   return {
+    async requiresAppleConfirmation() {
+      const {user} = await verifiedToken();
+      // Primary-provider metadata alone misses Google/email accounts linked to Apple.
+      return user.identities?.some(identity => identity.provider === "apple") === true
+        || user.app_metadata?.provider === "apple";
+    },
     async verifyAccount() {
       await verifiedToken();
       return expectedUserId;
     },
     async deleteRemote(body: {confirmed: true; authorizationCode?: string}): Promise<unknown> {
-      const token = await verifiedToken();
+      const {token} = await verifiedToken();
       const {data, error} = await client.functions.invoke("delete-account", {
         body, headers: {Authorization: `Bearer ${token}`},
       });

@@ -4,7 +4,6 @@ import { Card } from "../components/Card";
 import { DailyCompletionCard } from "../components/DailyCompletionCard";
 import { dailyCompletionSummary } from "../utils/dailyCompletion";
 import { updateDailyLogWidget } from "../widgets/dailyLogWidgetNative";
-import { RemindersAndWidgetCard } from "../components/RemindersAndWidgetCard";
 import { buildWeeklyReview } from "../utils/weeklyReview";
 import { defaultReminderPreferences } from "../utils/reminders";
 import { updateReminderSchedule } from "../notifications/remindersNative";
@@ -42,7 +41,7 @@ export function TodayScreen({ onStartWorkout }: { onStartWorkout?: () => void })
 
 function TodayLogScreen({todayKey, onStartWorkout}: {todayKey: string; onStartWorkout?: () => void}) {
   const { getDailyLogByDate, loadDailyLogsDescending, loadRecentWorkoutSessions,
-    loadTodayLogDraft, loadUserSettings, saveUserSettings, saveTodayLogDraft, clearTodayLogDraft, upsertDailyLog } = useMobileStorage();
+    loadTodayLogDraft, loadUserSettings, saveTodayLogDraft, clearTodayLogDraft, upsertDailyLog } = useMobileStorage();
   const [draft, setDraft] = useState<TodayLogDraft>(blankTodayDraft);
   const [baselineDraft, setBaselineDraft] = useState<TodayLogDraft>(blankTodayDraft);
   const [existingLog, setExistingLog] = useState<DailyLog | undefined>();
@@ -70,11 +69,6 @@ function TodayLogScreen({todayKey, onStartWorkout}: {todayKey: string; onStartWo
     if (isLoading || loadError) return;
     void updateReminderSchedule(settings?.reminders ?? defaultReminderPreferences, completion.completed < completion.total, weeklyReady).catch(() => undefined);
   }, [isLoading, loadError, settings?.reminders, completion.completed, completion.total, weeklyReady]);
-
-  async function persistSettings(next: UserSettings) {
-    await saveUserSettings(next, settings);
-    setSettings(next);
-  }
 
   useEffect(() => {
     let isMounted = true;
@@ -227,8 +221,6 @@ function TodayLogScreen({todayKey, onStartWorkout}: {todayKey: string; onStartWo
 
       <DailyCompletionCard draft={draft} />
       <DailyCoachBriefCard insights={coachInsights} unitSystem={unitSystem} />
-      {!isLoading && !loadError && settings && <RemindersAndWidgetCard settings={settings}
-        dailyIncomplete={completion.completed < completion.total} weeklyReady={weeklyReady} onSave={persistSettings} />}
 
       <Card>
         <View style={styles.cardHeader}>

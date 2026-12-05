@@ -134,3 +134,26 @@ test('invalid object names or missing listing data fail before deletion', async 
     assert.equal(m.removals.length, 0);
   }
 });
+
+test('verified Google/email identities allow standard deletion without trusting metadata',async()=>{
+  for(const provider of ['google','email']){
+    const {adapter,user}=setup();
+    user.identities=[{provider,user_id:'owner',identity_data:{sub:'synthetic'}}];
+    user.user_metadata={provider:'apple',sub:'untrusted'};
+    assert.deepEqual(await adapter.authenticate('token'),{id:'owner',appleSubject:null});
+    await adapter.deleteUser('owner');
+  }
+});
+test('linked Apple requires its verified subject regardless of primary provider',async()=>{
+  const {adapter,user}=setup();
+  user.app_metadata={provider:'google'};
+  user.identities.push({provider:'google',user_id:'owner',identity_data:{sub:'google-subject'}});
+  assert.deepEqual(await adapter.authenticate('token'),{id:'owner',appleSubject:'verified-apple'});
+});
+test('unsupported and foreign non-Apple identities cannot authorize deletion',async()=>{
+  for(const identity of [{provider:'unknown',user_id:'owner'},{provider:'google',user_id:'other'}]){
+    const {adapter,user}=setup();user.identities=[identity];
+    assert.equal(await adapter.authenticate('token'),null);
+    await assert.rejects(adapter.deleteUser('owner'));
+  }
+});

@@ -2,6 +2,12 @@
 
 Audited December 4, 2026 against reconstructed source `b3517bd` and preserved backend files recovered November 16. This is a source and offline contract audit, not a live deletion test or proof of the backend deployed when TestFlight 1.3.5 (41) shipped.
 
+## New local server fix — December 5
+
+The new local adapter accepts verified Google/email identities as well as Apple. It rejects missing/unsupported/foreign identities and ambiguous or malformed Apple subjects. An Apple identity linked to a Google/email-primary account still requires Apple verification and revocation. The handler chooses this requirement from the authenticated server result, rejects extra provider/user-ID fields and unexpected credentials, rate-limits the verified owner, cleans photos and only then deletes that owner. The client now queries fresh verified identities when choosing its prompt. This is newly authored behavior; the preserved backend files remain unchanged.
+
+The current suite passes **286 tests** and both mobile/backend type checks. The updated offline probe records the new contract beside the untouched original in `validation/completion-2026-12-05/deletion-contract.json`; the older rejection report is retained as historical evidence. Existing Apple tests still pass. Standard-flow tests cover success, target/credential injection, cleanup failure, unsupported/foreign identity and linked-Apple bypass attempts. No backend deployment or real deletion has occurred. Before deployment, reauthenticate to Supabase and compare the then-current deployment to the preserved reference; request approval for the concrete patch. A real account deletion still requires final confirmation.
+
 ## Client restoration follow-up — December 5
 
 The provider field, standard flow and dispatch are now reconstructed from the IDs below. Account uses the recovered heading `Your account` (function 6753, object at bytecode offset 2281492) and email fallback `Signed-in account`. The native dispatcher also applies the existing writable cleanup-journal safeguard to the standard path; that preflight is a reconstruction safeguard, not a claim about the original standard flow.

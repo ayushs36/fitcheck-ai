@@ -2,6 +2,10 @@
 
 Updated December 4, 2026. Target: TestFlight **1.3.5 (41)**. Source compared: recovery commit `3dd94ae`. This report inventories executable evidence and identifies differences; it does not certify complete reconstruction or live-service behavior.
 
+## Latest local verification — December 5
+
+[RECOVERY-READINESS.md](RECOVERY-READINESS.md) supersedes earlier status descriptions below: the backend mismatch has a tested local fix, still undeployed; linked Apple identities retain revocation requirements. Reminder controls are now on Account/Settings and their native persistence/cancellation is verified. Medium-widget rendering and touch-to-open passed in the simulator. The wider semantic comparison and live/physical checks remain open. There are 286 passing tests; this is not a feature-completeness percentage.
+
 ## Account follow-up — December 5
 
 The initial seventh gap's client pieces are now restored: verified provider metadata, standard deletion flow, provider dispatch and generic account labels. **275 tests**, mobile TypeScript and cloud iOS export pass. Synthetic rejection paths preserve records and pending edits. The backend contract mismatch is unresolved, so this is not a completed non-Apple deletion feature. See ACCOUNT-DELETION-CONTRACT.md for exact provenance and validation.

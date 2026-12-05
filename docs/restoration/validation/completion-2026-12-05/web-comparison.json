@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-05",
+  "scope": "Archived public server-rendered text/links and four recovered source files. Excludes hydration, CSS/layout equivalence, client behavior, private routes and unavailable deployed server source.",
+  "deployedSourceAccess": "Vercel source viewer requested login on December 5; complete source comparison pending authentication.",
+  "files": [
+    {
+      "path": "app/mobile-support/page.tsx",
+      "recoveredSha256": "dcc0d33ae157196eb9db7da84b4663e89aaf1b0b2c275e55c13f8c6526d0a8cb",
+      "currentSha256": "dcc0d33ae157196eb9db7da84b4663e89aaf1b0b2c275e55c13f8c6526d0a8cb",
+      "matchesRecoveredSource": true
+    },
+    {
+      "path": "app/mobile-terms/page.tsx",
+      "recoveredSha256": "d5ce8e408b9fd03daf891d9bbb69810f39b073ed9e2e1554f96702d37f71b1a1",
+      "currentSha256": "d5ce8e408b9fd03daf891d9bbb69810f39b073ed9e2e1554f96702d37f71b1a1",
+      "matchesRecoveredSource": true
+    },
+    {
+      "path": "app/fitcheck-coach/page.tsx",
+      "recoveredSha256": "87a0c12a7328306671bb8b29392baac3c1d714bb2481a988b28525721b67a537",
+      "currentSha256": "87a0c12a7328306671bb8b29392baac3c1d714bb2481a988b28525721b67a537",
+      "matchesRecoveredSource": true
+    },
+    {
+      "path": "app/mobile-privacy/page.tsx",
+      "recoveredSha256": "07532f53c9eed8c90ea0bdc1158a3c1d3e78f8744b3311c25dc5a6fbeeb74ce6",
+      "currentSha256": "07532f53c9eed8c90ea0bdc1158a3c1d3e78f8744b3311c25dc5a6fbeeb74ce6",
+      "matchesRecoveredSource": true
+    }
+  ],
+  "pages": [
+    {
+      "archived": "homepage.html",
+      "built": "index.html",
+      "available": true,
+      "archiveSha256": "d7262e83d5e347b755323eb7e0e0137235fa4bb05a6ea202caed3e850ccc5ba7",
+      "localHtmlSha256": "fcb4b8018858f3050e98b019bdd6d52cdb365464b0d0e68f1589bac3ef45375e",
+      "serverTextMatches": true,
+      "linksMatch": true,
+      "archivedTextChars": 5580,
+      "localTextChars": 5580,
+      "archivedOnlyLinks": [],
+      "localOnlyLinks": []
+    },
+    {
+      "archived": "demo.html",
+      "built": "demo.html",
+      "available": true,
+      "archiveSha256": "7f76f62d66552a88fe95d8a2dc3c4a81cd81debf3d34f3177785818f2b0cb7f4",
+      "localHtmlSha256": "fb01e6eb0b90d0d54125773362c2d04d897c2405be1bfd6dd84cc70c1b8d84ae",
+      "serverTextMatches": true,
+      "linksMatch": true,
+      "archivedTextChars": 5580,
+      "localTextChars": 5580,
+      "archivedOnlyLinks": [],
+      "localOnlyLinks": []
+    },
+    {
+      "archived": "demo_dashboard.html",
+      "built": "demo/dashboard.html",
+      "available": true,
+      "archiveSha256": "81b34c3ef8372693ee9db07d3e597b72a02db615a91b7f84ff8f758d5654eb88",
+      "localHtmlSha256": "0460a3fb397a526a925307cd027b72936ca40454164b5f4ccb5006641c27cebf",
+      "serverTextMatches": true,
+      "linksMatch": true,
+      "archivedTextChars": 1792,
+      "localTextChars": 1792,
+      "archivedOnlyLinks": [],
+      "localOnlyLinks": []
+    },
+    {
+      "archived": "demo_training.html",
+      "built": "demo/training.html",
+      "available": true,
+      "archiveSha256": "ff84840ca41650204b37bb9a9b372af264f54285acddbbdba47b83223adfb3ed",
+      "localHtmlSha256": "3867a643642058338e351eeb5e189a8ffa0e04273a0c8ebe9a9a158bf29d3e0a",
+      "serverTextMatches": true,
+      "linksMatch": true,
+      "archivedTextChars": 1577,
+      "localTextChars": 1577,
+      "archivedOnlyLinks": [],
+      "localOnlyLinks": []
+    },
+    {
+      "archived": "demo_coach.html",
+      "built": "demo/coach.html",
+      "available": true,
+      "archiveSha256": "027cc85d676f526f445dab00e864c43d0a1ba6dc5e5f746f4dbe90d782a65a99",
+      "localHtmlSha256": "f4032170f93aed8654968acdeaeb740acbbe8375e9a00ac4eca539b89fc23972",
+      "serverTextMatches": true,
+      "linksMatch": true,
+      "archivedTextChars": 5072,
+      "localTextChars": 5072,
+      "archivedOnlyLinks": [],
+      "localOnlyLinks": []
+    },
+    {
+      "archived": "demo_history.html",
+      "built": "demo/history.html",
+      "available": true,
+      "archiveSha256": "e1d2057bb9b1ff6d7167ccde70fffc6af8c79fb74f57f5c108f025a10f3d8ef2",
+      "localHtmlSha256": "4dd757f85f07f40f52af303e56952e793d8ba6014affe7ce5e5f28ff63c36b01",
+      "serverTextMatches": true,
+      "linksMatch": true,
+      "archivedTextChars": 1169,
+      "localTextChars": 1169,
+      "archivedOnlyLinks": [],
+      "localOnlyLinks": []
+    },
+    {
+      "archived": "demo_plan.html",
+      "built": "demo/plan.html",
+      "available": true,
+      "archiveSha256": "6bb9177fc18199d908a92473af57c1f5b98ab8ece4077dbe2d26ab8d32560cc0",
+      "localHtmlSha256": "b5249e3b7b938011b43403e7069d2ea4b47ac922bedc904c4fad76f2270213c8",
+      "serverTextMatches": true,
+      "linksMatch": true,
+      "archivedTextChars": 3874,
+      "localTextChars": 3874,
+      "archivedOnlyLinks": [],
+      "localOnlyLinks": []
+    },
+    {
+      "archived": "fitcheck-coach.html",
+      "built": "fitcheck-coach.html",
+      "available": true,
+      "archiveSha256": "8d70b70ead79564c448d4bb1f7e1bf5cbb1eb08a74aa12d30e04bb3e6330ee9b",
+      "localHtmlSha256": "28688e531634024ca317b864a9b136ec0976da8f86187abc1246623f503633e5",
+      "serverTextMatches": true,
+      "linksMatch": true,
+      "archivedTextChars": 1771,
+      "localTextChars": 1771,
+      "archivedOnlyLinks": [],
+      "localOnlyLinks": []
+    },
+    {
+      "archived": "mobile-privacy.html",
+      "built": "mobile-privacy.html",
+      "available": true,
+      "archiveSha256": "e438ac5f38d27dd137276b806b380624bd25f25089faaef113377dd500fc70de",
+      "localHtmlSha256": "c87d718d09fee25fb405769bf6ce7502ac2caaf2c6e8ea606bf58cececb4e341",
+      "serverTextMatches": true,
+      "linksMatch": true,
+      "archivedTextChars": 3190,
+      "localTextChars": 3190,
+      "archivedOnlyLinks": [],
+      "localOnlyLinks": []
+    },
+    {
+      "archived": "mobile-support.html",
+      "built": "mobile-support.html",
+      "available": true,
+      "archiveSha256": "69249d2656f3ec29a3dc0165993b9f757a772be064db48d4376961b056f3309a",
+      "localHtmlSha256": "a2a1d63d9b96f30ea1b2be6b4db3d31ed8b430b1aa972c5f63ce1234a43081e4",
+      "serverTextMatches": true,
+      "linksMatch": true,
+      "archivedTextChars": 1713,
+      "localTextChars": 1713,
+      "archivedOnlyLinks": [],
+      "localOnlyLinks": []
+    }
+  ]
+}

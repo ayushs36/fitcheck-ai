@@ -1,0 +1,123 @@
+{
+  "scope": "Offline synthetic contract probe; no live authentication, deletion or network",
+  "variants": [
+    {
+      "label": "reconstructed",
+      "sourceHashes": {
+        "handler.ts": "03dfbc8125f8721d4f0b281c5862f075d11c289bc623c57dbf18dfcd1fc53dd2",
+        "supabase.ts": "d98d15806645721ceca3fcca94073f88f40195a04b587898099a12634375abfc"
+      },
+      "cases": [
+        {
+          "name": "Google-only standard request",
+          "status": 200,
+          "response": {
+            "deleted": true
+          },
+          "syntheticServiceEffects": [
+            "claimAttempt",
+            "listPhotos",
+            "deleteUser"
+          ]
+        },
+        {
+          "name": "Email-only standard request",
+          "status": 200,
+          "response": {
+            "deleted": true
+          },
+          "syntheticServiceEffects": [
+            "claimAttempt",
+            "listPhotos",
+            "deleteUser"
+          ]
+        },
+        {
+          "name": "Google primary with linked Apple, standard request",
+          "status": 400,
+          "response": {
+            "error": "deletion_confirmation_required"
+          },
+          "syntheticServiceEffects": []
+        },
+        {
+          "name": "Apple without fresh code",
+          "status": 400,
+          "response": {
+            "error": "deletion_confirmation_required"
+          },
+          "syntheticServiceEffects": []
+        },
+        {
+          "name": "Apple matching fresh code control",
+          "status": 200,
+          "response": {
+            "deleted": true
+          },
+          "syntheticServiceEffects": [
+            "claimAttempt",
+            "exchangeAppleCode",
+            "revokeAppleToken",
+            "listPhotos",
+            "deleteUser"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "preserved-recovered-backend",
+      "sourceHashes": {
+        "handler.ts": "76c047e632be26009e1d785c6c8ed721d53b449b67b5b8114dad19d9d671b771",
+        "supabase.ts": "bd4637585d818293672b9990f07743645e44fc1a312a981b905fd076c3f0b0ef"
+      },
+      "cases": [
+        {
+          "name": "Google-only standard request",
+          "status": 401,
+          "response": {
+            "error": "apple_account_required"
+          },
+          "syntheticServiceEffects": []
+        },
+        {
+          "name": "Email-only standard request",
+          "status": 401,
+          "response": {
+            "error": "apple_account_required"
+          },
+          "syntheticServiceEffects": []
+        },
+        {
+          "name": "Google primary with linked Apple, standard request",
+          "status": 400,
+          "response": {
+            "error": "deletion_confirmation_required"
+          },
+          "syntheticServiceEffects": []
+        },
+        {
+          "name": "Apple without fresh code",
+          "status": 400,
+          "response": {
+            "error": "deletion_confirmation_required"
+          },
+          "syntheticServiceEffects": []
+        },
+        {
+          "name": "Apple matching fresh code control",
+          "status": 200,
+          "response": {
+            "deleted": true
+          },
+          "syntheticServiceEffects": [
+            "claimAttempt",
+            "exchangeAppleCode",
+            "revokeAppleToken",
+            "listPhotos",
+            "deleteUser"
+          ]
+        }
+      ]
+    }
+  ]
+}

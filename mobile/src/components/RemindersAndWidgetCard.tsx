@@ -4,10 +4,10 @@ import { Card } from "./Card";
 import { colors } from "../theme/colors";
 import type { UserSettings } from "../types/fitness";
 import { defaultReminderPreferences } from "../utils/reminders";
-import { requestReminderPermission, updateReminderSchedule } from "../notifications/remindersNative";
+import { requestReminderPermission } from "../notifications/remindersNative";
 
-export function RemindersAndWidgetCard({ settings, dailyIncomplete, weeklyReady, onSave }: { settings: UserSettings;
-  dailyIncomplete: boolean; weeklyReady: boolean; onSave(next: UserSettings): Promise<void> }) {
+export function RemindersAndWidgetCard({ settings, onSave }: { settings: UserSettings;
+  onSave(next: UserSettings): Promise<void> }) {
   const preferences = settings.reminders ?? defaultReminderPreferences;
   const [busy, setBusy] = useState(false);
   const lock = useRef(false);
@@ -21,7 +21,6 @@ export function RemindersAndWidgetCard({ settings, dailyIncomplete, weeklyReady,
       const reminders = { ...preferences, dailyLogEnabled: enabled, weeklyReviewEnabled: enabled,
         ...(enabled ? { permissionAskedAt: new Date().toISOString() } : {}) };
       await onSave({ ...settings, reminders, updatedAt: new Date().toISOString() });
-      await updateReminderSchedule(reminders, dailyIncomplete, weeklyReady);
     } catch { Alert.alert("Reminders need attention", "Your iPhone could not update reminders. Please try again."); }
     finally { lock.current = false; setBusy(false); }
   }

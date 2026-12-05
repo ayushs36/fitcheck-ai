@@ -2,6 +2,12 @@
 
 Updated December 5, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
 
+## Local contract fix, reminders and web comparison — December 5
+
+See [RECOVERY-READINESS.md](RECOVERY-READINESS.md) for the current completion matrix and required service/device access. **286 tests**, mobile/backend TypeScript and the Next production build passed. Google/email deletion is now supported in the local backend; linked Apple identities still require code verification/revocation, and the client selects its prompt using freshly verified identities. This is new undeployed behavior. Reminder controls now live on Account/Settings with fresh-settings merging and unmount guards. Native UI verified enable/restart/disable; a repeating 20:00 native request was observed then removed. Small/medium widgets render, and widget touch reopens the app's prior screen. The signed local product preserved every prior stored value/photo at install; source hashes match all 106 mobile files.
+
+Ten archived public web pages match rebuilt server-rendered text/links; four recovered source hashes match. Full deployed source still requires Vercel login, and hydration/layout/server behavior is not proven. Physical device, live services, remaining semantic parity and private off-Mac backup remain open. No account deletion, purchase or deployment occurred. Evidence: `validation/completion-2026-12-05/`.
+
 ## Account-provider restoration — December 5
 
 The missing build-41 client provider field, standard deletion flow, Apple/non-Apple dispatch, and generic account labels are restored. **275 tests passed**, mobile TypeScript passed, and the cloud-enabled iOS Hermes export passed (953 modules). Synthetic integration tests verify that Google/email and linked-Apple backend rejection retains account records and pending edits. The existing writable cleanup-journal preflight now also guards standard deletion. The server remains unchanged and incompatible with the standard request; no real account, deletion or production request was used. This is client restoration, not working live non-Apple deletion. The December 4 simulator product predates these client changes; no new native UI result is claimed. See ACCOUNT-DELETION-CONTRACT.md and `validation/account-provider-2026-12-05/`.

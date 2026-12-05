@@ -5,13 +5,14 @@ import { createAccountDeletionRemote } from "./accountDeletionRemote";
 import { getMobileCloudClient } from "./client";
 import { createDeletionRecovery } from "./deletionRecovery";
 
-// Provider dispatch recovered from build 41 callback 15987. The preserved
-// server still rejects non-Apple requests; this does not change its contract.
-export async function confirmAccountDeletion(userId: string, provider: string | null, confirmed: boolean) {
+// New linked-identity safeguard around the recovered build 41 flows.
+// The server independently verifies identity; this lookup chooses the prompt.
+export async function confirmAccountDeletion(userId: string, confirmed: boolean) {
   if (!confirmed || !userId) throw new Error("Confirm account deletion before continuing.");
-  if (provider === "apple") return confirmAppleAccountDeletion(userId, confirmed);
+  const remote = createAccountDeletionRemote(getMobileCloudClient(), userId);
+  if (await remote.requiresAppleConfirmation()) return confirmAppleAccountDeletion(userId, confirmed);
   // Apply the existing Apple-path writable-journal safeguard to the restored
   // standard path too. This preflight is a reconstruction safeguard.
   await createDeletionRecovery(AsyncStorage, async () => {}).verifyWritable();
-  return runStandardAccountDeletion(userId, confirmed, createAccountDeletionRemote(getMobileCloudClient(), userId));
+  return runStandardAccountDeletion(userId, confirmed, remote);
 }

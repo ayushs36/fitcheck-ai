@@ -11,9 +11,10 @@ const owner='00000000-0000-0000-0000-000000000001';
 function setup(){
   const values=new Map(),calls=[];
   const storage={getItem:async key=>values.get(key)??null,setItem:async(key,value)=>{calls.push('journal');values.set(key,value);}};
+  const user={id:owner,identities:[{provider:'google'}]};
   const client={auth:{
     getSession:async()=>({data:{session:{user:{id:owner},access_token:'synthetic-token'}},error:null}),
-    getUser:async()=>{calls.push('verify');return {data:{user:{id:owner}},error:null};},
+    getUser:async()=>{calls.push('verify');return {data:{user},error:null};},
   },functions:{invoke:async(name,options)=>{calls.push(['request',name,options.body]);return {data:{deleted:true},error:null};}}};
   const dependencies={
     '@react-native-async-storage/async-storage':{__esModule:true,default:storage},
@@ -28,24 +29,26 @@ function setup(){
     if(!(id in dependencies))throw Error('Unexpected dependency '+id);
     return dependencies[id];
   }});
-  return {api:exports,calls,storage,values};
+  return {api:exports,calls,storage,values,user};
 }
 test('provider dispatch requires confirmation before Apple, storage or client access',async()=>{
   const {api,calls}=setup();
-  await assert.rejects(api.confirmAccountDeletion(owner,'apple',false),/Confirm account deletion/);
-  await assert.rejects(api.confirmAccountDeletion('','google',true),/Confirm account deletion/);
+  await assert.rejects(api.confirmAccountDeletion(owner,false),/Confirm account deletion/);
+  await assert.rejects(api.confirmAccountDeletion('',true),/Confirm account deletion/);
   assert.deepEqual(calls,[]);
 });
 test('Apple dispatch preserves its fresh-confirmation path and cancellation',async()=>{
-  const {api,calls,values}=setup();
-  assert.equal(await api.confirmAccountDeletion(owner,'apple',true),'cancelled');
-  assert.deepEqual(calls,[['apple',owner,true]]);assert.equal(values.size,0);
+  const {api,calls,values,user}=setup();
+  user.identities.push({provider:'apple'});
+  assert.equal(await api.confirmAccountDeletion(owner,true),'cancelled');
+  assert.deepEqual(calls,['client','verify',['apple',owner,true]]);assert.equal(values.size,0);
 });
 test('non-Apple dispatch checks journal then verifies identity without an Apple prompt',async()=>{
   for(const provider of ['google','email',null]){
-    const {api,calls,values}=setup();
-    assert.equal(await api.confirmAccountDeletion(owner,provider,true),'deleted');
-    assert.deepEqual(calls,['journal','client','verify','verify',['request','delete-account',{confirmed:true}]]);
+    const {api,calls,values,user}=setup();
+    user.identities=provider?[{provider}]:[];
+    assert.equal(await api.confirmAccountDeletion(owner,true),'deleted');
+    assert.deepEqual(calls,['client','verify','journal','verify','verify',['request','delete-account',{confirmed:true}]]);
     assert.deepEqual([...values.values()],['[]']);
   }
 });
@@ -54,7 +57,7 @@ test('unwritable or pending cleanup journal blocks the standard network request'
     const {api,calls,storage,values}=setup();
     if(pending)values.set('fitcheck-coach:pending-deletion-cleanup:v1',JSON.stringify([owner]));
     else storage.setItem=async()=>{throw Error('synthetic disk failure');};
-    await assert.rejects(api.confirmAccountDeletion(owner,'google',true),pending?/Finish pending/:/disk failure/);
-    assert.deepEqual(calls,[]);
+    await assert.rejects(api.confirmAccountDeletion(owner,true),pending?/Finish pending/:/disk failure/);
+    assert.deepEqual(calls,['client','verify']);
   }
 });

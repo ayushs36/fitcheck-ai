@@ -360,9 +360,11 @@
     "factoryFunctionId": 760,
     "area": "Reminders and widget controls",
     "sourcePaths": [
-      "mobile/src/components/RemindersAndWidgetCard.tsx"
+      "mobile/src/components/RemindersAndWidgetCard.tsx",
+      "mobile/src/components/AccountRemindersSection.tsx",
+      "mobile/src/utils/accountReminderSettings.ts"
     ],
-    "assessment": "Corresponding source located; semantic parity not established"
+    "assessment": "Controls on Account/Settings; persistence/cancellation verified in local simulator; fresh settings merge is new safeguard"
   },
   {
     "factoryFunctionId": 761,
@@ -419,7 +421,7 @@
     "sourcePaths": [
       "mobile/src/widgets/DailyLogWidget.tsx"
     ],
-    "assessment": "Corresponding source located; semantic parity not established"
+    "assessment": "Small and medium rendering verified; touch reopens app prior screen; midnight/device parity pending"
   },
   {
     "factoryFunctionId": 934,
@@ -592,7 +594,7 @@
     "sourcePaths": [
       "mobile/src/cloud/accountDeletionRemote.ts"
     ],
-    "assessment": "Both request shapes supported with verified-token and account-switch checks; synthetic rejection preserves records"
+    "assessment": "Verified remote identity now also determines linked-Apple prompt; new safeguard, synthetic tests pass"
   },
   {
     "factoryFunctionId": 968,
@@ -707,7 +709,7 @@
       "mobile/src/cloud/CloudAccountScreen.tsx",
       "mobile/src/cloud/accountDeletion.ts"
     ],
-    "assessment": "Provider dispatch and generic labels restored; reminders placement differs from recovered Account screen"
+    "assessment": "Generic labels/provider-aware deletion and Account reminder controls restored; signed cloud UI still pending"
   },
   {
     "factoryFunctionId": 1010,

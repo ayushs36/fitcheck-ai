@@ -88,3 +88,31 @@ test('unavailable deletion limiter fails closed',async()=>{
   assert.deepEqual(await result.json(),{error:'deletion_limit_unavailable'});
   assert.deepEqual(calls.map(call=>call[0]),['authenticate']);
 });
+
+test('standard deletion verifies and rate-limits the owner then cleans photos before account',async()=>{
+  const {calls,services,handler}=setup();
+  services.authenticate=async()=>({id:'verified-user',appleSubject:null});
+  services.claimAttempt=async id=>{calls.push(['limit',id]);return true;};
+  const result=await handler(request({confirmed:true}));
+  assert.equal(result.status,200);assert.deepEqual(await result.json(),{deleted:true});
+  assert.deepEqual(calls,[['limit','verified-user'],['photos','verified-user'],['delete','verified-user']]);
+});
+test('standard request cannot supply credentials, provider, or a deletion target',async()=>{
+  for(const body of [{confirmed:true,authorizationCode:'x'},{confirmed:true,provider:'google'}, {confirmed:true,userId:'victim'},{confirmed:false}]){
+    const {calls,services,handler}=setup();services.authenticate=async()=>({id:'verified-user',appleSubject:null});
+    assert.equal((await handler(request(body))).status,400);assert.deepEqual(calls,[]);
+  }
+});
+test('standard cleanup failure cannot delete account or report success',async()=>{
+  const {calls,services,handler}=setup();services.authenticate=async()=>({id:'verified-user',appleSubject:null});
+  services.deleteProgressPhotos=async()=>{throw Error('private details');};
+  const result=await handler(request({confirmed:true}));
+  assert.equal(result.status,503);
+  assert.deepEqual(await result.json(),{error:'account_deletion_incomplete',reauthenticateToRetry:false});
+  assert.deepEqual(calls,[]);
+});
+test('linked Apple identity cannot bypass revocation with a standard request',async()=>{
+  const {calls,handler}=setup();
+  assert.equal((await handler(request({confirmed:true}))).status,400);
+  assert.deepEqual(calls.map(c=>c[0]),['authenticate']);
+});

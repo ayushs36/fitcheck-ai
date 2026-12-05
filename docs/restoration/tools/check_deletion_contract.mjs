@@ -26,6 +26,8 @@ for (const [label, directory] of variants) {
     {name: 'Apple matching fresh code control', provider: 'apple', identities: ['apple'], body: {confirmed: true, authorizationCode: 'synthetic-code'}, status: 200},
   ]) {
     const effects = [];
+    const standardSupported = label === 'reconstructed' && ['google', 'email'].includes(scenario.provider) && !scenario.identities.includes('apple');
+    const expectedStatus = standardSupported ? 200 : scenario.status;
     const user = {id: 'synthetic-owner', is_anonymous: false, app_metadata: {provider: scenario.provider},
       identities: scenario.identities.map(provider => ({provider, user_id: 'synthetic-owner', identity_data: {sub: `synthetic-${provider}-subject`}}))};
     const adapter = createSupabaseDeletionAdapter({
@@ -44,9 +46,9 @@ for (const [label, directory] of variants) {
     const result = await handler(new Request('https://example.invalid/delete-account', {method: 'POST',
       headers: {authorization: 'Bearer synthetic-token'}, body: JSON.stringify(scenario.body)}));
     const body = await result.json();
-    assert.equal(result.status, scenario.status, scenario.name);
-    assert.deepEqual(body, scenario.error ? {error: scenario.error} : {deleted: true}, scenario.name);
-    assert.deepEqual(effects, scenario.status === 200
+    assert.equal(result.status, expectedStatus, scenario.name);
+    assert.deepEqual(body, expectedStatus === 200 ? {deleted: true} : {error: scenario.error}, scenario.name);
+    assert.deepEqual(effects, standardSupported ? ['claimAttempt', 'listPhotos', 'deleteUser'] : expectedStatus === 200
       ? ['claimAttempt', 'exchangeAppleCode', 'revokeAppleToken', 'listPhotos', 'deleteUser'] : [], scenario.name);
     cases.push({name: scenario.name, status: result.status, response: body, syntheticServiceEffects: effects});
   }

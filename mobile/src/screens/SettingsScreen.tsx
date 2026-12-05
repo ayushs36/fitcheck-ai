@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Alert, Pressable, Share, StyleSheet, Text, View } from "react-native";
+import { AccountRemindersSection } from "../components/AccountRemindersSection";
 import { Card } from "../components/Card";
 import { Screen } from "../components/Screen";
 import { TextField } from "../components/TextField";
@@ -245,6 +246,7 @@ export function SettingsScreen({
       title="Settings"
       subtitle="Manage local data, privacy, and app preferences for FitCheck Coach."
     >
+      <AccountRemindersSection />
       <Card>
         <View style={styles.header}>
           <Text style={styles.title}>App Preferences</Text>

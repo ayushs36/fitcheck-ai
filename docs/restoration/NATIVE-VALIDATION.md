@@ -2,6 +2,12 @@
 
 The reconstructed app compiles and runs locally on the iPhone 18 Pro simulator (iOS 27.2, build 24B8117), using Xcode 27.2 (27B52). The small Daily Log widget has also been installed and visibly updated. These results do not establish parity with TestFlight 1.3.5 (41).
 
+## December 5 Account reminders and medium widget
+
+A signed local Release product at `products/local-completion-2026-12-05/FitCheckCoach.app` compiled and installed after `snapshots/before-completion-install-2026-12-05` preserved the prior synthetic data. All seven stored values and photo bytes matched before launch. Its 106 source hashes match the current mobile source. Account/Settings displays reminder controls, Today no longer displays them, enabling survived a full simulator restart, and disabling left no pending FitCheck native requests. The enabled native daily calendar request was 20:00 and repeating; actual delivery is unverified.
+
+The small widget rendered 0/4 and touch reopened the previously active Account screen. Resizing the existing widget to medium displayed “Today's check-in,” 0/4 and “4 items left to log.” This is an observed simulator result, not physical-device/TestFlight parity or direct navigation to Today. The medium widget is left installed; reminders are left off. Two saved logs and two workouts remain. See `validation/completion-2026-12-05/local-native-ui.json`, the local build summary and preservation record. No real user data or production account was involved.
+
 ## December 4 recovered interface verification
 
 The signed local Release product `products/local-build41-interface-2026-12-04/FitCheckCoach.app` compiled with the unchanged app/widget IDs and local version 1.3.5 (1). Before installation, the complete synthetic data container was copied to `snapshots/before-build41-interface-install-2026-12-04/`. Installation was interrupted at the tool-session level; subsequent inspection confirmed that the installed bundle matched the new product and all seven storage values/photo bytes matched the snapshot before launch. It was then launched for UI verification. No simulator reset was performed.

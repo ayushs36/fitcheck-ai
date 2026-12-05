@@ -1,7 +1,7 @@
 // Server-only. Deployment supplies adapters that verify tokens and keep all
 // administrator credentials out of the mobile application.
 export type DeletionServices = {
-  authenticate: (bearer: string) => Promise<{id: string; appleSubject: string} | null>;
+  authenticate: (bearer: string) => Promise<{id: string; appleSubject: string | null} | null>;
   claimAttempt: (userId: string) => Promise<boolean>;
   exchangeAppleCode: (code: string) => Promise<{subject: string; refreshToken: string}>;
   revokeAppleToken: (refreshToken: string) => Promise<void>;
@@ -40,13 +40,17 @@ export function createDeleteAccountHandler(services: DeletionServices) {
     let user;
     try { user = await services.authenticate(authorization.slice(7)); }
     catch { return response(503, {error: "identity_verification_unavailable"}); }
-    if (!user?.id || !user.appleSubject) return response(401, {error: "apple_account_required"});
+    if (!user?.id) return response(401, {error: "sign_in_required"});
+    // Only a server-verified identity determines the credential requirement.
+    const needsApple = user.appleSubject !== null;
     let body;
     try { body = await readBody(request); }
     catch { return response(400, {error: "invalid_request"}); }
     if (!body || typeof body !== "object" || Array.isArray(body)
-      || body.confirmed !== true || typeof body.authorizationCode !== "string"
-      || !body.authorizationCode.trim() || body.authorizationCode.length > 4096
+      || body.confirmed !== true
+      || (needsApple ? (typeof body.authorizationCode !== "string"
+        || !body.authorizationCode.trim() || body.authorizationCode.length > 4096)
+        : "authorizationCode" in body)
       || Object.keys(body).some(key => !["confirmed", "authorizationCode"].includes(key))) {
       return response(400, {error: "deletion_confirmation_required"});
     }
@@ -54,15 +58,17 @@ export function createDeleteAccountHandler(services: DeletionServices) {
     try {
       if (await services.claimAttempt(user.id) !== true) return response(429, {error: "too_many_deletion_attempts", retryAfterSeconds: 900});
     } catch { return response(503, {error: "deletion_limit_unavailable"}); }
-    try { apple = await services.exchangeAppleCode(body.authorizationCode); }
-    catch { return response(401, {error: "apple_reauthentication_required"}); }
-    if (apple.subject !== user.appleSubject || !apple.refreshToken) return response(403, {error: "apple_account_mismatch"});
-    try { await services.revokeAppleToken(apple.refreshToken); }
-    catch { return response(503, {error: "apple_revocation_incomplete"}); }
+    if (needsApple) {
+      try { apple = await services.exchangeAppleCode(body.authorizationCode); }
+      catch { return response(401, {error: "apple_reauthentication_required"}); }
+      if (apple.subject !== user.appleSubject || !apple.refreshToken) return response(403, {error: "apple_account_mismatch"});
+      try { await services.revokeAppleToken(apple.refreshToken); }
+      catch { return response(503, {error: "apple_revocation_incomplete"}); }
+    }
     try { await services.deleteProgressPhotos(user.id); }
-    catch { return response(503, {error: "account_deletion_incomplete", reauthenticateToRetry: true}); }
+    catch { return response(503, {error: "account_deletion_incomplete", reauthenticateToRetry: needsApple}); }
     try { await services.deleteUser(user.id); }
-    catch { return response(503, {error: "account_deletion_incomplete", reauthenticateToRetry: true}); }
+    catch { return response(503, {error: "account_deletion_incomplete", reauthenticateToRetry: needsApple}); }
     return response(200, {deleted: true});
   };
 }

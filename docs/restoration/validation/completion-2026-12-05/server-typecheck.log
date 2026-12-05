@@ -1,0 +1,3 @@
+
+> fitcheck-ai-mobile@1.3.3 typecheck:server
+> tsc --project supabase/tsconfig.json

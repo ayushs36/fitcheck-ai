@@ -7,6 +7,7 @@ import type { MobileStorage } from "../storage/StorageProvider";
 import type { SyncConflict } from "./reconcile";
 import { describeRecord } from "./recordDescription";
 import { confirmAccountDeletion } from "./accountDeletion";
+import { AccountRemindersSection } from "../components/AccountRemindersSection";
 import { PlusMembershipCard } from "../components/PlusMembershipCard";
 
 const SUPPORT_URL = "https://fitcheck-ai-psi.vercel.app/mobile-support";
@@ -51,6 +52,7 @@ export function CloudAccountScreen({session, storage, conflicts, error, status, 
       {error && <Text accessibilityRole="alert" style={styles.error}>{error}</Text>}
       <Pressable accessibilityRole="button" disabled={working} style={styles.button} onPress={onSync}><Text style={styles.link}>Sync now</Text></Pressable>
     </View>
+    <AccountRemindersSection />
     {conflict && <View style={styles.section}>
       <Text style={styles.title}>Review changes ({conflicts.length})</Text>
       <Text style={styles.body}>{conflict.remote.kind === "daily_log" ? `Daily log: ${conflict.remote.record_id}` : conflict.remote.kind === "workout" ? "Workout" : "Goal settings"}</Text>
@@ -87,7 +89,7 @@ export function CloudAccountScreen({session, storage, conflicts, error, status, 
         {text: "Cancel", style: "cancel"},
         {text: "Delete account", style: "destructive", onPress: () => void perform(async () => {
           try {
-            const result = await session.deleteAccount(userId => confirmAccountDeletion(userId, session.provider, true));
+            const result = await session.deleteAccount(userId => confirmAccountDeletion(userId, true));
             if (result === "deleted") {
               Alert.alert("Account deleted", "Your cloud account and active device cache were deleted. Original device logs and saved backups were not changed.");
             }

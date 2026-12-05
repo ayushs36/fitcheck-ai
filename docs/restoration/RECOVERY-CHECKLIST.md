@@ -8,6 +8,8 @@ The user also explicitly approved notifications, photo access, and Daily Log wid
 
 Read `STATUS.md` here for the absolute evidence locations, then the recovery README, `build-41/config/`, `backend/`, `web-deployment/recovered-source/`, and `comparison-summary.json` in the preserved recovery directory. Use `build-41/feature-functions/index.json` to locate relevant bytecode. Do not describe the original 1.3.5 TypeScript source as recovered.
 
+Current execution status and concrete prerequisites are in [RECOVERY-READINESS.md](RECOVERY-READINESS.md). December 5 adds the undeployed deletion-contract fix, Account reminder placement/native checks, medium widget and ten-page public SSR comparison. Earlier gap descriptions below are historical checkpoints.
+
 ## Newly confirmed gaps — December 4
 
 [BUILD41-COVERAGE.md](BUILD41-COVERAGE.md) and its 93-module index expand the earlier selected excerpts. The initial seven supported gaps were: provider-specific deletion, foreground notification handling, workout summary/highlight, free goal roadmap preview, Plus training preview, custom-program exercise reorder, and the original palette. Six have since been addressed in local source; native checks verified the previews, summary and palette. Provider-specific deletion is still unresolved; paid reorder UI, cloud navigation, actual notification delivery and exact layout parity remain unverified. The report maps evidence IDs to source and separates client gaps from the undeployed/backend limitations. A corresponding file or function name is not proof of equivalent behavior.
