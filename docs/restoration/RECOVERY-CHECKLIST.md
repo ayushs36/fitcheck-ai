@@ -1,5 +1,7 @@
 # Restoration checklist and future-chat handoff
 
+**Current reference correction — December 12, 2026:** The user selected the installed app, verified as **1.3.2 (37)**, and clarified that build 41 never went through. Do not install build 41. Read [CURRENT-APP-REFERENCE.md](CURRENT-APP-REFERENCE.md) before continuing. Build-41 targets and checks below are historical evidence and are superseded for current phone comparison.
+
 The original project is `/Users/ayushsharma/Developer/fitcheck-ai`; that preserved baseline remains at `eb6e18f` / 1.1.0. Current development is `/Users/ayushsharma/Developer/fitcheck-coach-restored`, branch `codex/restore-build-41`. Mobile code is in `mobile/`. The parity target is TestFlight **1.3.5 (41)**. Build **1.3.7 (45)** is separate evidence, not an automatically selected replacement.
 
 **Current authorization:** the user subsequently approved implementation in the separate `codex/restore-build-41` checkout. Continue from `STATUS.md`; do not repeat the initial approval request. Preserve the original checkout, Apple/EAS identifiers and recovery evidence. Publishing `codex/restore-build-41` to the existing public GitHub repository was specifically approved on November 21, along with GitHub CLI setup. Backend deployment and replacement of TestFlight remain unauthorized. The source branch is now published and independently verified; see STATUS.md. The user chose to keep raw recovery archives local for now on November 22; preserve them and do not upload them without new direction.

@@ -1,5 +1,7 @@
 # FitCheck Coach build 41 restoration checkpoint
 
+**Current reference correction — December 12, 2026:** The user selected the installed app, verified as **1.3.2 (37)**, and clarified that build 41 never went through. Do not install build 41. Read [CURRENT-APP-REFERENCE.md](CURRENT-APP-REFERENCE.md) before continuing. Build-41 targets and checks below are historical evidence and are superseded for current phone comparison.
+
 Updated December 5, 2026. This is reconstructed development source, **not a verified reproduction of TestFlight**.
 
 ## Calendar and unit comparison — December 5

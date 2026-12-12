@@ -1,5 +1,7 @@
 # Recovery readiness — December 5, 2026
 
+**Current reference correction — December 12, 2026:** The user selected the installed app, verified as **1.3.2 (37)**, and clarified that build 41 never went through. Do not install build 41. Read [CURRENT-APP-REFERENCE.md](CURRENT-APP-REFERENCE.md) before continuing. Build-41 targets and checks below are historical evidence and are superseded for current phone comparison.
+
 Target: TestFlight 1.3.5 (41). Development checkout: `/Users/ayushsharma/Developer/fitcheck-coach-restored`. This is a reconstruction with documented new safeguards, not the original missing TypeScript or a certified TestFlight clone.
 
 ## Completed locally in this checkpoint
