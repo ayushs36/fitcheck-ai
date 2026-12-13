@@ -31,6 +31,12 @@ The app private container is reported inaccessible by devicectl. Original missin
 4. Exercise mutation, authentication, sync, notification and billing edge cases on an isolated authorized test account/simulator. Keep real phone data intact.
 5. Continue verified GitHub source checkpoints and private local evidence backups. An off-Mac private raw-evidence backup remains unselected by the user.
 
-## App Store Connect inventory remains unverified
+## App Store Connect verification — December 12, recorded December 13
 
-The recovery documentation does not establish a complete App Store Connect archive. A separate authenticated read-only inventory is needed for app/version/build records, review and submission history, listing text/localizations, screenshots/previews, app privacy answers, age rating, distribution/pricing and in-app purchase configuration. Recovered EAS artifacts and a displayed Plus entitlement do not establish those records. Do not mark this complete from phone inspection.
+App Store Connect independently confirms released version **1.3.2 (37), Ready for Distribution**. Draft store version **1.3.8, Prepare for Submission**, links to binary **1.3.5 (41)**. The latter is not evidence that build 41 was released. See [APP-STORE-CONNECT-INVENTORY.md](APP-STORE-CONNECT-INVENTORY.md) and the preserved [English listing/release notes](APP-STORE-LISTING-1.3.2.md).
+
+Verified records include app identifiers, release/draft linkage, selected history, seven published privacy data types and the approved one-time Plus product. Asset Library lists 46 assets; only six filenames and one detail page were inspected, and original images were not downloaded. Build-37 technical details, individual review messages, remaining assets/localizations and app-level pricing/distribution are still incomplete. The session returned to sign-in on December 13.
+
+The December 12 private record export passed the reconstructed validator on December 13: all 138 logs, 65 workouts and settings validated; all December 11 record IDs remain present. The validation manifest is kept beside the private export, outside public Git. This does not recover photo bytes or drafts, perform an import, or prove full app parity.
+
+December 13 connection check: Device Hub reports the physical iPhone currently unavailable and asks for a nearby/USB connection. No additional phone feature checks were completed that day. Reconnect and unlock the same phone to resume read-only Training/program/tools inspection.
