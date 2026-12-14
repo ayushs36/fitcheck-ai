@@ -44,3 +44,7 @@ December 13 connection check: Device Hub reports the physical iPhone currently u
 ### Additional verification — December 13
 
 [APP-STORE-CONNECT-FOLLOWUP.md](APP-STORE-CONNECT-FOLLOWUP.md) closes the earlier build-metadata, review-detail, app-level pricing/distribution and asset-file gaps: all 46 screenshot renditions are privately preserved and integrity-verified, with the six released screenshots identified separately. All nine visible review details were inspected; build 37 and Plus were approved together. No message bodies or attachment links were displayed in those detail views. Full questionnaire/localization coverage, original build-37 executable/source recovery and behavioral comparison remain separate work. Expo's project build list currently needs sign-in. The phone remains unavailable to Device Hub.
+
+### User-supplied recording — December 14
+
+See [VIDEO-REFERENCE-2026-12-14.md](VIDEO-REFERENCE-2026-12-14.md) for a timestamped five-tab visual inventory and eight source-supported reconstruction differences. The recording adds direct evidence for the Today Next planned entry point, workout composer controls, active-program schedule, Training summary/progress and CSV entry point. Program/lifting/training detail workflows remain unopened. The MP4 is privately hash-verified; personal data is excluded from Git. Newer visible record counts require a fresh account export. The clip itself does not show a version/build number. No app behavior was changed.
