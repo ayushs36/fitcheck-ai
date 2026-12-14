@@ -40,3 +40,7 @@ Verified records include app identifiers, release/draft linkage, selected histor
 The December 12 private record export passed the reconstructed validator on December 13: all 138 logs, 65 workouts and settings validated; all December 11 record IDs remain present. The validation manifest is kept beside the private export, outside public Git. This does not recover photo bytes or drafts, perform an import, or prove full app parity.
 
 December 13 connection check: Device Hub reports the physical iPhone currently unavailable and asks for a nearby/USB connection. No additional phone feature checks were completed that day. Reconnect and unlock the same phone to resume read-only Training/program/tools inspection.
+
+### Additional verification — December 13
+
+[APP-STORE-CONNECT-FOLLOWUP.md](APP-STORE-CONNECT-FOLLOWUP.md) closes the earlier build-metadata, review-detail, app-level pricing/distribution and asset-file gaps: all 46 screenshot renditions are privately preserved and integrity-verified, with the six released screenshots identified separately. All nine visible review details were inspected; build 37 and Plus were approved together. No message bodies or attachment links were displayed in those detail views. Full questionnaire/localization coverage, original build-37 executable/source recovery and behavioral comparison remain separate work. Expo's project build list currently needs sign-in. The phone remains unavailable to Device Hub.

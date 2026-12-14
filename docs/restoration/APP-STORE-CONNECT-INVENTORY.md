@@ -1,5 +1,7 @@
 # App Store Connect recovery inventory
 
+**December 13 follow-up:** [APP-STORE-CONNECT-FOLLOWUP.md](APP-STORE-CONNECT-FOLLOWUP.md) supersedes the pending build-metadata, review-detail, app-pricing and asset-file items below. Build-37 metadata, all nine visible submission details and app distribution/pricing were inspected. All 46 asset records and full-size PNG renditions are now preserved privately, including the six screenshots assigned to released 1.3.2. Historical observations below remain as recorded; no complete app-source or behavioral-equivalence claim is made.
+
 Observed in the authenticated App Store Connect interface on December 12, 2026; recorded December 13. This is a read-only, partial inventory, not an export of all Apple records or original application source. On December 13 the session returned to sign-in before build-detail inspection could finish. No listing, price, permission, submission or release was changed.
 
 ## Which version is current

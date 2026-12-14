@@ -2,6 +2,10 @@
 
 **Current reference correction — December 12, 2026:** The user selected the installed app, verified as **1.3.2 (37)**, and clarified that build 41 never went through. Do not install build 41. Read [CURRENT-APP-REFERENCE.md](CURRENT-APP-REFERENCE.md) before continuing. Build-41 targets and checks below are historical evidence and are superseded for current phone comparison.
 
+## App Store recovery follow-up — December 13
+
+The reviewed initial notes at `f1499af` were explicitly approved for public publication, pushed and origin/restore-verified. Further read-only work captured build-37 technical metadata, all nine visible review details, free app pricing/distribution, and all 46 asset records plus full-size PNG renditions (53,426,621 image bytes). PNG integrity, copied hashes and a private ZIP round-trip all passed. The released six screenshots are distinguished from later artwork. See [APP-STORE-CONNECT-FOLLOWUP.md](APP-STORE-CONNECT-FOLLOWUP.md). Raw assets remain private/local. Expo sign-in is needed to investigate build 37's original artifact, and phone workflow checks need the device reconnected. No app code, deployment, store setting or real record changed.
+
 ## App Store records preserved — December 13
 
 The authenticated December 12 audit confirms **released 1.3.2 (37)** and **draft 1.3.8 linked to 1.3.5 (41)**. [APP-STORE-CONNECT-INVENTORY.md](APP-STORE-CONNECT-INVENTORY.md) preserves the verified identity, listing, privacy, Plus product, selected history and precise outstanding work. [APP-STORE-LISTING-1.3.2.md](APP-STORE-LISTING-1.3.2.md) retains the English description and release notes. Prices.zip is hash/ZIP-verified in private local backup storage. The latest phone JSON passes schema/duplicate validation and retains previous record IDs. No app code, dependencies, live settings, release or phone data changed. Apple sign-in is required to finish the remaining online inventory.
