@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, AppState, Pressable, StyleSheet, Text, View } from "react-native";
 import { Card } from "../components/Card";
 import { DailyCompletionCard } from "../components/DailyCompletionCard";
+import { NextPlannedWorkoutCard } from "../components/NextPlannedWorkoutCard";
+import { usePlus } from "../billing/PlusProvider";
+import { activeTrainingProgram, nextProgramDay } from "../utils/trainingPrograms";
 import { dailyCompletionSummary } from "../utils/dailyCompletion";
 import { updateDailyLogWidget } from "../widgets/dailyLogWidgetNative";
 import { buildWeeklyReview } from "../utils/weeklyReview";
@@ -40,6 +43,7 @@ export function TodayScreen({ onStartWorkout }: { onStartWorkout?: () => void })
 }
 
 function TodayLogScreen({todayKey, onStartWorkout}: {todayKey: string; onStartWorkout?: () => void}) {
+  const plus = usePlus();
   const { getDailyLogByDate, loadDailyLogsDescending, loadRecentWorkoutSessions,
     loadTodayLogDraft, loadUserSettings, saveTodayLogDraft, clearTodayLogDraft, upsertDailyLog } = useMobileStorage();
   const [draft, setDraft] = useState<TodayLogDraft>(blankTodayDraft);
@@ -55,6 +59,8 @@ function TodayLogScreen({todayKey, onStartWorkout}: {todayKey: string; onStartWo
   const saveLock = useRef(false);
   const [loadError, setLoadError] = useState(false);
   const completion = dailyCompletionSummary(draft);
+  const program = activeTrainingProgram(settings);
+  const nextPlannedDay = program && nextProgramDay(program, new Date(`${todayKey}T12:00:00`).getDay());
   const review = buildWeeklyReview(allLogs, settings, todayKey);
   const weeklyReady = review.enough && !settings?.weeklyReviews?.some(item => item.id === review.id);
 
@@ -189,6 +195,7 @@ function TodayLogScreen({todayKey, onStartWorkout}: {todayKey: string; onStartWo
     <Screen
       title="Today"
     >
+      <DailyCompletionCard draft={draft} />
       <View pointerEvents={isLoading || loadError || saving ? "none" : "auto"}>
       <LogEditorCard
         dateLabel={formatReadableDate(todayKey)}
@@ -219,7 +226,8 @@ function TodayLogScreen({todayKey, onStartWorkout}: {todayKey: string; onStartWo
       />
       </View>
 
-      <DailyCompletionCard draft={draft} />
+      {!isLoading && !loadError && plus.hasPlus && nextPlannedDay && onStartWorkout &&
+        <NextPlannedWorkoutCard day={nextPlannedDay} onOpenTraining={onStartWorkout} />}
       <DailyCoachBriefCard insights={coachInsights} unitSystem={unitSystem} />
 
       <Card>

@@ -49,3 +49,7 @@ These are a minimum list from this clip and source inspection, not all differenc
 3. Continue read-only inspection of unopened program selection/editor, planned-workout creation, lifting tools, exercise cues/swaps, saved-workout details and training/roadmap disclosures. Successful navigation and successful mutations must be tracked separately.
 4. Validate computations, authentication, offline sync, purchases/restore, photo restoration, notification delivery, widget behavior, save/edit flows and account deletion only in the authorized isolated test workflow with any additional required live-service authorization.
 5. Preserve source through the approved GitHub recovery branch and verified local checkpoints. Raw video/health records/photos remain private and local by the user's existing choice. Original TypeScript, old-Mac chats and full app equivalence remain unrecovered/unverified.
+
+## Source follow-up — December 14
+
+The above comparison remains the observation at `59e3b24`. A later isolated source change addresses difference 1 (completion-before-form order) and the paid planned-workout state of difference 3 (Today entry point). See [TODAY-RESTORATION-2026-12-14.md](TODAY-RESTORATION-2026-12-14.md). TypeScript, 24 existing targeted tests and offline iOS bundling pass; native acceptance and all remaining differences are still open. Do not mark the entire Today screen or free/Plus behavior equivalent.

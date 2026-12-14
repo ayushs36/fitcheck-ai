@@ -1,0 +1,13 @@
+# Today entry point restoration — December 14, 2026
+
+The current-app video shows daily completion above the daily form (00:00/00:42) and a paid Next planned workout card below the form (00:04/00:12). Source at `ec2bd82` lacked that entry point and placed completion after the form. The isolated reconstruction now renders completion first and displays the next scheduled workout name and exercise count between the form and coach brief for an entitled account with an active plan.
+
+The selection uses the existing `activeTrainingProgram` and `nextProgramDay` helpers with the current local calendar day. Archived build-41 factory 821/function 5849 independently contains these helpers, the same planned-workout strings, and a conditional supplied-callback action. This corroborates the component concept; it does not prove all build-37 behavior. Historical free/no-plan promotion branches are deliberately left unimplemented here because the current video only demonstrates the paid planned-workout state.
+
+`NextPlannedWorkoutCard.tsx` is newly reconstructed TSX. The card calls the existing Today `onStartWorkout` navigation callback, which selects Training. It does not construct a workout, write settings, or replace a draft. Actual Start planned workout and its existing replacement confirmation stay inside Training. The card is absent during loading/errors, without Plus, without a scheduled day, or without a navigation callback. No entitlement bypass was added.
+
+Mobile TypeScript passes. All 24 existing tests in build41Foundation, todayDraft, programGuidance and plusBilling pass, including week wrap/current-day scheduling, active-program changes, draft retention/ordering and entitlement isolation. These tests cover the reused logic, not a native tap-through. An offline account-enabled iOS Hermes export passed with 956 modules; no account service or EAS build was invoked. Exact source and bundle hashes are in [verification.json](validation/today-2026-12-14/verification.json).
+
+No native/simulator visual acceptance test was completed for this change. Check-in tile design, blue theme, Training order and paid-card layout differences remain. Existing Recent Logs is retained because the recording does not establish that it should be removed. The recording itself does not identify a build number. User records, original checkout, Apple/EAS identifiers, installed phone app and dependencies remain unchanged.
+
+Next: review the new card on an authorized isolated fixture with an existing test entitlement; confirm navigation preserves an unfinished Training draft and Today reloads a changed plan. Continue the other documented video gaps without treating this small source update as complete parity.

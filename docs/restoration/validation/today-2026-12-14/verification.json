@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-14",
+  "sourceBaseline": "ec2bd82",
+  "targetReference": "User-supplied current-app video; separately identified installed/released 1.3.2 (37).",
+  "scope": "Reconstruction in separate checkout only; not original recovered TypeScript.",
+  "evidence": [
+    {
+      "kind": "video",
+      "seconds": [
+        0,
+        4,
+        12,
+        42
+      ],
+      "observations": [
+        "Completion precedes daily form",
+        "Paid Next planned card between form and coach brief"
+      ]
+    },
+    {
+      "kind": "historical-bytecode",
+      "build": 41,
+      "factoryFunctionId": 821,
+      "functionId": 5849,
+      "observations": [
+        "activeTrainingProgram then nextProgramDay with local weekday",
+        "Next planned name and exercise count",
+        "hasPlus and next-day conditional; supplied callback dispatch"
+      ]
+    }
+  ],
+  "changedSource": {
+    "mobile/src/screens/TodayScreen.tsx": {
+      "bytes": 12206,
+      "sha256": "a803cd9f17767aca8853557b06385ecc4a75d8007d44ea416267996de9364f37"
+    },
+    "mobile/src/components/NextPlannedWorkoutCard.tsx": {
+      "bytes": 1476,
+      "sha256": "cde8cb32071b36cd5a88013d78a73e18be0e28e83f5e849d367e289f431e114e"
+    }
+  },
+  "checks": {
+    "mobileTypecheck": "passed",
+    "existingTests": {
+      "passed": 24,
+      "failed": 0,
+      "files": [
+        "build41Foundation.test.mjs",
+        "todayDraft.test.mjs",
+        "programGuidance.test.mjs",
+        "plusBilling.test.mjs"
+      ]
+    },
+    "iosExport": {
+      "result": "passed",
+      "offline": true,
+      "accountSyncCompileFlag": true,
+      "moduleCount": 956,
+      "bundle": {
+        "bytes": 4634422,
+        "sha256": "920c3026da1fe190cf22f6818a8046d1b8b476f7f604bd738d9ef2fbc2819e1d"
+      },
+      "metadata": {
+        "bytes": 145,
+        "sha256": "28f16e7693778bf6852f06dbe75384c48b1efd86e6a2356b00e59e5214c13534"
+      }
+    }
+  },
+  "limits": [
+    "No simulator/native visual test of this change.",
+    "Paid card requires the existing real entitlement state; no bypass added.",
+    "No purchase/authentication/sync transaction was run.",
+    "Free/no-program historical promotional variants are not implemented in this change.",
+    "Exact grid/theme/Training layout and full app parity remain unverified."
+  ],
+  "preservation": "No record mutation, schema migration, phone install, dependency change, backend deployment or EAS build/submit."
+}
