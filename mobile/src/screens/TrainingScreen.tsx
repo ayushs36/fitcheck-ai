@@ -767,8 +767,6 @@ export function TrainingScreen({ active = true, onOpenPlus }: { active?: boolean
   return (
     <Screen title="Training" scrollRef={scrollRef}>
       <WorkoutSummarySheet summary={workoutSummary} onClose={() => setWorkoutSummary(null)} />
-      {plus.hasPlus && settings ? <TrainingProgramsCard settings={settings} sessions={recentSessions} todayKey={todayKey}
-        onSave={persistSettings} onStart={startProgramWorkout} /> : <PlusTrainingPreviewCard onPress={onOpenPlus} />}
       <View
         pointerEvents={saving ? "none" : "auto"}
         onLayout={(event) => {
@@ -1325,6 +1323,10 @@ export function TrainingScreen({ active = true, onOpenPlus }: { active?: boolean
           </Card>
         )}
 
+      {plus.hasPlus && settings ? <TrainingProgramsCard settings={settings} sessions={recentSessions} todayKey={todayKey}
+        onSave={persistSettings} onStart={startProgramWorkout} /> : <PlusTrainingPreviewCard onPress={onOpenPlus} />}
+      {plus.hasPlus && <PlusLiftingToolsCard key={unitSystem} unitSystem={unitSystem} />}
+
         <Card>
           <Disclosure title={`Saved workouts (${recentSessions.length})`}>
             {historyMonths.length > 0 && (
@@ -1396,17 +1398,10 @@ export function TrainingScreen({ active = true, onOpenPlus }: { active?: boolean
         </Card>
       </View>
 
-      {plus.hasPlus && <>
-        <TrainingProgressCard sessions={recentSessions} todayKey={todayKey} unitSystem={unitSystem} />
-        <PlusLiftingToolsCard key={unitSystem} unitSystem={unitSystem} />
-        <Pressable accessibilityRole="button" style={styles.secondaryButton} onPress={() => void Share.share({ title: "FitCheck Coach Training CSV", message: trainingCsv(recentSessions) }).catch(() => Alert.alert("Export unavailable", "Try sharing your training CSV again."))}>
-          <Text style={styles.secondaryButtonText}>Export training CSV</Text>
-        </Pressable>
-      </>}
-      <TrainingAnalyticsCard
-        sessions={recentSessions}
-        unitSystem={unitSystem}
-      />
+      <TrainingAnalyticsCard sessions={recentSessions} unitSystem={unitSystem} />
+      {plus.hasPlus && <TrainingProgressCard sessions={recentSessions} todayKey={todayKey} unitSystem={unitSystem}
+        onExport={() => void Share.share({ title: "FitCheck Coach Training CSV", message: trainingCsv(recentSessions) }).catch(() => Alert.alert("Export unavailable", "Try sharing your training CSV again."))} />}
+
     </Screen>
   );
 }

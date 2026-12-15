@@ -53,3 +53,7 @@ These are a minimum list from this clip and source inspection, not all differenc
 ## Source follow-up — December 14
 
 The above comparison remains the observation at `59e3b24`. A later isolated source change addresses difference 1 (completion-before-form order) and the paid planned-workout state of difference 3 (Today entry point). See [TODAY-RESTORATION-2026-12-14.md](TODAY-RESTORATION-2026-12-14.md). TypeScript, 24 existing targeted tests and offline iOS bundling pass; native acceptance and all remaining differences are still open. Do not mark the entire Today screen or free/Plus behavior equivalent.
+
+## Layout follow-up — December 14
+
+The subsequent [layout reconstruction](VIDEO-LAYOUT-2026-12-14.md) addresses the remaining major presentation differences listed above in new source. The historical comparison is retained unchanged. Today grid/order and free Training order/disclosure were checked in the simulator; the paid cards remain unverified in native UI. Programs selection/edit controls are preserved but not yet the exact side-by-side arrangement shown. Colors use the original recovered Git palette, not verified build-37 values. This does not establish full visual or behavioral parity.

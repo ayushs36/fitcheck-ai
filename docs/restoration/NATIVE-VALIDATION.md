@@ -4,6 +4,13 @@
 
 The reconstructed app compiles and runs locally on the iPhone 18 Pro simulator (iOS 27.2, build 24B8117), using Xcode 27.2 (27B52). The small Daily Log widget has also been installed and visibly updated. These results do not establish parity with TestFlight 1.3.5 (41).
 
+## Current-video layout reconstruction — December 14
+
+The latest source follows the user's recording with a two-by-two Today check-in grid, the recovered baseline's blue palette, composer-first Training order, Programs/Lifting tools before saved workouts, collapsible Training summary, Plus progress metric/record tiles with in-card CSV, and paid roadmap tiles/date panel. Existing storage and calculation helpers are unchanged. See [VIDEO-LAYOUT-2026-12-14.md](VIDEO-LAYOUT-2026-12-14.md) for provenance, the remaining Programs action-layout difference and explicit limitations.
+
+TypeScript and all **286 tests** pass. A signed local Release build succeeded; all **109** app/source files match its isolated native inputs. All 13 snapshot files matched before launch. Device Hub verified Today grid/order, blue styling, free Training order and opening/closing Training details. All seven stored values, external storage file and synthetic photo remained unchanged after review. Paid cards compiled but were not visually exercised because local QA has no Plus entitlement. Exact visual equivalence, narrow/large-text layouts and live-service acceptance remain open. No phone app or backend was changed.
+
+
 ## December 5 Account reminders and medium widget
 
 A signed local Release product at `products/local-completion-2026-12-05/FitCheckCoach.app` compiled and installed after `snapshots/before-completion-install-2026-12-05` preserved the prior synthetic data. All seven stored values and photo bytes matched before launch. Its 106 source hashes match the current mobile source. Account/Settings displays reminder controls, Today no longer displays them, enabling survived a full simulator restart, and disabling left no pending FitCheck native requests. The enabled native daily calendar request was 20:00 and repeating; actual delivery is unverified.

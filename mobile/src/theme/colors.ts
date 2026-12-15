@@ -1,14 +1,15 @@
-// Exact palette decoded from build 41 module factory 656.
+// Blue palette retained from the recovered Git baseline, selected to match the current-app video direction.
+// Exact build-37 color values remain unverified; this is not the archived build-41 palette.
 export const colors = {
-  "background": "#F7F9FB",
-  "surface": "#FFFFFF",
-  "surfaceMuted": "#F0F5F7",
-  "text": "#11263A",
-  "textMuted": "#61758A",
-  "border": "#D8E3EA",
-  "primary": "#007E89",
-  "primarySoft": "#E2F4F4",
-  "success": "#087D6E",
-  "warning": "#9A6300",
-  "danger": "#B42318"
+  background: "#F4F7FB",
+  surface: "#FFFFFF",
+  surfaceMuted: "#EAF1F7",
+  text: "#102A4C",
+  textMuted: "#5F738B",
+  border: "#D5E1EC",
+  primary: "#1769A8",
+  primarySoft: "#E3F1F8",
+  success: "#078A78",
+  warning: "#A15C00",
+  danger: "#B42318",
 } as const;

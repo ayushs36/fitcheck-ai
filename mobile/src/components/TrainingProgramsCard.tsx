@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { Alert, Pressable, StyleSheet, Switch, Text, View } from "react-native";
 import { Card } from "./Card";
+import { FeatureCardHeader } from "./FeatureCardHeader";
 import { Disclosure } from "./Disclosure";
 import { SelectMenu } from "./SelectMenu";
 import { TextField } from "./TextField";
@@ -29,20 +30,23 @@ export function TrainingProgramsCard({ settings, sessions, todayKey, onSave, onS
     finally { lock.current = false; setBusy(false); }
   }
   return <Card>
-    <Text style={styles.title}>Programs · Plus</Text>
+    <FeatureCardHeader title="Programs" />
     {program && <>
       <Text style={styles.heading}>{program.name}</Text>
-      {next && <><Text style={styles.body}>{weekdays[next.dayOfWeek]} · {next.name} · {next.exercises.length} exercises</Text>
-        <Action disabled={busy} label="Start planned workout" onPress={() => onStart(next)} />
-        <Disclosure title="Next workout guidance">{buildProgramProgressionGuidance(next, sessions).map((item, index) =>
-          <Text key={index} style={styles.body}>{item.exercise}: {item.recommendation}</Text>)}</Disclosure></>}
-      {score && <><Text style={styles.heading}>Plan consistency · {score.thisWeek.percent}%</Text>
-        <Text style={styles.body}>{score.thisWeek.completed} of {score.thisWeek.scheduled} planned sessions completed this week. {score.lastFourWeeks.completed} completed in the last 4 weeks.</Text></>}
-      <Disclosure title="Plan details">{program.days.map(day => <View key={day.id} style={styles.section}>
-        <Text style={styles.heading}>{weekdays[day.dayOfWeek]} · {day.name}</Text>
-        {day.exercises.map(ex => <Text key={ex.id} style={styles.body}>{ex.name} · {ex.sets} × {ex.minReps}–{ex.maxReps}{ex.targetRir === undefined ? "" : ` · RIR ${ex.targetRir}`}</Text>)}
-        <Action disabled={busy} label={`Start ${day.name}`} onPress={() => onStart(day)} />
-      </View>)}</Disclosure>
+      {next && <Text style={styles.body}>Next session: {next.name} · {next.exercises.length} exercises</Text>}
+      <Text style={styles.body}>Schedule: {program.days.slice().sort((a, b) => (a.dayOfWeek + 6) % 7 - (b.dayOfWeek + 6) % 7).map(day => weekdays[day.dayOfWeek].slice(0, 3)).join(" · ")}</Text>
+      {next && <Pressable accessibilityRole="button" disabled={busy} style={styles.startButton} onPress={() => onStart(next)}><Text style={styles.startText}>Start planned workout</Text></Pressable>}
+      <Disclosure title="Plan details">
+        {score && <><Text style={styles.heading}>Plan consistency · {score.thisWeek.percent}%</Text>
+          <Text style={styles.body}>{score.thisWeek.completed} of {score.thisWeek.scheduled} planned sessions completed this week. {score.lastFourWeeks.completed} completed in the last 4 weeks.</Text></>}
+        {next && <Disclosure title="Next workout guidance">{buildProgramProgressionGuidance(next, sessions).map((item, index) =>
+          <Text key={index} style={styles.body}>{item.exercise}: {item.recommendation}</Text>)}</Disclosure>}
+        {program.days.map(day => <View key={day.id} style={styles.section}>
+          <Text style={styles.heading}>{weekdays[day.dayOfWeek]} · {day.name}</Text>
+          {day.exercises.map(ex => <Text key={ex.id} style={styles.body}>{ex.name} · {ex.sets} × {ex.minReps}–{ex.maxReps}{ex.targetRir === undefined ? "" : ` · RIR ${ex.targetRir}`}</Text>)}
+          <Action disabled={busy} label={`Start ${day.name}`} onPress={() => onStart(day)} />
+        </View>)}
+      </Disclosure>
       <Action disabled={busy} label="Edit plan" onPress={() => setEditing(program)} />
     </>}
     <Disclosure title={program ? "Choose another plan" : "Start with a simple plan"} initiallyOpen={!program}>
@@ -59,6 +63,7 @@ export function TrainingProgramsCard({ settings, sessions, todayKey, onSave, onS
       </View>)}
       <Action disabled={busy} label="Build a custom plan" onPress={() => setEditing("new")} />
     </Disclosure>
+    <Text style={styles.body}>Your workout stays editable after it opens.</Text>
     {editing && <CustomProgramBuilder key={editing === "new" ? "new" : editing.id} program={editing === "new" ? undefined : editing}
       unitSystem={settings.unitSystem} busy={busy} onClose={() => setEditing(null)} onSave={nextProgram => {
         try { void save(saveTrainingProgram(settings, nextProgram)); }
@@ -137,6 +142,8 @@ function Action({ label, onPress, disabled = false }: { label: string; onPress()
   return <Pressable accessibilityRole="button" disabled={disabled} style={styles.button} onPress={onPress}><Text style={styles.link}>{label}</Text></Pressable>;
 }
 const styles = StyleSheet.create({
+  startButton: { backgroundColor: colors.primary, borderRadius: 12, minHeight: 48, padding: 14, alignItems: "center", justifyContent: "center" },
+  startText: { color: colors.surface, fontSize: 16, fontWeight: "800" },
   title: { color: colors.text, fontSize: 20, fontWeight: "700" }, heading: { color: colors.text, fontSize: 16, fontWeight: "600" },
   body: { color: colors.textMuted, fontSize: 14, lineHeight: 21 }, section: { gap: 12, paddingVertical: 8 },
   button: { minHeight: 44, justifyContent: "center" }, link: { color: colors.primary, fontSize: 16, fontWeight: "600" },

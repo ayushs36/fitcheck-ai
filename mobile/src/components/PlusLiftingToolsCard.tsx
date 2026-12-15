@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, Text } from "react-native";
 import { Card } from "./Card";
+import { FeatureCardHeader } from "./FeatureCardHeader";
 import { Disclosure } from "./Disclosure";
 import { SelectMenu } from "./SelectMenu";
 import { TextField } from "./TextField";
@@ -17,7 +18,7 @@ export function PlusLiftingToolsCard({ unitSystem }: { unitSystem: UnitSystem })
   const valid = Boolean(load.trim() && bar.trim()) && Number.isFinite(Number(load)) && Number.isFinite(Number(bar)) && Number(bar) >= 0 && Number(load) >= Number(bar);
   const warmups = valid ? buildWarmupLoads(Number(load), Number(bar), metric ? 2.5 : 5) : [];
   const plates = valid ? buildPlateBreakdown(Number(load), Number(bar), metric ? [20, 15, 10, 5, 2.5, 1.25] : [45, 35, 25, 10, 5, 2.5]) : null;
-  return <Card><Text style={styles.title}>Lifting tools · Plus</Text><Disclosure title="Open lifting tools">
+  return <Card><FeatureCardHeader title="Lifting tools" /><Text style={styles.body}>Warm up and load a bar without leaving your workout.</Text><Disclosure title="Open lifting tools">
     <SelectMenu label="Tool" value={mode} onChange={setMode} options={[{ label: "Warm-up", value: "warmup" }, { label: "Plates", value: "plates" }]} />
     <TextField label={`Working load (${unit})`} value={load} keyboardType="decimal-pad" onChangeText={setLoad} />
     <TextField label={`Bar (${unit})`} value={bar} keyboardType="decimal-pad" onChangeText={setBar} />

@@ -2,6 +2,13 @@
 
 **Current reference correction — December 12, 2026:** The user selected the installed app, verified as **1.3.2 (37)**, and clarified that build 41 never went through. Do not install build 41. Read [CURRENT-APP-REFERENCE.md](CURRENT-APP-REFERENCE.md) before continuing. Build-41 targets and checks below are historical evidence and are superseded for current phone comparison.
 
+## Current-video layout reconstruction — December 14
+
+The latest source follows the user's recording with a two-by-two Today check-in grid, the recovered baseline's blue palette, composer-first Training order, Programs/Lifting tools before saved workouts, collapsible Training summary, Plus progress metric/record tiles with in-card CSV, and paid roadmap tiles/date panel. Existing storage and calculation helpers are unchanged. See [VIDEO-LAYOUT-2026-12-14.md](VIDEO-LAYOUT-2026-12-14.md) for provenance, the remaining Programs action-layout difference and explicit limitations.
+
+TypeScript and all **286 tests** pass. A signed local Release build succeeded; all **109** app/source files match its isolated native inputs. All 13 snapshot files matched before launch. Device Hub verified Today grid/order, blue styling, free Training order and opening/closing Training details. All seven stored values, external storage file and synthetic photo remained unchanged after review. Paid cards compiled but were not visually exercised because local QA has no Plus entitlement. Exact visual equivalence, narrow/large-text layouts and live-service acceptance remain open. No phone app or backend was changed.
+
+
 ## Today source restoration — December 14
 
 The separate reconstruction now places completion before the daily form and shows the paid Next planned workout entry point with the scheduled name/count and existing Training navigation callback. Selection is supported by current video and archived build-41 function 5849; no draft is automatically replaced. [TODAY-RESTORATION-2026-12-14.md](TODAY-RESTORATION-2026-12-14.md) records the limits and source/bundle hashes. Mobile TypeScript, 24 existing targeted tests and an offline iOS Hermes export (956 modules) pass. Native visual/tap-through acceptance is still pending. The check-in grid, theme, Training/Plus layouts and other gaps remain; no phone install, live account mutation or deployment occurred.

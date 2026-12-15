@@ -4,6 +4,7 @@ import { WorkoutSession } from "../types/fitness";
 import { buildStrengthPreview, ExerciseTrend } from "../utils/trendSeries";
 import { formatWeightFromLbs, getWeightUnitLabel, UnitSystem } from "../utils/units";
 import { Card } from "./Card";
+import { Disclosure } from "./Disclosure";
 
 type TrainingAnalyticsCardProps = {
   sessions: WorkoutSession[];
@@ -45,10 +46,11 @@ export function TrainingAnalyticsCard({
   return (
     <Card>
       <View style={styles.header}>
-        <Text style={styles.title}>Training Coach</Text>
+        <Text style={styles.title}>Training summary</Text>
         <Text style={styles.status}>{preview.status}</Text>
       </View>
       <Text style={styles.body}>{preview.detail}</Text>
+      <Disclosure title="Training details">
       <View style={styles.metricGrid}>
         <View style={styles.metric}>
           <Text style={styles.metricValue}>{preview.workoutsLogged}</Text>
@@ -97,6 +99,7 @@ export function TrainingAnalyticsCard({
           ))}
         </View>
       ) : null}
+      </Disclosure>
     </Card>
   );
 }
